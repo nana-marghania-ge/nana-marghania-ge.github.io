@@ -215,3 +215,18 @@ li:hover>.ico,a:hover>.ico{transform:rotate(-6deg) scale(1.1)}
 .schools .read a{display:inline-block;padding:6px 0}
 @media print{.lined{border:0}.split .text p{font-size:.86rem;line-height:1.45;margin:0 0 6px}.wrap.split h2{font-size:1.25rem;margin:0 0 4px}}
 @media print{.lined,.lined~section{padding-block:10px}}
+/* ფერადი ბარათები დოკუმენტის გვერდებით */
+.c-blue{--c:#2a5c8a}.c-teal{--c:#1b7467}.c-plum{--c:#6d4177}.c-coral{--c:#b8492f}.c-sun{--c:#eaa81f}
+.stage{display:flex;justify-content:center;gap:4%;height:220px;overflow:hidden;background:var(--c);padding:0 6%}
+.stage img{width:30%;height:auto;align-self:flex-start;margin-top:52px;border-radius:4px;background:#fff;box-shadow:0 6px 18px #0000003d;transition:transform .3s ease}
+.stage img:nth-child(2){margin-top:26px}.stage.one img{width:46%;margin-top:26px}
+.stage.wide{align-items:center;gap:3%;padding:0 4%}.stage.wide img{align-self:center;margin:0;width:32%}.stage.wide img:nth-child(2){width:36%}.stage.wide.one img{width:62%}
+.toollist>li[class]{padding-top:0;overflow:hidden}.toollist .stage{margin:0 -24px}
+.toollist>li[class]>.ico{margin-top:-28px;position:relative;box-shadow:0 0 0 5px #fff}
+.toollist>li[class] h2 a{color:var(--c)}.toollist>li.c-sun h2 a{color:#855600}
+.narrow>.stage{border-radius:8px;margin-bottom:28px;height:260px}
+li:hover>.stage img{transform:translateY(-8px)}
+@media(max-width:480px){.stage{height:180px}.narrow>.stage{height:180px}.stage img{margin-top:40px}.stage img:nth-child(2),.stage.one img{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.stage img{transition:none}li:hover>.stage img{transform:none}}
+@media print{.stage{display:none}}
+.doc td,.doc th{overflow-wrap:normal;word-break:normal;hyphens:manual}.stage.wide.one img{width:50%}

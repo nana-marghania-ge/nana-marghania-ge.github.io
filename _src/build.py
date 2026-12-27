@@ -13,6 +13,7 @@ SITE = "https://nana-marghania-ge.github.io"
 EN = json.load(open(f"{S}/en.json", encoding="utf8"))
 def tr(s):
     core = s.strip()
+    if re.fullmatch(r"(PDF|Word|PowerPoint), [\d.]+ (კბ|მბ)", core): return s.replace("კბ", "KB").replace("მბ", "MB")
     if not re.search("[ა-ჰ]", core): return s
     if core not in EN: raise SystemExit("თარგმანი აკლია (_src/en.json): " + core)
     return s.replace(core, EN[core])
@@ -111,9 +112,14 @@ def head(key, title, intro):
 W, DL = "ვისთვის", "დრო"
 TOOLS = [
  dict(id="focus-group", k="school", tag="სკოლის დონე", name="ფოკუს-ჯგუფის კითხვები",
-  text="კითხვები მასწავლებლებთან ფოკუს-ჯგუფისთვის: როგორ ფასდება სწავლა, რამდენად გულწრფელია თვითშეფასება და რა უკუკავშირი სჭირდებათ. სკოლის რეალური სურათის დასანახად.",
-  facts=[(W, "სკოლის სამუშაო ჯგუფი"), (DL, "45–60 წუთი")], start=[],
-  docs=[("focus-group", "კითხვები", "ფოკუს_ჯგუფის_კითხვები_მასწავლებლებისთვის.docx")]),
+  text="მზა კითხვები მასწავლებლებთან, მშობლებთან და მოსწავლეებთან ფოკუს-ჯგუფისთვის: რამდენად გულწრფელია თვითშეფასება და რა უკუკავშირი სჭირდებათ. სრულ ვერსიას ანალიზის ფორმებიც ახლავს.",
+  facts=[(W, "სკოლის სამუშაო ჯგუფი"), (DL, "30–75 წუთი, ჯგუფის მიხედვით")], start=[],
+  docs=[("focus-group", "კითხვები მასწავლებლებისთვის", "ფოკუს_ჯგუფის_კითხვები_მასწავლებლებისთვის.docx"), ("focus-group-full", "სრული ვერსია: მასწავლებლები, მშობლები, მოსწავლეები", "ფოკუს_ჯგუფის_ინსტრუმენტი_სრული.docx")]),
+ dict(id="questionnaire", k="school", tag="სკოლის დონე", name="კითხვარი, რომელიც რეალობას აჩვენებს",
+  text="როგორ დავსვათ კითხვა ისე, რომ გულწრფელი პასუხი მივიღოთ და არა „სწორი“. მზა ნიმუშები მასწავლებლის, მოსწავლისა და მშობლისთვის, მოკლე რეფლექსიის ფორმა და გამოქვეყნების ნაბიჯები Forms-ში.",
+  facts=[(W, "სკოლის სამუშაო ჯგუფი"), ("ფორმატი", "Microsoft Forms ან Google Forms"), (DL, "შევსება 7–10 წუთი")],
+  start=["ერთი წინადადებით ჩაწერეთ, რის გაგება გინდათ.", "აირჩიეთ ერთი ნიმუში და მოარგეთ თქვენს სკოლას.", "სთხოვეთ 2–3 კოლეგას საცდელად შევსება და მხოლოდ შემდეგ გააგზავნეთ."],
+  docs=[("questionnaire", "ინსტრუქცია და ნიმუშები", "კითხვარის_ინსტრუქცია_და_ნიმუშები.docx"), ("honest-answers", "სტატია: რატომ ვპასუხობთ „სწორად“", "სტატია_სოციალური_სასურველობის_ეფექტი.docx")]),
  dict(id="swot", k="school", tag="სკოლის დონე", name="SWOT ანალიზი",
   text="სკოლის ძლიერი და სუსტი მხარეების, შესაძლებლობებისა და საფრთხეების ანალიზი, სადაც ყოველ ჩანაწერს მტკიცებულება ახლავს: „რით ვიცით ეს?“ TOWS მატრიცით ანალიზი კონკრეტულ სტრატეგიებად იქცევა.",
   facts=[(W, "სამუშაო ჯგუფი, მასწავლებლები, მოსწავლეები, მშობლები"), (DL, "90-წუთიანი სამუშაო შეხვედრა"), ("შეიცავს", "3 სამუშაო ფურცელს, მათ შორის მოსწავლეებისთვის")],
@@ -193,6 +199,7 @@ def facts(t): return '<dl class="facts">' + "".join(f"<div><dt>{a}</dt>{e('dd', 
 # აიქონები: 24x24, ერთი სისქის ხაზი. ფერი ჯგუფის მიხედვით (k-school, k-student, k-teacher)
 ICONS = {
  "focus-group": "M4 5h11v8H9l-3 3v-3H4zM18 9h2v8h-2v3l-3-3h-4",
+ "questionnaire": "M4 4h16v12h-9l-4 4v-4H4zM10 8.500a2 2 0 1 1 2.800 1.800c-.6.300-.8.600-.8 1.200M12 13.500v.1",
  "swot": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
  "intervention-plan": "M5 20V5M5 5h12l-2.500 3.500L17 12H5M10 20h10",
  "student-feedback": "M6 3h12v18H6zM9 8h6M9 12h6M9 16.500l1.500 1.500 3-3",
@@ -208,11 +215,29 @@ ICONS = {
 def ico(i, k="school"):
     return f'<span class="ico k-{k.split()[0]}" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="{ICONS[i]}" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
 
+# ბარათის ფერი და სურათები: სურათებს ქმნის _src/previews.sh (wall-N და slide-N უკვე არსებობს)
+LOOK = {
+ "focus-group": ("blue", ["pv-focus-group-full-7", "pv-focus-group-1", "pv-focus-group-full-11"]),
+ "questionnaire": ("teal", ["pv-questionnaire-3", "pv-questionnaire-1", "pv-honest-answers-1"]),
+ "swot": ("plum", ["pv-swot-2", "pv-swot-1", "pv-swot-4"]),
+ "intervention-plan": ("sun", ["pv-intervention-plan-1"]),
+ "student-feedback": ("teal", ["pv-feedback-form-2", "pv-feedback-form-1", "pv-feedback-method-1"]),
+ "summative": ("sun", ["pv-summative-3", "pv-summative-1", "pv-summative-5"]),
+ "critical-friend": ("coral", ["pv-critical-friend-4", "pv-critical-friend-1", "pv-critical-friend-7"]),
+ "teacher-tips": ("blue", ["pv-teacher-tips-1"]),
+ "wall": ("coral", ["wall-1", "wall-2", "wall-3"]),
+ "council-of-europe": ("plum", ["slide-2", "slide-1", "slide-3"])}
+WIDE = {"wall", "council-of-europe", "intervention-plan"}
+def stage(i):
+    ims = LOOK[i][1]
+    return f'<div class="stage{" wide" if i in WIDE else ""}{" one" if len(ims) == 1 else ""}" aria-hidden="true">' + "".join(f'<img src="/img/{m}.webp" alt="" loading="lazy">' for m in ims) + "</div>"
+
 rows = ""
 for t in TOOLS:
-    rows += f'''<li data-k="{t['k']}">{ico(t['id'], t['k'])}<p class="tag">{t['tag']}</p><h2><a href="/tools/{t['id']}.html">{e("span", t['id'] + ".name", t['name'])}</a></h2>{e("p", t['id'] + ".text", t['text'])}{facts(t)}</li>'''
+    rows += f'''<li class="c-{LOOK[t['id']][0]}" data-k="{t['k']}">{stage(t['id'])}{ico(t['id'], t['k'])}<p class="tag">{t['tag']}</p><h2><a href="/tools/{t['id']}.html">{e("span", t['id'] + ".name", t['name'])}</a></h2>{e("p", t['id'] + ".text", t['text'])}{facts(t)}</li>'''
     body = f'''<section class="band"><div class="wrap"><p class="crumb"><a href="/tools.html">ყველა ინსტრუმენტი</a></p>{e("h1", t['id'] + ".name", t['name'])}{e("p", t['id'] + ".text", t['text'], "lead")}{facts(t)}</div></section>
-<section class="tight"><div class="wrap narrow">
+<section class="tight"><div class="wrap narrow c-{LOOK[t['id']][0]}">
+{stage(t['id'])}
 <div class="files">{files(t)}</div>
 <div class="row"><a class="more" href="/schools.html?plan={t['id']}#planner">დაამატეთ თქვენს გეგმაში</a><button class="quiet" type="button" data-share>ბმულის გაზიარება</button></div>
 <p class="status" id="shareStatus" role="status"></p>'''
@@ -230,7 +255,7 @@ page("tools", "ინსტრუმენტები", "ავტორის�
 <ul class="toollist" id="findlist">{rows}</ul></div></section>''', "tools")
 
 # ---------- მთავარი ----------
-NEED = [("focus-group", "გვინდა დავინახოთ სკოლის რეალური სურათი"), ("swot", "გვინდა გავიგოთ, რა გვაძლიერებს და რა გვაფერხებს"), ("intervention-plan", "გვჭირდება სამოქმედო გეგმა"),
+NEED = [("focus-group", "გვინდა დავინახოთ სკოლის რეალური სურათი"), ("questionnaire", "გვინდა გულწრფელი პასუხები"), ("swot", "გვინდა გავიგოთ, რა გვაძლიერებს და რა გვაფერხებს"), ("intervention-plan", "გვჭირდება სამოქმედო გეგმა"),
  ("student-feedback", "მინდა, მოსწავლეების აზრი მოვისმინო"), ("critical-friend", "მინდა კოლეგის უკუკავშირი"), ("wall", "მინდა, კლასმა სირთულეებზე ღიად ისაუბროს")]
 STEPS = [("თვითშეფასება", "სად ვართ ახლა?", "/assess.html"), ("რეფლექსია", "რატომ არის ასე?", "/assess.html#reflect"), ("გადაწყვეტილება", "რას შევცვლით?", "/tools/intervention-plan.html"), ("განვითარება", "რა გაუმჯობესდა?", "/schools.html#planner")]
 PLAN = [("მომზადება", "შესრულებულია", ["ფოკუს-ჯგუფები მასწავლებლებთან, მოსწავლეებთან და მშობლებთან", "სკოლების საჭიროებების ანალიზი", "კრიტერიუმებისა და ინსტრუმენტების შემუშავება და განხილვა"]),
@@ -329,10 +354,10 @@ FORM = [
   ("შუქნიშანი", "მწვანე ბარათი: გასაგებია. წითელი: გაუგებარია. ყვითელი: კითხვა მაქვს ან დახმარება მჭირდება. მასწავლებელი მაშინვე ხედავს, როგორ გააგრძელოს გაკვეთილი. სიღრმისეულ შეფასებას ეს ვერ ცვლის.", [("გვ. 66–67", 66)]),
   ("შედეგების მარტივი ცხრილი", "რუბრიკის უჯრებში ჩაწერეთ მოსწავლეთა რაოდენობა. გამოჩნდება, რომელი კრიტერიუმი უჭირს კლასს და რა უნდა დაიგეგმოს შემდეგ.", [("გვ. 105–107", 107)])])]
 def cite(ps): return '<p class="pages">' + "".join(f'<a href="{BOOK["url"]}#page={n}" target="_blank" rel="noopener">{a}</a>' for a, n in ps) + "</p>"
-# რომელ სკოლას რომელი თავი: სკოლის „პირველი ნაბიჯის“ მიხედვით
+# რომელ სკოლას რომელი თავი: ფოკუს-ჯგუფის მიგნებების მიხედვით (თავად მიგნებები საჯაროდ არ ქვეყნდება)
 CHAP = [("პირველი ობჩის საჯარო სკოლა", "უკუკავშირი კრიტერიუმების მიხედვით", "როგორ მივცეთ კონკრეტული უკუკავშირი და როგორ შევადგინოთ რუბრიკა.", [("თავი 5, გვ. 45–46", 45), ("თავი 6.13, გვ. 98–104", 98)]),
- ("დიმის №1 საჯარო სკოლა", "შედეგების შეჯამება და ცვლილება", "როგორ დავალაგოთ შეგროვებული პასუხები და როგორ დავგეგმოთ მათზე დაყრდნობით შემდეგი ნაბიჯი.", [("თავი 7, გვ. 105–107", 105)]),
- ("დიმის საჯარო სკოლა", "უკუკავშირის შეგროვება", "როგორ შევაგროვოთ მოსწავლეების აზრი სწრაფად და რეგულარულად.", [("თავი 6.1, გვ. 47–51", 47), ("თავი 6.5, გვ. 66–68", 66)])]
+ ("დიმის №1 საჯარო სკოლა", "აზრის შეგროვება და ცვლილება", "როგორ ვკითხოთ მოსწავლეებს აზრი რეგულარულად და როგორ ვაქციოთ პასუხები შემდეგ ნაბიჯად.", [("თავი 6.1, გვ. 47–51", 47), ("თავი 7, გვ. 105–107", 105)]),
+ ("დიმის საჯარო სკოლა", "სწრაფი უკუკავშირი და მშობლის ჩართვა", "როგორ გავიგოთ გაკვეთილზევე, ვის სჭირდება დახმარება, და როგორ ავუხსნათ მშობელს შეფასება რუბრიკით.", [("თავი 6.5, გვ. 66–68", 66), ("თავი 6.13, გვ. 102", 102)])]
 WITH = [("student-feedback", "უკუკავშირი მოსწავლისგან მასწავლებელს"), ("summative", "თვითშეფასება იმავე კრიტერიუმებით, რომლითაც მასწავლებელი აფასებს"), ("critical-friend", "კოლეგის უკუკავშირი გაკვეთილზე")]
 page("formative", "განმავითარებელი შეფასება", "თვითშეფასება, რეფლექსია და უკუკავშირი გაკვეთილზე: მოკლე ამონარიდები წიგნიდან, გვერდების მითითებით.",
  head("formative", "განმავითარებელი შეფასება", "ცხრა მარტივი ხერხი გაკვეთილისთვის, დალაგებული ჩვენი სკოლების სამ საჭიროებაზე. აირჩიეთ ერთი და სცადეთ ერთ კლასში.") +
