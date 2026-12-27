@@ -17,6 +17,9 @@ def tr(s):
     if not re.search("[ა-ჰ]", core): return s
     if core not in EN: raise SystemExit("თარგმანი აკლია (_src/en.json): " + core)
     return s.replace(core, EN[core])
+# ნომერი იცვლება ყოველ ცვლილებაზე, რომ ბრაუზერმა ძველი ფაილი არ აჩვენოს
+import hashlib
+VER = hashlib.md5(b"".join(open(os.path.join(R, f), "rb").read() for f in ("js/app.js", "css/style.css", "_src/en.json"))).hexdigest()[:8]
 def english(path, out, url, en, SW):
     ka = "/" if path == "index" else f"/{path}.html"
     parts = re.split(r'(<article [^>]*class="doc">.*?</article>)', out, flags=re.S)
@@ -80,7 +83,7 @@ def page(path, title, desc, body, here=""):
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://nana-marghania.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#123f3a">
 <link rel="icon" href="{ICON}">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css?v={VER}">
 </head>
 <body>
 <a class="skip" href="#main">შინაარსზე გადასვლა</a>
@@ -98,7 +101,7 @@ def page(path, title, desc, body, here=""):
 <footer><div class="wrap"><div class="own"><p>© 2026 ნანა მარღანია, მენტორი მასწავლებელი. ბაღდათის საგანმანათლებლო რესურსცენტრი</p><p class="rights">დოკუმენტების გამოყენების, მორგებისა და გაზიარებისას ავტორის მითითება აუცილებელია. კომერციული მიზნით გამოყენება დაუშვებელია.</p></div><p class="views"><span id="views" hidden>{ICO}<span>ნახვები: <b data-stat="views"></b></span><span>გამოყენება: <b data-stat="uses"></b></span></span><span>დათვლა ქუქი-ფაილებს არ იყენებს.</span></p><p class="footlinks"><a href="/about.html#contact">მოგვწერეთ</a><a href="#main">გვერდის დასაწყისი</a></p></div></footer>
 {WRITE}
 <script src="/js/content.js"></script>
-<script src="/js/app.js"></script>
+<script src="/js/app.js?v={VER}"></script>
 </body>
 </html>
 '''
@@ -258,7 +261,7 @@ LOOK = {
  "critical-friend": ("coral", ["pv-critical-friend-4", "pv-critical-friend-1", "pv-critical-friend-7"]),
  "teacher-tips": ("blue", ["pv-teacher-tips-1"]),
  "wall": ("coral", ["wall-1", "wall-2", "wall-3"]),
- "parent-card": ("teal", ["pv-parent-card-1", "pv-parent-card-2"]),
+ "parent-card": ("teal", ["pv-parent-card-1"]),
  "data-summary": ("blue", ["pv-data-summary-1"]),
  "practice-card": ("sun", ["pv-practice-card-1"]),
  "reading": ("teal", ["pv-reading-2", "pv-reading-1", "pv-reading-4"]),
@@ -266,7 +269,8 @@ LOOK = {
 WIDE = {"wall", "council-of-europe", "intervention-plan"}
 def stage(i):
     ims = LOOK[i][1]
-    return f'<div class="stage{" wide" if i in WIDE else ""}{" one" if len(ims) == 1 else ""}" aria-hidden="true">' + "".join(f'<img src="/img/{m}.webp" alt="" loading="lazy">' for m in ims) + "</div>"
+    ims = ims[:1]  # მარცხნივ თემატური ნახატია (_src/scenes.py), მარჯვნივ დოკუმენტი
+    return f'<div class="stage scene sc-{i}{" wide" if i in WIDE else ""}{" one" if len(ims) == 1 else ""}" aria-hidden="true">' + "".join(f'<img src="/img/{m}.webp" alt="" loading="lazy">' for m in ims) + "</div>"
 
 rows = ""
 for t in TOOLS:
