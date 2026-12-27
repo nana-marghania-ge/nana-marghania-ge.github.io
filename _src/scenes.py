@@ -80,7 +80,32 @@ def council():
 
 SCENES = {"focus-group": ("blue", focus_group), "questionnaire": ("teal", questionnaire), "swot": ("blue", swot), "intervention-plan": ("teal", plan), "student-feedback": ("coral", feedback), "summative": ("plum", summative), "critical-friend": ("coral", friend),
           "teacher-tips": ("blue", tips), "wall": ("sun", wall), "data-summary": ("blue", data), "practice-card": ("sun", practice), "reading": ("teal", reading), "council-of-europe": ("plum", council)}
+# ---------- სკოლების ბარათები (360x190) და მთავარი გვერდი (460x400) ----------
+def cloud(x, y, s=1): return g(x, y, s, c(0, 0, 12, "#fff", ' opacity=".85"') + c(15, -6, 15, "#fff", ' opacity=".85"') + c(32, 0, 12, "#fff", ' opacity=".85"') + r(0, 0, 32, 12, "#fff", 0, ' opacity=".85"'))
+def tree(x, y, s=1, f="#58a487"): return g(x, y, s, r(-3, -20, 6, 22, "#8a5a2c"), c(0, -34, 18, f), c(-11, -24, 12, f), c(11, -24, 12, f))
+def school(x, y, s, wall, roof, flag=SUN):
+    win = "".join(r(-78 + i*26 + (52 if i > 1 else 0), -44, 16, 18, "#cfe6f2", 2, ' stroke="#fff" stroke-width="2.500"') for i in range(4))
+    return g(x, y, s, r(-88, -58, 176, 58, wall, 2), r(-94, -66, 188, 10, roof, 2), win, r(-26, -78, 52, 78, wall), p("M-34-76 0-104 34-76z", roof), c(0, -84, 7, "#fff"), l("M0-88v4l3 2", PINE, 1.6), r(-11, -30, 22, 30, roof, 2), r(-17, -62, 34, 16, "#cfe6f2", 2, ' stroke="#fff" stroke-width="2.500"'), l("M0-104v-22", "#50625f", 2.5), p("M1-126h20l-5 6 5 6H1z", flag))
+def land(sky, hill, near): return r(0, 0, 360, 190, sky) + p("M0 104q70-44 150-16 90-46 210 4v98H0z", hill) + p("M0 140q180-26 360 0v50H0z", near)
+def bench(): return r(0, 172, 360, 18, "#c99463") + r(0, 168, 360, 8, "#dcae7e")
+def obcha():
+    return (land("#dcedf5", "#a9d0bd", "#7fb79f") + cloud(24, 30) + cloud(290, 26, .8) + tree(20, 134, .9) + school(180, 128, .82, "#f6e3bf", CORAL) + tree(342, 134, .9, "#439a8c") +
+            person(82, 118, .62, SUN, style="long") + person(278, 118, .62, BLUE, "#2b2320", collar=True) + bench() + bubble(100, 58, 48, 26, tick(112, 71, .8) + lines(130, 71, [10], w=2.5)) + bubble(214, 58, 46, 26, star(229, 71, .75) + star(246, 71, .75), "#fff", False) + sheet(152, 168, 54, 14))
+def dimi1():
+    lap = r(140, 104, 104, 66, "#50625f", 6) + r(146, 110, 92, 54, "#fff", 2) + "".join(r(153, 117 + i*15, 9, 9, "#fff", 2, f' stroke="{BLUE}" stroke-width="2"') + lines(168, 122 + i*15, [[56, 42, 50][i]], w=2.5) for i in range(3)) + tick(154, 121, .7) + tick(154, 151, .7) + p("M126 176l10-8h112l10 8z", "#e9dcc3")
+    return (land("#fdeed0", "#b9d8a6", "#8fbf8a") + c(312, 34, 17, "#ffd45e") + cloud(34, 34, .9) + school(196, 126, .78, "#fff", BLUE, CORAL) + tree(20, 138, .9) + tree(346, 138, .85, "#439a8c") + person(78, 118, .64, "#58a487", "#6b4226", collar=True) + person(300, 122, .6, PLUM, style="pony") + bench() + lap)
+def dimi():
+    box = p("M252 128h62v44h-62z", "#fff") + r(246, 120, 74, 10, "#e9dcc3", 3) + p("m270 98 24-3 4 26h-26z", "#fff") + lines(276, 104, [12, 12], w=2) + r(264, 123, 38, 4, PINE, 2) + tick(276, 151, 1.1, TEAL)
+    return (land("#e4eefa", "#b3d2c8", "#86bba6") + cloud(296, 28, .9) + cloud(16, 26, .8) + school(176, 126, .8, "#f3d2c2", TEAL) + tree(344, 118, .8) + person(64, 114, .66, CORAL, style="bun") + person(136, 128, .54, SUN, "#6b4226") + person(200, 128, .54, BLUE, style="pony") + bench() + box + sheet(90, 169, 44, 12))
+def home():
+    ring = c(230, 176, 168, "#d2e6e0") + c(230, 176, 118, "#e8f0ee")
+    board = r(122, 34, 216, 132, "#1d4b44", 8, ' stroke="#b98a5a" stroke-width="8"') + "".join(r(148 + i*44, 142 - h, 30, h, k, 3) for i, (h, k) in enumerate(((26, "#a9cbc4"), (46, "#c9dfd9"), (68, "#e8f0ee"), (92, SUN)))) + l("M150 104l44-20 44-14 58-26m0 0-14-1m14 1-7 12", "#fff", 3.5)
+    return (ring + shelf(8, 112) + plant(430, 330, 1.15) + board + person(82, 226, 1.12, SUN, style="long") + person(188, 220, 1.08, TEAL, "#2b2320", collar=True) + person(294, 224, 1.08, CORAL, style="bun") + person(388, 236, .98, BLUE, "#6b4226") +
+            r(0, 326, 460, 74, "#c99463") + r(0, 320, 460, 14, "#dcae7e") + p("M136 352l14-26h72l12 26z", "#fff") + lines(156, 334, [52, 56, 44], w=2.5) + p("M252 354l8-24h66l14 24z", "#fff") + tick(268, 342, 1.2) + lines(290, 338, [30, 34], w=2.5) + p("M40 316h28l-4 28H44z", BLUE) + l("M40 322q-13 0-9 9 2 6 12 5", BLUE, 4) + r(352, 338, 66, 12, "#58a487", 3) + r(358, 326, 56, 12, SUN, 3))
+CARDS = {"school-obcha": (360, 190, obcha), "school-dimi1": (360, 190, dimi1), "school-dimi": (360, 190, dimi), "home": (460, 400, home)}
 if __name__ == "__main__":
+    for i, (w, h, f) in CARDS.items():
+        open(os.path.join(OUT, f"scene-{i}.svg"), "w", encoding="utf8").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">' + f() + "</svg>\n")
     import re
     look = dict(re.findall(r'"([\w-]+)": \("(\w+)", \[', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build.py"), encoding="utf8").read()))
     for i, (_, f) in SCENES.items():
