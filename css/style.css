@@ -211,3 +211,7 @@ li:hover>.ico,a:hover>.ico{transform:rotate(-6deg) scale(1.1)}
 @media(max-width:900px){.trio{grid-template-columns:1fr}}
 @media print{.trio{grid-template-columns:repeat(3,1fr);gap:14px 20px}.needblock{margin-top:18px;break-inside:avoid}.needblock h2{font-size:1.25rem}.needblock .intro{margin:2px 0 8px}.trio h3{font-size:1rem}.trio p{font-size:.86rem;line-height:1.45}}
 @media print{.noprint{display:none}.trio p.pages a{padding:0;margin-right:12px}}
+.wrap.needblock{margin-top:0}
+.schools .read a{display:inline-block;padding:6px 0}
+@media print{.lined{border:0}.split .text p{font-size:.86rem;line-height:1.45;margin:0 0 6px}.wrap.split h2{font-size:1.25rem;margin:0 0 4px}}
+@media print{.lined,.lined~section{padding-block:10px}}
