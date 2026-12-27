@@ -4,8 +4,8 @@ S = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(S)
 esc = html.escape
 def e(tag, key, text, cls=""):
     return f'<{tag}{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} data-edit="{key}">{esc(text, quote=False)}</{tag}>'
-NAV = [("tools", "ინსტრუმენტები"), ("assess", "თვითშეფასება"), ("schools", "სკოლები"), ("library", "ლიტერატურა"), ("about", "მენტორი")]
-ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123f3a'/%3E%3Cpath d='M6 24h6v-6h6v-6h7' fill='none' stroke='%23f2b632' stroke-width='3.5'/%3E%3C/svg%3E"
+NAV = [("tools", "ინსტრუმენტები"), ("assess", "თვითშეფასება"), ("schools", "სკოლები"), ("calendar", "კალენდარი"), ("library", "ლიტერატურა"), ("about", "მენტორი")]
+ICON = "/img/icon.svg"
 SITE = "https://nana-marghania-ge.github.io"
 
 # ---------- ინგლისური ვერსია ----------
@@ -72,7 +72,7 @@ def page(path, title, desc, body, here=""):
 <body>
 <a class="skip" href="#main">შინაარსზე გადასვლა</a>
 <header class="top"><div class="wrap bar">
-<a class="brand" href="/">თვითშეფასებიდან განვითარებამდე</a>
+<a class="brand" href="/"><img src="/img/logo.svg" width="34" height="35" alt=""><span>თვითშეფასებიდან განვითარებამდე</span></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>მენიუ</span></button>
 <nav id="nav" aria-label="მთავარი მენიუ">{nav}</nav>
 {BELL}
@@ -204,12 +204,16 @@ STEPS = [("თვითშეფასება", "სად ვართ ახ
 PLAN = [("მომზადება", "შესრულებულია", ["ფოკუს-ჯგუფები მასწავლებლებთან, მოსწავლეებთან და მშობლებთან", "სკოლების საჭიროებების ანალიზი", "კრიტერიუმებისა და ინსტრუმენტების შემუშავება და განხილვა"]),
  ("განხორციელება", "დეკემბრიდან", ["ინსტრუმენტების გამოცდა კლასებში", "ჩართვა სკოლის ხარისხის განვითარების გეგმაში", "მონაცემების ანალიზი და კონსულტაცია თითოეულ სკოლასთან"]),
  ("მონიტორინგი და რეფლექსია", "სასწავლო წლის ბოლოს", ["ანალიტიკური ანგარიში", "საუკეთესო გამოცდილების გაზიარება სკოლებს შორის"])]
+START = [("აირჩიეთ", "ის ინსტრუმენტი, რომელიც თქვენი სკოლის ფოკუს-ჯგუფის მიგნებას პასუხობს."), ("მოარგეთ", "საგანს, ასაკს და კლასის რესურსს. შეცვლა თავისუფლად შეიძლება."),
+ ("გამოსცადეთ", "ერთ კლასში და ჩაინიშნეთ, რა შეიცვალა მოსწავლეებთან."), ("გაუზიარეთ", "თქვენი ვერსია და ნიმუში სხვებს. ასე იზრდება ეს ბაზა.")]
 page("index", "თვითშეფასებიდან განვითარებამდე", "ნანა მარღანიას საგანმანათლებლო პლატფორმა სკოლებისთვის: თვითშეფასება, რეფლექსია, უკუკავშირი და მზა ინსტრუმენტები.",
- f'''<section class="hero"><div class="wrap"><h1>{e("span", "home.h1", "თვითშეფასებიდან")} {e("span", "home.h2", "განვითარებამდე", "gold")}</h1>
+ f'''<section class="hero"><div class="wrap"><img class="emblem" src="/img/logo.svg" width="250" height="260" alt=""><h1>{e("span", "home.h1", "თვითშეფასებიდან")} {e("span", "home.h2", "განვითარებამდე", "gold")}</h1>
 {e("p", "home.lead", "სკოლების თანამშრომლობისა და რეფლექსიის სივრცე. აქ თავმოყრილია ინსტრუმენტები, რომლებიც სამ სკოლასთან ერთად შევიმუშავეთ ფოკუს-ჯგუფების მიგნებებზე დაყრდნობით.", "lead")}
 <p class="actions"><a class="btn" href="/assess.html">შეაფასეთ თქვენი სკოლა</a><a class="link" href="/tools.html">ყველა ინსტრუმენტი</a></p>
 <ol class="steps">{"".join(f'<li><a href="{u}"><b>{a}</b><span>{b}</span></a></li>' for a, b, u in STEPS)}</ol></div></section>
 <section><div class="wrap split">{e("h2", "home.need", "რა გჭირდებათ დღეს?")}<ul class="needs">{"".join(f'<li><a href="/tools/{i}.html">{e("b", f"need.{i}", q)}{e("span", i + ".name", T[i]["name"])}</a></li>' for i, q in NEED)}</ul></div></section>
+<section class="lined"><div class="wrap">{e("h2", "start.title", "როგორ დავიწყოთ")}{e("p", "start.intro", "დაიწყეთ ერთი ინსტრუმენტით და ერთი კლასით. ყოველი გამოყენება სკოლის თვითშეფასებისთვისაც გამოდგება და მასწავლებლის პორტფოლიოსთვისაც.", "intro")}
+<ol class="howto">{"".join(f'<li>{e("h3", f"start{i}.a", a)}{e("p", f"start{i}.b", t)}</li>' for i, (a, t) in enumerate(START))}</ol></div></section>
 <section class="tint idea"><div class="wrap">{e("p", "home.idea", "თვითშეფასება არ არის მხოლოდ არსებული მდგომარეობის აღწერა. ეს არის პრობლემების სიღრმისეული გააზრების, გადაწყვეტილებების მიღებისა და სკოლის უწყვეტი განვითარების საფუძველი.")}</div></section>
 <section><div class="wrap">{e("h2", "home.plan", "სამოქმედო გეგმა")}{e("p", "home.planintro", "მენტორინგი სამ ეტაპად მიმდინარეობს. ინსტრუმენტების შემუშავება და განხილვა სამივე სკოლასთან დასრულდა, დეკემბრიდან იწყება მათი გამოცდა და სკოლის სისტემაში ჩართვა.", "intro")}
 <ol class="plan">{"".join(f'<li>{e("p", f"plan{i}.when", w, "tag")}{e("h3", f"plan{i}.name", n)}<ul>{"".join(e("li", f"plan{i}.{j}", x) for j, x in enumerate(xs))}</ul></li>' for i, (n, w, xs) in enumerate(PLAN))}</ol></div></section>
@@ -240,6 +244,26 @@ page("schools", "პარტნიორი სკოლები", "სამ�
 <div><p id="planCount" class="count"></p><ul id="planList" class="planlist"></ul><div class="row"><button class="quiet" type="button" id="planCsv">ცხრილის ჩამოტვირთვა (CSV)</button></div></div></div></div></section>
 <section><div class="wrap split"><div>{e("h2", "exp.title", "სკოლების გამოცდილება")}{e("p", "exp.intro", "ეს ბაზა სკოლების მორგებული ვერსიებითა და ნიმუშებით იზრდება. თუ ინსტრუმენტი თქვენს საგანს მოარგეთ ან კლასში გამოსცადეთ, ატვირთეთ Teams-ის გუნდის „თვითშეფასება და რეფლექსია – ბაღდათის სკოლები“ საქაღალდეში „სკოლების გამოცდილება“, თქვენი სკოლის ქვესაქაღალდეში.", "intro")}</div>
 <ul class="needs plain">{"".join(f'<li>{e("b", f"exp{i}.a", a)}{e("span", f"exp{i}.b", b)}</li>' for i, (a, b) in enumerate(EXP))}</ul></div></section>''', "schools")
+
+# ---------- კალენდარი ----------
+# ღონისძიებები: _src/events.json (kind: შეხვედრა, ვადა ან ეტაპი; time შეიძლება ცარიელი იყოს)
+EVENTS = sorted(json.load(open(f"{S}/events.json", encoding="utf8")), key=lambda x: x["date"])
+KIND = {"შეხვედრა": "meet", "ვადა": "due", "ეტაპი": "stage"}
+def event(x):
+    d = ".".join(reversed(x["date"].split("-")))
+    when = f'<time datetime="{x["date"]}">{d}</time>' + (f'<span>{x["time"]}</span>' if x["time"] else "")
+    return f'<li class="{KIND[x["kind"]]}" data-date="{x["date"]}" data-time="{x["time"]}" tabindex="-1"><p class="when">{when}<span>{x["kind"]}</span></p><h3>{esc(x["title"])}</h3><p class="place">{esc(x["place"])}</p><p class="what">{esc(x["note"])}</p></li>'
+RHYTHM = [("ყოველ კვირას", "გამოწვევების კედლის შეჯამება პარასკევს", "დამრიგებელი და კლასი"), ("თვეში ან სემესტრში ერთხელ", "კრიტიკული მეგობრის ციკლი", "მასწავლებლების წყვილები"),
+ ("შემაჯამებლისას", "თვითშეფასება და ურთიერთშეფასება რუბრიკით", "საგნის მასწავლებელი"), ("სემესტრის ბოლოს", "მოსწავლის უკუკავშირის ფორმა, შეჯამება და ერთი ცვლილება", "საგნის მასწავლებელი"),
+ ("წლის ბოლოს", "ფოკუს-ჯგუფი ან გამოკითხვა: რა შეიცვალა", "სამუშაო ჯგუფი"), ("წლის ბოლოს", "სამი სკოლის ერთობლივი შეხვედრა და გამოცდილების გაზიარება", "სამუშაო ჯგუფები და მენტორი")]
+page("calendar", "კალენდარი", "შეხვედრები, ვადები, ეტაპები და სკოლის წლიური რიტმი.",
+ head("calendar", "კალენდარი", "შეხვედრები, ვადები და ეტაპები ერთ ადგილას. ნებისმიერი ღონისძიება შეგიძლიათ თქვენს ტელეფონის ან Outlook-ის კალენდარში დაამატოთ.") +
+ f'''<section class="tight"><div class="wrap calbox"><div class="cal" id="cal" hidden><div class="calhead"><button type="button" id="calPrev" aria-label="წინა თვე">‹</button><h2 id="calTitle" aria-live="polite"></h2><button type="button" id="calNext" aria-label="შემდეგი თვე">›</button></div>
+<div class="calgrid" id="calGrid"></div><p class="legend"><span class="meet">შეხვედრა</span><span class="due">ვადა</span><span class="stage">ეტაპი</span></p></div>
+<div><h2>რა იგეგმება</h2><p id="noEvents" hidden>ახალი ღონისძიება ჯერ არ არის დაგეგმილი.</p><ul class="events" id="events">{"".join(event(x) for x in EVENTS)}</ul><details id="pastBox" hidden><summary>უკვე ჩატარდა</summary><ul class="events" id="past"></ul></details></div></div></section>
+<section class="tint tight"><div class="wrap">{e("h2", "rhythm.title", "სკოლის წლიური რიტმი")}{e("p", "rhythm.intro", "ეს ნიმუშია: სკოლა მას თავისი განვითარების გეგმაში გადაიტანს და პასუხისმგებლებს დაუნიშნავს.", "intro")}
+<table class="rhythm"><thead><tr><th>როდის</th><th>რა</th><th>ვინ</th></tr></thead><tbody>{"".join("<tr>" + "".join(e("td", f"rh{i}.{j}", c) for j, c in enumerate(row)) + "</tr>" for i, row in enumerate(RHYTHM))}</tbody></table>
+<p><a class="more" href="/schools.html#planner">დაგეგმეთ თქვენი სკოლის აქტივობა</a></p></div></section>''', "calendar")
 
 # ---------- ლიტერატურა ----------
 LIT = json.load(open(f"{S}/lit.json", encoding="utf8"))

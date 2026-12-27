@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>კალენდარი | თვითშეფასებიდან განვითარებამდე</title>
+<meta name="description" content="შეხვედრები, ვადები, ეტაპები და სკოლის წლიური რიტმი.">
+<meta property="og:title" content="კალენდარი">
+<meta property="og:description" content="შეხვედრები, ვადები, ეტაპები და სკოლის წლიური რიტმი.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nana-marghania-ge.github.io/calendar.html">
+<meta property="og:image" content="https://nana-marghania-ge.github.io/img/share.png">
+<link rel="canonical" href="https://nana-marghania-ge.github.io/calendar.html">
+<link rel="alternate" hreflang="ka" href="https://nana-marghania-ge.github.io/calendar.html">
+<link rel="alternate" hreflang="en" href="https://nana-marghania-ge.github.io/en/calendar.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#123f3a">
+<link rel="icon" href="/img/icon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">შინაარსზე გადასვლა</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="/"><img src="/img/logo.svg" width="34" height="35" alt=""><span>თვითშეფასებიდან განვითარებამდე</span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>მენიუ</span></button>
+<nav id="nav" aria-label="მთავარი მენიუ"><a href="/tools.html">ინსტრუმენტები</a><a href="/assess.html">თვითშეფასება</a><a href="/schools.html">სკოლები</a><a href="/calendar.html" aria-current=page>კალენდარი</a><a href="/library.html">ლიტერატურა</a><a href="/about.html">მენტორი</a></nav>
+<div class="bell"><button type="button" id="bell" aria-expanded="false" aria-controls="news" aria-label="ახალი მასალა"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="count" id="bellCount" hidden></span></button>
+<div class="panel" id="news" hidden><h2>ახალი მასალა</h2><ul class="needs"><li data-id="2026-12-27 /calendar.html"><a href="/calendar.html"><b>კალენდარი და სკოლის წლიური რიტმი</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-27">27.12.2026</time></span></a></li><li data-id="2026-12-27 /tools/teacher-tips.html"><a href="/tools/teacher-tips.html"><b>მეთოდური რჩევები მასწავლებლებისა და დირექციისთვის</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-27">27.12.2026</time></span></a></li><li data-id="2026-12-27 /tools.html"><a href="/tools.html"><b>ყველა ინსტრუმენტის ამოსაბეჭდი ვერსია</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-27">27.12.2026</time></span></a></li><li data-id="2026-12-27 /library.html"><a href="/library.html"><b>საძიებო-სამოქმედო კვლევა: სახელმძღვანელო მასწავლებლებისთვის</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-27">27.12.2026</time></span></a></li></ul></div></div>
+<a class="lang" href="/en/calendar.html" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
+</div></header>
+<main id="main">
+<section class="band"><div class="wrap"><h1 data-edit="calendar.title">კალენდარი</h1><p class="lead" data-edit="calendar.intro">შეხვედრები, ვადები და ეტაპები ერთ ადგილას. ნებისმიერი ღონისძიება შეგიძლიათ თქვენს ტელეფონის ან Outlook-ის კალენდარში დაამატოთ.</p></div></section><section class="tight"><div class="wrap calbox"><div class="cal" id="cal" hidden><div class="calhead"><button type="button" id="calPrev" aria-label="წინა თვე">‹</button><h2 id="calTitle" aria-live="polite"></h2><button type="button" id="calNext" aria-label="შემდეგი თვე">›</button></div>
+<div class="calgrid" id="calGrid"></div><p class="legend"><span class="meet">შეხვედრა</span><span class="due">ვადა</span><span class="stage">ეტაპი</span></p></div>
+<div><h2>რა იგეგმება</h2><p id="noEvents" hidden>ახალი ღონისძიება ჯერ არ არის დაგეგმილი.</p><ul class="events" id="events"><li class="meet" data-date="2026-12-18" data-time="19:00" tabindex="-1"><p class="when"><time datetime="2026-12-18">18.12.2026</time><span>19:00</span><span>შეხვედრა</span></p><h3>შეხვედრა N3: ინსტრუმენტების განხილვა</h3><p class="place">ონლაინ, Microsoft Teams</p><p class="what">შეხსენება წინა შეხვედრებიდან, ინსტრუმენტების არჩევა და შეთანხმება შემდეგ ნაბიჯებზე.</p></li></ul><details id="pastBox" hidden><summary>უკვე ჩატარდა</summary><ul class="events" id="past"></ul></details></div></div></section>
+<section class="tint tight"><div class="wrap"><h2 data-edit="rhythm.title">სკოლის წლიური რიტმი</h2><p class="intro" data-edit="rhythm.intro">ეს ნიმუშია: სკოლა მას თავისი განვითარების გეგმაში გადაიტანს და პასუხისმგებლებს დაუნიშნავს.</p>
+<table class="rhythm"><thead><tr><th>როდის</th><th>რა</th><th>ვინ</th></tr></thead><tbody><tr><td data-edit="rh0.0">ყოველ კვირას</td><td data-edit="rh0.1">გამოწვევების კედლის შეჯამება პარასკევს</td><td data-edit="rh0.2">დამრიგებელი და კლასი</td></tr><tr><td data-edit="rh1.0">თვეში ან სემესტრში ერთხელ</td><td data-edit="rh1.1">კრიტიკული მეგობრის ციკლი</td><td data-edit="rh1.2">მასწავლებლების წყვილები</td></tr><tr><td data-edit="rh2.0">შემაჯამებლისას</td><td data-edit="rh2.1">თვითშეფასება და ურთიერთშეფასება რუბრიკით</td><td data-edit="rh2.2">საგნის მასწავლებელი</td></tr><tr><td data-edit="rh3.0">სემესტრის ბოლოს</td><td data-edit="rh3.1">მოსწავლის უკუკავშირის ფორმა, შეჯამება და ერთი ცვლილება</td><td data-edit="rh3.2">საგნის მასწავლებელი</td></tr><tr><td data-edit="rh4.0">წლის ბოლოს</td><td data-edit="rh4.1">ფოკუს-ჯგუფი ან გამოკითხვა: რა შეიცვალა</td><td data-edit="rh4.2">სამუშაო ჯგუფი</td></tr><tr><td data-edit="rh5.0">წლის ბოლოს</td><td data-edit="rh5.1">სამი სკოლის ერთობლივი შეხვედრა და გამოცდილების გაზიარება</td><td data-edit="rh5.2">სამუშაო ჯგუფები და მენტორი</td></tr></tbody></table>
+<p><a class="more" href="/schools.html#planner">დაგეგმეთ თქვენი სკოლის აქტივობა</a></p></div></section>
+</main>
+<footer><div class="wrap"><p>© 2026 ნანა მარღანია, მენტორი მასწავლებელი. ბაღდათის საგანმანათლებლო რესურსცენტრი</p><a href="#main">გვერდის დასაწყისი</a></div></footer>
+<script src="/js/content.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

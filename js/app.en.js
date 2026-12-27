@@ -50,8 +50,8 @@
   };
   function toolName(id) { return (!EN && (window.CONTENT || {})[id + ".name"]) || TOOLS[id]; }
   function byId(id) { return document.getElementById(id); }
-  function saveFile(name, text, type) {
-    var url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: type + ";charset=utf-8" }));
+  function saveFile(name, text, type, plain) {
+    var url = URL.createObjectURL(new Blob([(plain ? "" : "\ufeff") + text], { type: type + ";charset=utf-8" }));
     var a = el("a", { href: url, download: name });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
@@ -257,6 +257,56 @@
       }).join("\r\n"), "text/csv");
     });
     draw();
+  })();
+
+  // კალენდარი: ღონისძიებები გვერდზევე წერია (_src/events.json)
+  if (byId("cal")) (function () {
+    var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], now = new Date(), cur = new Date(now.getFullYear(), now.getMonth(), 1);
+    function two(n) { return (n < 10 ? "0" : "") + n; }
+    function key(d) { return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()); }
+    var today = key(now), items = Array.prototype.slice.call(document.querySelectorAll("#events li")), past = 0;
+    function part(li, s) { return li.querySelector(s).textContent; }
+    function ics(li) {
+      var d = li.dataset.date.split("-").map(Number), t = li.dataset.time, start, end;
+      function utc(x) { return x.toISOString().replace(/[-:]|\.\d+/g, ""); }
+      if (t) { // თბილისის დრო: UTC+4
+        var from = Date.UTC(d[0], d[1] - 1, d[2], Number(t.slice(0, 2)) - 4, Number(t.slice(3)));
+        start = "DTSTART:" + utc(new Date(from)); end = "DTEND:" + utc(new Date(from + 36e5));
+      } else {
+        start = "DTSTART;VALUE=DATE:" + li.dataset.date.replace(/-/g, "");
+        end = "DTEND;VALUE=DATE:" + utc(new Date(Date.UTC(d[0], d[1] - 1, d[2] + 1))).slice(0, 8);
+      }
+      function safe(s) { return s.replace(/([\\;,])/g, "\\$1"); }
+      saveFile("event-" + li.dataset.date + ".ics", ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//nana-marghania-ge//calendar//KA", "BEGIN:VEVENT",
+        "UID:" + li.dataset.date + "-" + items.indexOf(li) + "@nana-marghania-ge.github.io", "DTSTAMP:" + utc(new Date()), start, end,
+        "SUMMARY:" + safe(part(li, "h3")), "LOCATION:" + safe(part(li, ".place")), "DESCRIPTION:" + safe(part(li, ".what")), "END:VEVENT", "END:VCALENDAR", ""].join("\r\n"), "text/calendar", true);
+    }
+    items.forEach(function (li) {
+      if (li.dataset.date < today) { byId("past").appendChild(li); past++; return; }
+      var add = el("button", { type: "button", class: "quiet", text: "Add to calendar" });
+      add.addEventListener("click", function () { ics(li); }); li.appendChild(add);
+    });
+    byId("pastBox").hidden = !past; byId("noEvents").hidden = past < items.length;
+    function draw() {
+      var grid = byId("calGrid"), y = cur.getFullYear(), m = cur.getMonth(), n = new Date(y, m + 1, 0).getDate(), i;
+      byId("calTitle").textContent = MONTHS[m] + " " + y; grid.textContent = "";
+      DAYS.forEach(function (d) { grid.appendChild(el("span", { class: "dow", text: d })); });
+      for (i = (cur.getDay() + 6) % 7; i > 0; i--) grid.appendChild(el("span"));
+      for (i = 1; i <= n; i++) (function (day) {
+        var k = key(new Date(y, m, day)), on = items.filter(function (li) { return li.dataset.date === k; });
+        var cell = el(on.length ? "button" : "span", { class: "day" + (k === today ? " today" : "") + (on.length ? " " + on[0].className : ""), text: String(day) });
+        if (k === today) cell.setAttribute("aria-current", "date");
+        if (on.length) {
+          cell.type = "button"; cell.setAttribute("aria-label", day + " " + MONTHS[m] + ": " + on.map(function (li) { return part(li, "h3"); }).join("; "));
+          cell.addEventListener("click", function () { if (k < today) byId("pastBox").open = true; on[0].focus({ preventScroll: true }); on[0].scrollIntoView({ block: "nearest" }); });
+        }
+        grid.appendChild(cell);
+      })(i);
+    }
+    byId("calPrev").addEventListener("click", function () { cur.setMonth(cur.getMonth() - 1); draw(); });
+    byId("calNext").addEventListener("click", function () { cur.setMonth(cur.getMonth() + 1); draw(); });
+    byId("cal").hidden = false; draw();
   })();
 
   // ფანქრით შეცვლილი ტექსტები (js/content.js) ანაცვლებს საწყისს
