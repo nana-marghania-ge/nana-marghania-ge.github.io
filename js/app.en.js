@@ -327,14 +327,16 @@
   // ნახვების სტატისტიკა: nana-marghania.goatcounter.com. cookie-ები და გარე სკრიპტი არ გამოიყენება.
   // მფლობელის ბრაუზერი (ფანქრის გასაღებით), ავტომატური ტესტები და ლოკალური ვერსია არ ითვლება.
   var STATS = "https://nana-marghania.goatcounter.com";
+  // ns=true: ყოველი გახსნა ითვლება, ერთი ადამიანის განმეორებითიც
   function count(path, title, event) {
     var own = null; try { own = localStorage.getItem("editorKey"); } catch (e) {}
     if (own || navigator.webdriver || location.hostname !== "nana-marghania-ge.github.io" || !navigator.sendBeacon) return;
     var from = !event && document.referrer.indexOf(location.origin) !== 0 ? document.referrer : "";
-    navigator.sendBeacon(STATS + "/count?p=" + encodeURIComponent(path) + "&t=" + encodeURIComponent(title) + (event ? "&e=true" : "") +
+    navigator.sendBeacon(STATS + "/count?p=" + encodeURIComponent(path) + "&t=" + encodeURIComponent(title) + "&ns=true" + (event ? "&e=true" : "") +
       (from ? "&r=" + encodeURIComponent(from) : "") + "&s=" + screen.width + "&rnd=" + Math.random().toString(36).slice(2, 7));
   }
-  count(location.pathname.replace(/index\.html$/, ""), document.title);
+  function view() { count(location.pathname.replace(/index\.html$/, ""), document.title); }
+  view(); window.addEventListener("pageshow", function (e) { if (e.persisted) view(); });
   function clicked(e) {
     var a = e.target.closest && e.target.closest('a[href^="/docs/"]'); if (!a || (e.type === "auxclick" && e.button !== 1)) return;
     var file = a.getAttribute("href").slice(6); count("file-" + file, "File: " + file, true);
