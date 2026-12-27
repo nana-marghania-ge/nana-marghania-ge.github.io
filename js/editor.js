@@ -3,7 +3,7 @@
   "use strict";
   var el = window.SITE.el, API = "https://api.github.com/repos/nana-marghania-ge/nana-marghania-ge.github.io/contents/js/content.js";
   var NEW_KEY = "https://github.com/settings/personal-access-tokens/new";
-  var MUST = "h1 span,h2,h3,legend"; // ეს ტექსტები ცარიელი ვერ იქნება
+  var MUST = "h1,h2,h3,legend,h1 span,a span,a b,dt"; // ეს ტექსტები ცარიელი ვერ იქნება
   var original = {}, editing = false;
   function getKey() { try { return localStorage.getItem("editorKey"); } catch (e) { return null; } }
 
@@ -76,7 +76,7 @@
     busy(true); msg.textContent = "იტვირთება…";
     load().then(function (r) {
       window.SITE.apply(r.content); editing = true; original = {};
-      document.getElementById("result").hidden = true;
+      var res = document.getElementById("result"); if (res) res.hidden = true;
       fields().forEach(function (n) {
         original[n.dataset.edit] = clean(n);
         n.contentEditable = "true"; n.setAttribute("role", "textbox");
@@ -134,5 +134,6 @@
     document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s+/g, " "));
   });
   window.addEventListener("beforeunload", function (e) { if (editing && Object.keys(changes()).length) e.preventDefault(); });
+  document.addEventListener("click", function (e) { if (editing && e.target.closest("[data-edit]") && e.target.closest("a")) e.preventDefault(); }, true);
   view(); if (!getKey()) askKey();
 })();

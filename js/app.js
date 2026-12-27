@@ -6,21 +6,25 @@
       "სკოლის განვითარების პრიორიტეტები ყველა თანამშრომლისთვის გასაგებია.",
       "გადაწყვეტილებებს მონაცემებსა და მტკიცებულებებზე დაყრდნობით ვიღებთ.",
       "მასწავლებლები მონაწილეობენ სკოლის გეგმის შედგენასა და გადახედვაში."],
+      tools: ["focus-group","swot"],
       ask: ["რომელი ბოლო გადაწყვეტილება მივიღეთ მტკიცებულებების გარეშე და რა შედეგი მოჰყვა?", "როგორ გავიგებთ, რომ ჩვენი პრიორიტეტები ყველას ერთნაირად ესმის?"] },
     { name: "სწავლება და სწავლა", items: [
       "მასწავლებლები ერთმანეთის გაკვეთილებს ესწრებიან და განიხილავენ.",
       "მოსწავლეთა შედეგების ანალიზი სწავლების დაგეგმვაზე აისახება.",
       "მოსწავლეები საკუთარ სწავლას თავადაც აფასებენ."],
+      tools: ["student-feedback","summative"],
       ask: ["რა შევცვალეთ სწავლებაში მოსწავლეთა ბოლო შედეგების მიხედვით?", "რა უშლის ხელს მასწავლებლებს, დაესწრონ ერთმანეთის გაკვეთილებს?"] },
     { name: "რეფლექსია და უკუკავშირი", items: [
       "გუნდური რეფლექსიისთვის რეგულარულად გამოვყოფთ დროს.",
       "უკუკავშირი კონკრეტულია და შემდეგ ნაბიჯს აჩვენებს.",
       "სირთულეებზე ღიად ვსაუბრობთ და დამნაშავეს არ ვეძებთ."],
+      tools: ["critical-friend","wall"],
       ask: ["ბოლო უკუკავშირის შემდეგ რა შეიცვალა პრაქტიკაში?", "რა გვჭირდება, რომ სირთულეებზე საუბარი უსაფრთხო იყოს?"] },
     { name: "დაგეგმვა და მონიტორინგი", items: [
       "თითოეულ აქტივობას ჰყავს პასუხისმგებელი პირი და აქვს ვადა.",
       "აქტივობის შედეგს წინასწარ შეთანხმებული ნიშნებით ვამოწმებთ.",
       "შესრულებულ სამუშაოს მტკიცებულებებით ვადასტურებთ."],
+      tools: ["intervention-plan","council-of-europe"],
       ask: ["რომელი დაგეგმილი აქტივობა დარჩა შეუსრულებელი და რატომ?", "რა მტკიცებულება დაგვარწმუნებს, რომ აქტივობამ შედეგი მოიტანა?"] }
   ];
   var store = {
@@ -37,6 +41,20 @@
     return n;
   }
 
+  var TOOLS = {
+    "focus-group": "ფოკუს-ჯგუფის კითხვები", "swot": "SWOT ანალიზი", "intervention-plan": "ინტერვენციების დაგეგმვის ინსტრუმენტი",
+    "student-feedback": "მოსწავლის უკუკავშირის ფორმა", "summative": "თვითშეფასება და ურთიერთშეფასება შემაჯამებელში",
+    "critical-friend": "კრიტიკული მეგობარი", "wall": "გამოწვევების კედელი", "council-of-europe": "ევროპის საბჭოს მაგალითები"
+  };
+  function toolName(id) { return (window.CONTENT || {})[id + ".name"] || TOOLS[id]; }
+  function byId(id) { return document.getElementById(id); }
+  function saveFile(name, text, type) {
+    var url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: type + ";charset=utf-8" }));
+    var a = el("a", { href: url, download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
   // მენიუ
   var menu = document.querySelector(".menu"), nav = document.getElementById("nav");
   function setMenu(open) { menu.setAttribute("aria-expanded", open); nav.classList.toggle("open", open); }
@@ -45,6 +63,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
 
   // თვითშეფასება
+  if (byId("assessForm")) (function () {
   var form = document.getElementById("assessForm"), result = document.getElementById("result");
   var answers = store.get("assess"), total = AREAS.length * 3;
   AREAS.forEach(function (area, a) {
@@ -88,7 +107,7 @@
   function showResult() {
     var scores = AREAS.map(function (area, a) {
       return {
-        name: document.querySelector("[data-edit=area" + a + "]").textContent,
+        tools: area.tools, name: document.querySelector("[data-edit=area" + a + "]").textContent,
         ask: Array.prototype.map.call(document.querySelectorAll("#asks" + a + " li"), function (li) { return li.textContent; }).filter(Boolean),
         sum: answers["q" + a + "_0"] + answers["q" + a + "_1"] + answers["q" + a + "_2"]
       };
@@ -110,6 +129,9 @@
       low.forEach(function (s) {
         result.appendChild(el("p", { class: "lowname", text: s.name }));
         result.appendChild(el("ul", {}, s.ask.map(function (q) { return el("li", { text: q }); })));
+        result.appendChild(el("p", { class: "uses" }, [el("span", { text: "დაგეხმარებათ:" })].concat(s.tools.map(function (id) {
+          return el("a", { class: "more", href: "/tools/" + id + ".html", text: toolName(id) });
+        }))));
       });
     }
     var print = el("button", { class: "btn", type: "button", text: "ამობეჭდვა ან PDF" });
@@ -122,8 +144,10 @@
     result.appendChild(el("div", { class: "row" }, [print, reset]));
     result.hidden = false; result.focus({ preventScroll: true }); result.scrollIntoView({ block: "start" });
   }
+  })();
 
   // რეფლექსია
+  if (byId("reflectForm")) (function () {
   var rf = document.getElementById("reflectForm"), rs = document.getElementById("reflectStatus");
   var areas = Array.prototype.slice.call(rf.querySelectorAll("textarea")), notes = store.get("reflect");
   areas.forEach(function (t) { t.value = notes[t.id] || ""; });
@@ -134,23 +158,86 @@
     var text = "რეფლექსიის ფურცელი\r\n\r\n" + areas.map(function (t) {
       return rf.querySelector("label[for=" + t.id + "]").textContent + "\r\n" + (t.value.trim() || "-");
     }).join("\r\n\r\n");
-    var url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/plain;charset=utf-8" }));
-    var a = el("a", { href: url, download: "refleqsia.txt" });
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    saveFile("refleqsia.txt", text, "text/plain");
     rs.textContent = "ფაილი ჩამოიტვირთა.";
   });
   document.getElementById("clearReflect").addEventListener("click", function () {
     if (!areas.some(function (t) { return t.value; }) || !window.confirm("წავშალოთ ჩანაწერი?")) return;
     notes = {}; store.del("reflect"); rf.reset(); rs.textContent = "ჩანაწერი წაიშალა.";
   });
+  })();
 
-  // სკოლები
-  var list = document.getElementById("schoolList");
-  (window.SCHOOLS || []).forEach(function (s, i) {
-    list.appendChild(el("li", { "data-link": "link" + i, "data-url": s.link }, [
-      el("h3", { text: s.name, "data-edit": "school" + i }), el("div", { class: "door" })]));
+  // ძიება და ფილტრი (ინსტრუმენტები, ლიტერატურა)
+  if (byId("find")) (function () {
+    var chips = document.querySelectorAll(".chips button"), rows = document.querySelectorAll("#findlist > li"), kind = "";
+    function update() {
+      var q = byId("find").value.trim().toLowerCase(), n = 0;
+      rows.forEach(function (li) {
+        var ok = (!kind || li.dataset.k.split(" ").indexOf(kind) > -1) && li.textContent.toLowerCase().indexOf(q) > -1;
+        li.hidden = !ok; if (ok) n++;
+      });
+      byId("found").textContent = n === rows.length ? "" : n ? "ნაპოვნია " + n : "ვერაფერი მოიძებნა. სცადეთ სხვა სიტყვა.";
+    }
+    byId("find").addEventListener("input", update);
+    chips.forEach(function (b) {
+      b.addEventListener("click", function () {
+        kind = b.dataset.f; chips.forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); update();
+      });
+    });
+  })();
+
+  // გაზიარება და ბეჭდვა
+  document.querySelectorAll("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
+  document.querySelectorAll("[data-share]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var url = location.origin + location.pathname;
+      if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+      Promise.resolve(navigator.clipboard && navigator.clipboard.writeText(url)).then(function () {
+        byId("shareStatus").textContent = navigator.clipboard ? "ბმული დაკოპირდა." : url;
+      }).catch(function () { byId("shareStatus").textContent = url; });
+    });
   });
+
+  // აქტივობების დამგეგმავი
+  if (byId("planForm")) (function () {
+    var STAT = { planned: "დაგეგმილი", progress: "მიმდინარე", done: "შესრულებული" }, school = byId("pSchool"), saved = store.get("plan");
+    var items = Array.isArray(saved.items) ? saved.items : [];
+    function names(id) { var n = document.querySelector('[data-edit="' + id + '.name"]'); return n ? n.textContent : ""; }
+    function draw() {
+      store.set("plan", { items: items });
+      var list = byId("planList"); list.textContent = "";
+      items.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+      var done = items.filter(function (x) { return x.status === "done"; }).length;
+      byId("planCount").textContent = items.length ? "შესრულებულია " + done + " / " + items.length : "ჯერ აქტივობა არ გაქვთ. დაამატეთ პირველი.";
+      byId("planCsv").hidden = !items.length;
+      items.forEach(function (x) {
+        var sel = el("select", { "aria-label": "სტატუსი: " + x.title }, Object.keys(STAT).map(function (k) { return el("option", { value: k, text: STAT[k] }); }));
+        sel.value = x.status;
+        sel.addEventListener("change", function () { x.status = sel.value; draw(); });
+        var del = el("button", { type: "button", class: "quiet", text: "წაშლა", "aria-label": "წაშლა: " + x.title });
+        del.addEventListener("click", function () { if (window.confirm("წავშალოთ „" + x.title + "“?")) { items.splice(items.indexOf(x), 1); draw(); } });
+        list.appendChild(el("li", { class: x.status }, [
+          el("p", { class: "tag", text: x.date.split("-").reverse().join(".") }), el("h3", { text: x.title }),
+          el("p", { class: "by", text: names(x.school) })].concat(x.note ? [el("p", { text: x.note })] : [], [el("div", { class: "row" }, [sel, del])])));
+      });
+    }
+    var want = new URLSearchParams(location.search).get("plan");
+    if (want && TOOLS[want]) byId("pTitle").value = toolName(want);
+    byId("planForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var title = byId("pTitle").value.trim(), date = byId("pDate").value;
+      if (!title || !date) { byId("planMsg").textContent = "ჩაწერეთ აქტივობა და თარიღი."; byId(title ? "pDate" : "pTitle").focus(); return; }
+      items.push({ title: title, date: date, school: school.value, status: byId("pStatus").value, note: byId("pNote").value.trim() });
+      byId("pTitle").value = byId("pNote").value = ""; byId("planMsg").textContent = "აქტივობა დაემატა."; draw();
+    });
+    byId("planCsv").addEventListener("click", function () {
+      var rows = [["სკოლა", "აქტივობა", "თარიღი", "სტატუსი", "აღწერა"]].concat(items.map(function (x) { return [names(x.school), x.title, x.date, STAT[x.status], x.note]; }));
+      saveFile("aqtivobebi.csv", rows.map(function (r) {
+        return r.map(function (v) { v = String(v || ""); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(",");
+      }).join("\r\n"), "text/csv");
+    });
+    draw();
+  })();
 
   // ფანქრით შეცვლილი ტექსტები (js/content.js) ანაცვლებს საწყისს
   function apply(content) {
@@ -160,9 +247,7 @@
     document.querySelectorAll("[data-link]").forEach(function (n) {
       if (typeof content[n.dataset.link] === "string") n.dataset.url = content[n.dataset.link];
       var door = n.querySelector(".door"); door.textContent = "";
-      door.appendChild(/^https:\/\//.test(n.dataset.url)
-        ? el("a", { href: n.dataset.url, target: "_blank", rel: "noopener", text: "სამუშაო სივრცის გახსნა" })
-        : el("span", { text: "სივრცე მზადდება" }));
+      if (/^https:\/\//.test(n.dataset.url)) door.appendChild(el("a", { class: "btn", href: n.dataset.url, target: "_blank", rel: "noopener", text: "სკოლის სამუშაო სივრცე" }));
     });
   }
   apply(window.CONTENT || {});
@@ -173,7 +258,7 @@
   function maybeEditor() {
     var key = null; try { key = localStorage.getItem("editorKey"); } catch (e) {}
     if (loaded || (!key && location.hash !== "#edit")) return;
-    loaded = true; document.body.appendChild(el("script", { src: "js/editor.js" }));
+    loaded = true; document.body.appendChild(el("script", { src: "/js/editor.js" }));
   }
   window.addEventListener("hashchange", maybeEditor); maybeEditor();
 })();
