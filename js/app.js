@@ -350,6 +350,32 @@
     var a = e.target.closest && e.target.closest('a[href^="/docs/"]'); if (!a || (e.type === "auxclick" && e.button !== 1)) return;
     var file = a.getAttribute("href").slice(6); use("file-" + file, "ფაილი: " + file);
   }
+  // მოწერის ღილაკი
+  (function () {
+    var box = byId("write"), text = byId("wText"), phone = window.matchMedia("(pointer: coarse)").matches;
+    popup(byId("writeBtn"), byId("writeBox"), function () { text.focus(); });
+    if (phone) { byId("wGmail").hidden = true; byId("wMail").className = "btn"; byId("wMail").textContent = "გაგზავნა"; }
+    function send(id, make) {
+      byId(id).addEventListener("click", function (e) {
+        var name = byId("wName").value.trim(), t = text.value.trim();
+        if (!t) { e.preventDefault(); byId("wStatus").textContent = "ჯერ დაწერეთ შეტყობინება."; text.focus(); return; }
+        byId("wStatus").textContent = "";
+        this.href = make(box.dataset.to, encodeURIComponent("შეტყობინება საიტიდან" + (name ? ": " + name : "")), encodeURIComponent(t + (name ? "\n\n" + name : "")));
+        count("contact", "მოგვწერეთ", true);
+      });
+    }
+    send("wGmail", function (to, su, body) { return "https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + su + "&body=" + body; });
+    send("wMail", function (to, su, body) { return "mailto:" + to + "?subject=" + su + "&body=" + body.replace(/%0A/g, "%0D%0A"); });
+    text.addEventListener("input", function () { byId("wStatus").textContent = ""; });
+    box.hidden = false;
+  })();
+  document.querySelectorAll("[data-mail]").forEach(function (a) { a.addEventListener("click", function () { count("contact", "მოგვწერეთ", true); }); });
+  if (byId("mailCopy")) byId("mailCopy").addEventListener("click", function () {
+    var box = byId("mailAddr");
+    Promise.resolve(navigator.clipboard ? navigator.clipboard.writeText(box.textContent) : Promise.reject()).then(function () {
+      byId("mailStatus").textContent = "მისამართი დაკოპირდა.";
+    }, function () { window.getSelection().selectAllChildren(box); byId("mailStatus").textContent = "მისამართი მონიშნულია, დააკოპირეთ."; });
+  });
   document.addEventListener("click", clicked); document.addEventListener("auxclick", clicked);
   // TOTAL-ში გამოყენებებიც შედის, ამიტომ ნახვები = TOTAL - 2 * usage. usage 404-ია, სანამ პირველი გამოყენება არ იქნება.
   function total(name) {

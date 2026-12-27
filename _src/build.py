@@ -48,6 +48,13 @@ ICO = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path 
 EYE = f'''<div class="bell eye" id="eyeBox" hidden><button type="button" id="eye" aria-expanded="false" aria-controls="stats" aria-label="საიტის სტატისტიკა">{ICO}</button>
 <div class="panel" id="stats" hidden><h2>საიტის სტატისტიკა</h2><dl><div><dt>ნახვები</dt><dd data-stat="views"></dd></div><div><dt>გამოყენება</dt><dd data-stat="uses"></dd></div></dl><p>გამოყენება: გახსნილი და შენახული ფაილები და შევსებული თვითშეფასება.</p></div></div>'''
 
+from urllib.parse import quote
+MAIL = "nana.marghania18@gmail.com"  # მფლობელის თანხმობით საჯაროა
+# მოწერის ღილაკი ყველა გვერდზე: ტექსტი საიტზე იწერება, იგზავნება სტუმრის ელფოსტით (js/app.js)
+WRITE = f'''<div class="write" id="write" data-to="{MAIL}" hidden><button type="button" class="btn" id="writeBtn" aria-expanded="false" aria-controls="writeBox"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 5.500h18v13H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg><span>მოგვწერეთ</span></button>
+<div class="panel" id="writeBox" hidden><h2>მოგვწერეთ</h2><label for="wName">სახელი და სკოლა</label><input id="wName" autocomplete="name"><label for="wText">თქვენი შეტყობინება</label><textarea id="wText" rows="5"></textarea><p role="status" id="wStatus"></p>
+<div class="row"><a class="btn" id="wGmail" href="/about.html#contact" target="_blank" rel="noopener">გაგზავნა Gmail-ით</a><a class="more" id="wMail" href="/about.html#contact">სხვა ელფოსტით</a></div><p class="hint">გაიხსნება თქვენი ელფოსტა მზა წერილით. იქ დააჭირეთ გაგზავნას.</p></div></div>'''
+
 def page(path, title, desc, body, here=""):
     full = "თვითშეფასებიდან განვითარებამდე" if path == "index" else f"{title} | თვითშეფასებიდან განვითარებამდე"
     url = SITE + ("/" if path == "index" else f"/{path}.html")
@@ -87,7 +94,8 @@ def page(path, title, desc, body, here=""):
 <main id="main">
 {body}
 </main>
-<footer><div class="wrap"><p>© 2026 ნანა მარღანია, მენტორი მასწავლებელი. ბაღდათის საგანმანათლებლო რესურსცენტრი</p><p class="views"><span id="views" hidden>{ICO}<span>ნახვები: <b data-stat="views"></b></span><span>გამოყენება: <b data-stat="uses"></b></span></span><span>დათვლა ქუქი-ფაილებს არ იყენებს.</span></p><a href="#main">გვერდის დასაწყისი</a></div></footer>
+<footer><div class="wrap"><p>© 2026 ნანა მარღანია, მენტორი მასწავლებელი. ბაღდათის საგანმანათლებლო რესურსცენტრი</p><p class="views"><span id="views" hidden>{ICO}<span>ნახვები: <b data-stat="views"></b></span><span>გამოყენება: <b data-stat="uses"></b></span></span><span>დათვლა ქუქი-ფაილებს არ იყენებს.</span></p><p class="footlinks"><a href="/about.html#contact">მოგვწერეთ</a><a href="#main">გვერდის დასაწყისი</a></p></div></footer>
+{WRITE}
 <script src="/js/content.js"></script>
 <script src="/js/app.js"></script>
 </body>
@@ -223,7 +231,7 @@ page("index", "თვითშეფასებიდან განვით�
 <section class="tint idea"><div class="wrap">{e("p", "home.idea", "თვითშეფასება არ არის მხოლოდ არსებული მდგომარეობის აღწერა. ეს არის პრობლემების სიღრმისეული გააზრების, გადაწყვეტილებების მიღებისა და სკოლის უწყვეტი განვითარების საფუძველი.")}</div></section>
 <section><div class="wrap">{e("h2", "home.plan", "სამოქმედო გეგმა")}{e("p", "home.planintro", "მენტორინგი სამ ეტაპად მიმდინარეობს. ინსტრუმენტების შემუშავება და განხილვა სამივე სკოლასთან დასრულდა, დეკემბრიდან იწყება მათი გამოცდა და სკოლის სისტემაში ჩართვა.", "intro")}
 <ol class="plan">{"".join(f'<li>{e("p", f"plan{i}.when", w, "tag")}{e("h3", f"plan{i}.name", n)}<ul>{"".join(e("li", f"plan{i}.{j}", x) for j, x in enumerate(xs))}</ul></li>' for i, (n, w, xs) in enumerate(PLAN))}</ol></div></section>
-<section class="lined"><div class="wrap person"><img src="/img/mentor.webp" width="177" height="177" alt="ნანა მარღანია"><div>{e("h2", "about.title", "ნანა მარღანია")}{e("p", "home.mentor", "მენტორი მასწავლებელი, განათლების ხარისხის ავტორიზაციის ექსპერტი, ევროპის საბჭოს ექსპერტ-ფასილიტატორი და ტრენერი.")}<a class="more" href="/about.html">გაიცანით მენტორი</a></div></div></section>''')
+<section class="lined"><div class="wrap person"><img src="/img/mentor.webp" width="177" height="177" alt="ნანა მარღანია"><div>{e("h2", "about.title", "ნანა მარღანია")}{e("p", "home.mentor", "მენტორი მასწავლებელი, განათლების ხარისხის ავტორიზაციის ექსპერტი, ევროპის საბჭოს ექსპერტ-ფასილიტატორი და ტრენერი.")}<p class="footlinks"><a class="more" href="/about.html">გაიცანით მენტორი</a><a class="more" href="/about.html#contact">მოგვწერეთ</a></p></div></div></section>''')
 
 # ---------- თვითშეფასება ----------
 page("assess", "თვითშეფასება და რეფლექსია", "სკოლის თვითშეფასების მოკლე კითხვარი და რეფლექსიის ფურცელი.",
@@ -294,6 +302,9 @@ page("about", "ნანა მარღანია", "მენტორი �
 <section class="tight"><div class="wrap"><dl class="awards">{"".join(f'<div>{e("dt", f"aw{i}.a", a)}{e("dd", f"aw{i}.b", b)}</div>' for i, (a, b) in enumerate(AW))}</dl></div>
 <div class="wrap split gap"><h2>საქმიანობა</h2><div class="text">{e("p", "about.p1", "ნანა მარღანია მუშაობს სკოლების პროფესიული განვითარების, დემოკრატიული კულტურისა და მონაწილეობითი სწავლების მიმართულებით. რეგიონული მენტორინგის ფარგლებში მისი საქმიანობის ფოკუსია სკოლების თვითშეფასებისა და რეფლექსიის პრაქტიკის გაძლიერება, მტკიცებულებებზე დაფუძნებული ანალიზი და განვითარებაზე ორიენტირებული უკუკავშირი.")}
 {e("p", "about.p2", "სსიპ ბაღდათის მუნიციპალიტეტის სოფელ ვარციხის საჯარო სკოლისა და სსიპ ქ. ქუთაისის ავთანდილ დეკანოიძის სახელობის №32 საჯარო სკოლის მენტორი მასწავლებელი საგნებში: „მე და საზოგადოება“, „ჩვენი საქართველო“ და „მოქალაქეობა“.")}</div></div>
-<div class="wrap split gap"><h2>გამოცდილება და განათლება</h2><ul>{"".join(e("li", f"bio{i}", b) for i, b in enumerate(BIO))}</ul></div></section>''', "about")
+<div class="wrap split gap"><h2>გამოცდილება და განათლება</h2><ul>{"".join(e("li", f"bio{i}", b) for i, b in enumerate(BIO))}</ul></div></section>
+<section class="tint tight" id="contact"><div class="wrap">{e("h2", "contact.title", "მოგვწერეთ")}{e("p", "contact.intro", "დაგვიტოვეთ კითხვა, იდეა ან მასალა. გთხოვთ, მოსწავლეების სახელები და ფოტოები არ გამოგზავნოთ.", "intro")}
+<div class="row"><a class="btn" data-mail href="mailto:{MAIL}?subject={quote("შეტყობინება საიტიდან")}">წერილის მიწერა</a><a class="more" data-mail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={MAIL}&amp;su={quote("შეტყობინება საიტიდან")}" target="_blank" rel="noopener">Gmail-ით მიწერა</a></div>
+<p class="addr"><b id="mailAddr">{MAIL}</b> <button type="button" class="quiet" id="mailCopy">მისამართის კოპირება</button> <span role="status" id="mailStatus"></span></p></div></section>''', "about")
 
 english_js()
