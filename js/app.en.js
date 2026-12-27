@@ -51,6 +51,7 @@
   function toolName(id) { return (!EN && (window.CONTENT || {})[id + ".name"]) || TOOLS[id]; }
   function byId(id) { return document.getElementById(id); }
   function saveFile(name, text, type, plain) {
+    count("save-" + name, "Saved: " + name, true);
     var url = URL.createObjectURL(new Blob([(plain ? "" : "\ufeff") + text], { type: type + ";charset=utf-8" }));
     var a = el("a", { href: url, download: name });
     document.body.appendChild(a); a.click(); a.remove();
@@ -322,6 +323,27 @@
   }
   apply(window.CONTENT || {});
   window.SITE = { apply: apply, el: el };
+
+  // ნახვების სტატისტიკა: nana-marghania.goatcounter.com. cookie-ები და გარე სკრიპტი არ გამოიყენება.
+  // მფლობელის ბრაუზერი (ფანქრის გასაღებით), ავტომატური ტესტები და ლოკალური ვერსია არ ითვლება.
+  var STATS = "https://nana-marghania.goatcounter.com";
+  function count(path, title, event) {
+    var own = null; try { own = localStorage.getItem("editorKey"); } catch (e) {}
+    if (own || navigator.webdriver || location.hostname !== "nana-marghania-ge.github.io" || !navigator.sendBeacon) return;
+    var from = !event && document.referrer.indexOf(location.origin) !== 0 ? document.referrer : "";
+    navigator.sendBeacon(STATS + "/count?p=" + encodeURIComponent(path) + "&t=" + encodeURIComponent(title) + (event ? "&e=true" : "") +
+      (from ? "&r=" + encodeURIComponent(from) : "") + "&s=" + screen.width + "&rnd=" + Math.random().toString(36).slice(2, 7));
+  }
+  count(location.pathname.replace(/index\.html$/, ""), document.title);
+  function clicked(e) {
+    var a = e.target.closest && e.target.closest('a[href^="/docs/"]'); if (!a || (e.type === "auxclick" && e.button !== 1)) return;
+    var file = a.getAttribute("href").slice(6); count("file-" + file, "File: " + file, true);
+  }
+  document.addEventListener("click", clicked); document.addEventListener("auxclick", clicked);
+  if (window.fetch) fetch(STATS + "/counter/TOTAL.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !/\d/.test(d.count)) return;
+    var v = byId("views"); v.textContent = "Views: " + d.count; v.hidden = false;
+  }).catch(function () {});
 
   // რედაქტორი იტვირთება მხოლოდ მფლობელის ბრაუზერში ან მისამართით #edit
   var loaded = false;

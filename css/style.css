@@ -173,3 +173,4 @@ button.day{cursor:pointer;font-weight:600}.day.meet,.legend .meet::before{backgr
 @media(max-width:1100px){.howto{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.emblem{display:none}.calbox,.howto{grid-template-columns:1fr}.cal{padding:14px}.rhythm thead{position:absolute;clip-path:inset(50%)}.rhythm tr{display:block;padding:14px 16px;border-bottom:1px solid var(--line)}.rhythm td{display:block;border:0;padding:0}.rhythm td:last-child{color:var(--soft)}}
 @media(max-width:480px){.brand img{display:none}}
+#views{display:block;color:#fff;font-weight:600}#views[hidden]{display:none}.views{font-size:.92rem}

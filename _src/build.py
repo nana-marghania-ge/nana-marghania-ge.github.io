@@ -64,7 +64,7 @@ def page(path, title, desc, body, here=""):
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="ka" href="{url}">
 <link rel="alternate" hreflang="en" href="{SITE}{en}">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://nana-marghania.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#123f3a">
 <link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="/css/style.css">
@@ -81,7 +81,7 @@ def page(path, title, desc, body, here=""):
 <main id="main">
 {body}
 </main>
-<footer><div class="wrap"><p>© 2026 ნანა მარღანია, მენტორი მასწავლებელი. ბაღდათის საგანმანათლებლო რესურსცენტრი</p><a href="#main">გვერდის დასაწყისი</a></div></footer>
+<footer><div class="wrap"><p>© 2026 ნანა მარღანია, მენტორი მასწავლებელი. ბაღდათის საგანმანათლებლო რესურსცენტრი</p><p class="views"><span id="views" hidden></span> <span>დათვლა ქუქი-ფაილებს არ იყენებს.</span></p><a href="#main">გვერდის დასაწყისი</a></div></footer>
 <script src="/js/content.js"></script>
 <script src="/js/app.js"></script>
 </body>
