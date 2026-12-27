@@ -8,9 +8,38 @@ NAV = [("tools", "ინსტრუმენტები"), ("assess", "თვ�
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123f3a'/%3E%3Cpath d='M6 24h6v-6h6v-6h7' fill='none' stroke='%23f2b632' stroke-width='3.5'/%3E%3C/svg%3E"
 SITE = "https://nana-marghania-ge.github.io"
 
+# ---------- ინგლისური ვერსია ----------
+# თარგმანი: _src/en.json. თუ ახალ ქართულ ტექსტს თარგმანი აკლია, აწყობა ჩერდება და ტექსტს აჩვენებს.
+EN = json.load(open(f"{S}/en.json", encoding="utf8"))
+def tr(s):
+    core = s.strip()
+    if not re.search("[ა-ჰ]", core): return s
+    if core not in EN: raise SystemExit("თარგმანი აკლია (_src/en.json): " + core)
+    return s.replace(core, EN[core])
+def english(path, out, url, en, SW):
+    ka = "/" if path == "index" else f"/{path}.html"
+    parts = re.split(r'(<article class="doc">.*?</article>)', out, flags=re.S)
+    for i in range(0, len(parts), 2):
+        t = re.sub(r">([^<]+)<", lambda m: ">" + esc(tr(html.unescape(m[1])), quote=False) + "<" if re.search("[ა-ჰ]", m[1]) else m[0], parts[i])
+        t = re.sub(r'\b(content|alt|placeholder|aria-label)="([^"]*[ა-ჰ][^"]*)"', lambda m: f'{m[1]}="{esc(tr(html.unescape(m[2])))}"', t)
+        parts[i] = re.sub(r'href="/(?!css/|docs/|img/|js/|en/)', 'href="/en/', t)
+    if len(parts) > 1: parts[0] += '<p class="note kanote">The document below and the files to download are in Georgian.</p>'
+    o = "".join(p.replace('<article class="doc">', '<article class="doc" lang="ka">') for p in parts)
+    o = o.replace('<html lang="ka">', '<html lang="en">').replace(SW, f'<a class="lang" href="{ka}" hreflang="ka" lang="ka" aria-label="ქარ, ქართული ვერსია">ქარ</a>')
+    o = o.replace(f'rel="canonical" href="{url}"', f'rel="canonical" href="{SITE}{en}"').replace(f'og:url" content="{url}"', f'og:url" content="{SITE}{en}"').replace("/js/app.js", "/js/app.en.js")
+    f = os.path.join(R, "en", path + ".html"); os.makedirs(os.path.dirname(f), exist_ok=True)
+    with open(f, "w", encoding="utf8") as h: h.write(o)
+def english_js():
+    lines = open(os.path.join(R, "js/app.js"), encoding="utf8").read().replace('"“?"', '"”?"').replace('"/tools/"', '"/en/tools/"').split("\n")
+    lit_re = r'"((?:[^"\\]|\\.)*)"'
+    out = [l if l.strip().startswith("//") else re.sub(lit_re, lambda m: '"' + tr(m[1]) + '"', l) for l in lines]
+    with open(os.path.join(R, "js/app.en.js"), "w", encoding="utf8") as f: f.write("// იქმნება ავტომატურად js/app.js-იდან (_src/build.py). ხელით არ შეცვალოთ.\n" + "\n".join(out))
+
 def page(path, title, desc, body, here=""):
     full = "თვითშეფასებიდან განვითარებამდე" if path == "index" else f"{title} | თვითშეფასებიდან განვითარებამდე"
     url = SITE + ("/" if path == "index" else f"/{path}.html")
+    en = "/en/" if path == "index" else f"/en/{path}.html"
+    SW = f'<a class="lang" href="{en}" hreflang="en" lang="en" aria-label="EN, English version">EN</a>'
     nav = "".join(f'<a href="/{p}.html"{" aria-current=page" if p == here else ""}>{t}</a>' for p, t in NAV)
     out = f'''<!DOCTYPE html>
 <html lang="ka">
@@ -25,6 +54,8 @@ def page(path, title, desc, body, here=""):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/img/share.png">
 <link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="ka" href="{url}">
+<link rel="alternate" hreflang="en" href="{SITE}{en}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#123f3a">
 <link rel="icon" href="{ICON}">
@@ -36,6 +67,7 @@ def page(path, title, desc, body, here=""):
 <a class="brand" href="/">თვითშეფასებიდან განვითარებამდე</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">მენიუ</button>
 <nav id="nav" aria-label="მთავარი მენიუ">{nav}</nav>
+{SW}
 </div></header>
 <main id="main">
 {body}
@@ -47,6 +79,7 @@ def page(path, title, desc, body, here=""):
 </html>
 '''
     with open(os.path.join(R, path + ".html"), "w", encoding="utf8") as f: f.write(out)
+    english(path, out, url, en, SW)
 
 def head(key, title, intro):
     return f'<section class="band"><div class="wrap">{e("h1", key + ".title", title)}{e("p", key + ".intro", intro, "lead")}</div></section>'
@@ -219,3 +252,5 @@ page("about", "ნანა მარღანია", "მენტორი �
 <div class="wrap split gap"><h2>საქმიანობა</h2><div class="text">{e("p", "about.p1", "ნანა მარღანია მუშაობს სკოლების პროფესიული განვითარების, დემოკრატიული კულტურისა და მონაწილეობითი სწავლების მიმართულებით. რეგიონული მენტორინგის ფარგლებში მისი საქმიანობის ფოკუსია სკოლების თვითშეფასებისა და რეფლექსიის პრაქტიკის გაძლიერება, მტკიცებულებებზე დაფუძნებული ანალიზი და განვითარებაზე ორიენტირებული უკუკავშირი.")}
 {e("p", "about.p2", "სსიპ ბაღდათის მუნიციპალიტეტის სოფელ ვარციხის საჯარო სკოლისა და სსიპ ქ. ქუთაისის ავთანდილ დეკანოიძის სახელობის №32 საჯარო სკოლის მენტორი მასწავლებელი საგნებში: „მე და საზოგადოება“, „ჩვენი საქართველო“ და „მოქალაქეობა“.")}</div></div>
 <div class="wrap split gap"><h2>გამოცდილება და განათლება</h2><ul>{"".join(e("li", f"bio{i}", b) for i, b in enumerate(BIO))}</ul></div></section>''', "about")
+
+english_js()

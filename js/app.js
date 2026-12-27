@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var EN = document.documentElement.lang === "en"; // ფანქრის ტექსტები მხოლოდ ქართულ ვერსიას ეხება
   var LEVELS = ["ჯერ არ გვაქვს", "დავიწყეთ", "ხშირად ვაკეთებთ", "მუდმივი პრაქტიკაა"];
   var AREAS = [
     { name: "მართვა და საერთო ხედვა", items: [
@@ -46,7 +47,7 @@
     "student-feedback": "მოსწავლის უკუკავშირის ფორმა", "summative": "თვითშეფასება და ურთიერთშეფასება შემაჯამებელში",
     "critical-friend": "კრიტიკული მეგობარი", "wall": "გამოწვევების კედელი", "council-of-europe": "ევროპის საბჭოს მაგალითები"
   };
-  function toolName(id) { return (window.CONTENT || {})[id + ".name"] || TOOLS[id]; }
+  function toolName(id) { return (!EN && (window.CONTENT || {})[id + ".name"]) || TOOLS[id]; }
   function byId(id) { return document.getElementById(id); }
   function saveFile(name, text, type) {
     var url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: type + ";charset=utf-8" }));
@@ -242,7 +243,7 @@
   // ფანქრით შეცვლილი ტექსტები (js/content.js) ანაცვლებს საწყისს
   function apply(content) {
     document.querySelectorAll("[data-edit]").forEach(function (n) {
-      if (typeof content[n.dataset.edit] === "string") n.textContent = content[n.dataset.edit];
+      if (!EN && typeof content[n.dataset.edit] === "string") n.textContent = content[n.dataset.edit];
     });
     document.querySelectorAll("[data-link]").forEach(function (n) {
       if (typeof content[n.dataset.link] === "string") n.dataset.url = content[n.dataset.link];
@@ -257,7 +258,7 @@
   var loaded = false;
   function maybeEditor() {
     var key = null; try { key = localStorage.getItem("editorKey"); } catch (e) {}
-    if (loaded || (!key && location.hash !== "#edit")) return;
+    if (EN || loaded || (!key && location.hash !== "#edit")) return;
     loaded = true; document.body.appendChild(el("script", { src: "/js/editor.js" }));
   }
   window.addEventListener("hashchange", maybeEditor); maybeEditor();
