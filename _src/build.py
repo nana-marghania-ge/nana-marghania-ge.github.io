@@ -197,9 +197,9 @@ page("schools", "პარტნიორი სკოლები", "სამ�
 
 # ---------- ლიტერატურა ----------
 LIT = json.load(open(f"{S}/lit.json", encoding="utf8"))
-def lit(i, x):
+def lit(x):
     lang = "" if re.search("[ა-ჰ]", x["title"]) else ' lang="en"'
-    return f'<li data-k="{x["type"]}"><p class="tag">{x["type"]}</p><h2{lang}><a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["title"])}</a></h2><p class="by">{esc(", ".join(filter(None, [x["author"], x["year"]])))}</p>{e("p", f"lit{i}", x["desc"])}</li>'
+    return f'<li data-k="{x["type"]}"><p class="tag">{x["type"]}</p><h2{lang}><a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["title"])}</a></h2><p class="by">{esc(", ".join(filter(None, [x["author"], x["year"]])))}</p>{e("p", x["key"], x["desc"])}</li>'
 kinds = list(dict.fromkeys(x["type"] for x in LIT))
 G1, G2 = "https://rm.coe.int/-/1680adefbc", "https://rm.coe.int/practical-resources-for-the-development-of-participatory-culture-in-sc/48802dc31c"
 def guide(name, url, pages): return f'<div><h3>{name}</h3><p><a href="{url}" target="_blank" rel="noopener">სრული გზამკვლევი</a></p><p class="pages">{"".join(f"<a href={chr(34)}{url}#page={p}{chr(34)} target=_blank rel=noopener>გვ. {p}</a>" for p in pages)}</p></div>'
@@ -207,7 +207,7 @@ page("library", "ლიტერატურა", "კვლევები, წ
  head("library", "ლიტერატურა", "კვლევები, წიგნები და სახელმძღვანელოები, რომლებსაც ჩვენი ინსტრუმენტები ეყრდნობა, და დამატებითი მასალა თვითშეფასებასა და რეფლექსიაზე.") +
  f'''<section class="tight"><div class="wrap"><h2>ევროპის საბჭოს გზამკვლევები</h2><div class="duo guides">{guide("მოსწავლეთა მონაწილეობა სკოლის დემოკრატიულ მმართველობაში", G1, [27, 32, 34, 60])}{guide("პრაქტიკული რესურსები სკოლაში მონაწილეობითი კულტურის განვითარებისთვის", G2, [7, 12, 81])}</div></div></section>
 <section class="tint tight"><div class="wrap"><div class="finder"><label for="find">მოძებნეთ ავტორით ან სათაურით</label><input id="find" type="search" autocomplete="off"><div class="chips" role="group" aria-label="ფილტრი"><button type="button" data-f="" aria-pressed="true">ყველა</button>{"".join(f'<button type="button" data-f="{k}" aria-pressed="false">{k}</button>' for k in kinds)}</div><p class="status" id="found" role="status"></p></div>
-<ul class="toollist lit" id="findlist">{"".join(lit(i, x) for i, x in enumerate(LIT))}</ul></div></section>''', "library")
+<ul class="toollist lit" id="findlist">{"".join(lit(x) for x in LIT)}</ul></div></section>''', "library")
 
 # ---------- მენტორი ----------
 BIO = ["ევროპის საბჭოს ექსპერტ-ფასილიტატორი და ტრენერი, მათ შორის პროგრამის „დემოკრატია იწყება სკოლაში“ ფარგლებში.", "ავტორიზაციის ექსპერტი საზოგადოებრივ მეცნიერებებში: სკოლების მხარდაჭერა ავტორიზაციის პროცესში.",

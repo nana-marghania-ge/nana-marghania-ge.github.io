@@ -1,11 +1,21 @@
 [
  {
+  "title": "საძიებო-სამოქმედო კვლევა: სახელმძღვანელო მასწავლებლებისთვის",
+  "author": "მაია არავიაშვილი, პაულა რებოლედო, რიჩარდ სმიტი. ბრიტანეთის საბჭო",
+  "year": "2026",
+  "type": "სახელმძღვანელო",
+  "desc": "როგორ გამოიკვლიოს მასწავლებელმა საკუთარი პრაქტიკა ნაბიჯ-ნაბიჯ: საკვლევი კითხვა, მონაცემების შეგროვება და ანალიზი, ახალი მოქმედება და ცვლილების შეფასება. მაგალითები ქართული სკოლებიდანაა.",
+  "url": "https://doi.org/10.57884/0PVK-DX45",
+  "key": "lit-ear"
+ },
+ {
   "title": "პრაქტიკული რესურსები სკოლაში მონაწილეობითი კულტურის განვითარებისთვის",
   "author": "ევროპის საბჭო",
   "year": "2026",
   "type": "სახელმძღვანელო",
   "desc": "მზა აქტივობები: გუნდური თვითშეფასება, ერთგვერდიანი დაგეგმვა, მშობელთა ჩართულობის შეფასება.",
-  "url": "https://rm.coe.int/practical-resources-for-the-development-of-participatory-culture-in-sc/48802dc31c"
+  "url": "https://rm.coe.int/practical-resources-for-the-development-of-participatory-culture-in-sc/48802dc31c",
+  "key": "lit0"
  },
  {
   "title": "მოსწავლეთა მონაწილეობა სკოლის დემოკრატიულ მმართველობაში",
@@ -13,7 +23,8 @@
   "year": "2023",
   "type": "სახელმძღვანელო",
   "desc": "სკოლის თვითშეფასების ჯგუფი, მოსწავლის ხმა, უკუკავშირი სასწავლო დავალებებზე.",
-  "url": "https://rm.coe.int/-/1680adefbc"
+  "url": "https://rm.coe.int/-/1680adefbc",
+  "key": "lit1"
  },
  {
   "title": "Schools Must Speak for Themselves: The Case for School Self-Evaluation",
@@ -21,7 +32,8 @@
   "year": "1999",
   "type": "წიგნი",
   "desc": "სკოლის თვითშეფასების საფუძველი: როგორ მოყვეს სკოლამ საკუთარი ამბავი მასწავლებლების, მოსწავლეებისა და მშობლების ჩართულობით.",
-  "url": "https://www.routledge.com/Schools-Must-Speak-for-Themselves-The-Case-for-School-Self-Evaluation/MacBeath/p/book/9780415205801"
+  "url": "https://www.routledge.com/Schools-Must-Speak-for-Themselves-The-Case-for-School-Self-Evaluation/MacBeath/p/book/9780415205801",
+  "key": "lit2"
  },
  {
   "title": "Through the Lens of a Critical Friend",
@@ -29,7 +41,8 @@
   "year": "1993",
   "type": "სტატია",
   "desc": "კრიტიკული მეგობრის ცნების წყარო.",
-  "url": "https://www.ascd.org/el/articles/through-the-lens-of-a-critical-friend"
+  "url": "https://www.ascd.org/el/articles/through-the-lens-of-a-critical-friend",
+  "key": "lit3"
  },
  {
   "title": "Ladder of Feedback (უკუკავშირის კიბე)",
@@ -37,7 +50,8 @@
   "year": "",
   "type": "სახელმძღვანელო",
   "desc": "ოთხსაფეხურიანი უკუკავშირი: დაზუსტება, დაფასება, შეშფოთება, წინადადება.",
-  "url": "https://pz.harvard.edu/sites/default/files/Ladder%20of%20Feedback%202019.pdf"
+  "url": "https://pz.harvard.edu/sites/default/files/Ladder%20of%20Feedback%202019.pdf",
+  "key": "lit4"
  },
  {
   "title": "Psychological Safety and Learning Behavior in Work Teams",
@@ -45,7 +59,8 @@
   "year": "1999",
   "type": "კვლევა",
   "desc": "ფსიქოლოგიური უსაფრთხოება: რატომ სწავლობს უკეთ გუნდი, სადაც შეცდომაზე საუბარი უსაფრთხოა.",
-  "url": "https://doi.org/10.2307/2666999"
+  "url": "https://doi.org/10.2307/2666999",
+  "key": "lit5"
  },
  {
   "title": "TALIS 2018 Results (Volume II): Teachers and School Leaders as Valued Professionals",
@@ -53,7 +68,8 @@
   "year": "2020",
   "type": "კვლევა",
   "desc": "მასწავლებლების თანამშრომლობა, ურთიერთდაკვირვება და უკუკავშირი საერთაშორისო მონაცემებში.",
-  "url": "https://doi.org/10.1787/19cf08df-en"
+  "url": "https://doi.org/10.1787/19cf08df-en",
+  "key": "lit6"
  },
  {
   "title": "Teacher Professional Learning and Development: Best Evidence Synthesis Iteration",
@@ -61,7 +77,8 @@
   "year": "2007",
   "type": "კვლევა",
   "desc": "რა სახის პროფესიული სწავლა აუმჯობესებს მოსწავლის შედეგებს.",
-  "url": "https://www.educationcounts.govt.nz/publications/series/2515/15341"
+  "url": "https://www.educationcounts.govt.nz/publications/series/2515/15341",
+  "key": "lit7"
  },
  {
   "title": "Developing Great Teaching",
@@ -69,7 +86,8 @@
   "year": "2015",
   "type": "კვლევა",
   "desc": "ეფექტიანი პროფესიული განვითარების საერთაშორისო მიმოხილვა.",
-  "url": "https://tdtrust.org/about/dgt"
+  "url": "https://tdtrust.org/about/dgt",
+  "key": "lit8"
  },
  {
   "title": "Exploring SWOT analysis – where are we now?",
@@ -77,7 +95,8 @@
   "year": "2010",
   "type": "სტატია",
   "desc": "SWOT ანალიზის გამოყენება და შეზღუდვები: კვლევების მიმოხილვა.",
-  "url": "https://doi.org/10.1108/17554251011064837"
+  "url": "https://doi.org/10.1108/17554251011064837",
+  "key": "lit9"
  },
  {
   "title": "Essential features of effective networks in education",
@@ -85,7 +104,8 @@
   "year": "2016",
   "type": "სტატია",
   "desc": "სკოლებს შორის ეფექტიანი ქსელების რვა ნიშანი.",
-  "url": "https://doi.org/10.1108/JPCC-09-2015-0007"
+  "url": "https://doi.org/10.1108/JPCC-09-2015-0007",
+  "key": "lit10"
  },
  {
   "title": "Does school-to-school collaboration promote school improvement?",
@@ -93,7 +113,8 @@
   "year": "2014",
   "type": "კვლევა",
   "desc": "სკოლებს შორის თანამშრომლობის გავლენა მოსწავლეთა შედეგებზე.",
-  "url": "https://doi.org/10.1080/09243453.2013.840319"
+  "url": "https://doi.org/10.1080/09243453.2013.840319",
+  "key": "lit11"
  },
  {
   "title": "The influence of video analysis on the process of teacher change",
@@ -101,6 +122,7 @@
   "year": "2012",
   "type": "კვლევა",
   "desc": "როგორ ეხმარება საკუთარი გაკვეთილის ვიდეო მასწავლებელს ცვლილებაში.",
-  "url": "https://doi.org/10.1016/j.tate.2012.01.011"
+  "url": "https://doi.org/10.1016/j.tate.2012.01.011",
+  "key": "lit12"
  }
 ]
