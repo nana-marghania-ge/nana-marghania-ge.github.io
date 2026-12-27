@@ -230,3 +230,11 @@ li:hover>.stage img{transform:translateY(-8px)}
 @media(prefers-reduced-motion:reduce){.stage img{transition:none}li:hover>.stage img{transform:none}}
 @media print{.stage{display:none}}
 .doc td,.doc th{overflow-wrap:normal;word-break:normal;hyphens:manual}.stage.wide.one img{width:50%}
+/* სამოქმედო გეგმის გვერდი */
+.actstage+.actstage{margin-top:48px}.acthead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;border-bottom:3px solid var(--pine);padding-bottom:10px}.acthead h2,.acthead p{margin:0}
+.acts{list-style:none;margin:0;padding:0}.acts>li{display:grid;grid-template-columns:44px 1.25fr 1fr;gap:8px 28px;padding:28px 0;border-bottom:1px solid var(--line)}
+.num{width:44px;height:44px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.15rem}
+.acts h3{margin:6px 0 8px}.gain{border-left:3px solid var(--sun);padding-left:14px;margin:14px 0 0}.gain b{display:block}
+.uses{list-style:none;margin:0;padding:0}.uses li+li{margin-top:10px}.planmore{margin-top:28px}
+@media(max-width:760px){.acts>li{grid-template-columns:44px 1fr;gap:8px 16px}.acts>li>div:last-child{grid-column:1/-1;margin-top:12px}}
+.uses a.withico{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.uses .ico{grid-row:auto;display:grid;margin:0}.uses .withico b{align-self:center}
