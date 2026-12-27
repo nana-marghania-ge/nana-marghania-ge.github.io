@@ -4,11 +4,11 @@
   var LEVELS = ["ჯერ არ გვაქვს", "დავიწყეთ", "ხშირად ვაკეთებთ", "მუდმივი პრაქტიკაა"];
   var AREAS = [
     { name: "მართვა და საერთო ხედვა", items: [
-      "სკოლის განვითარების პრიორიტეტები ყველა თანამშრომლისთვის გასაგებია.",
+      "თვითშეფასების შედეგებს სკოლის განვითარების გეგმაში ვასახავთ.",
       "გადაწყვეტილებებს მონაცემებსა და მტკიცებულებებზე დაყრდნობით ვიღებთ.",
-      "მასწავლებლები მონაწილეობენ სკოლის გეგმის შედგენასა და გადახედვაში."],
-      tools: ["focus-group","swot"],
-      ask: ["რომელი ბოლო გადაწყვეტილება მივიღეთ მტკიცებულებების გარეშე და რა შედეგი მოჰყვა?", "როგორ გავიგებთ, რომ ჩვენი პრიორიტეტები ყველას ერთნაირად ესმის?"] },
+      "კითხვარებსა და ფოკუს-ჯგუფებში გულწრფელ პასუხებს ვიღებთ და არა „მოსაწონს“."],
+      tools: ["focus-group","questionnaire","swot"],
+      ask: ["რომელი ბოლო გადაწყვეტილება მივიღეთ მტკიცებულებების გარეშე და რა შედეგი მოჰყვა?", "რა დაგვეხმარება, რომ ადამიანებმა კითხვებს გულწრფელად უპასუხონ?"] },
     { name: "სწავლება და სწავლა", items: [
       "მასწავლებლები ერთმანეთის გაკვეთილებს ესწრებიან და განიხილავენ.",
       "მოსწავლეთა შედეგების ანალიზი სწავლების დაგეგმვაზე აისახება.",
@@ -24,8 +24,8 @@
     { name: "დაგეგმვა და მონიტორინგი", items: [
       "თითოეულ აქტივობას ჰყავს პასუხისმგებელი პირი და აქვს ვადა.",
       "აქტივობის შედეგს წინასწარ შეთანხმებული ნიშნებით ვამოწმებთ.",
-      "შესრულებულ სამუშაოს მტკიცებულებებით ვადასტურებთ."],
-      tools: ["intervention-plan","council-of-europe"],
+      "წარმატებულ გამოცდილებას კოლეგებსა და სხვა სკოლებს ვუზიარებთ."],
+      tools: ["intervention-plan","practice-card"],
       ask: ["რომელი დაგეგმილი აქტივობა დარჩა შეუსრულებელი და რატომ?", "რა მტკიცებულება დაგვარწმუნებს, რომ აქტივობამ შედეგი მოიტანა?"] }
   ];
   var store = {
@@ -43,7 +43,7 @@
   }
 
   var TOOLS = {
-    "focus-group": "ფოკუს-ჯგუფის კითხვები", "swot": "SWOT ანალიზი", "intervention-plan": "ინტერვენციების დაგეგმვის ინსტრუმენტი",
+    "focus-group": "ფოკუს-ჯგუფის კითხვები", "questionnaire": "კითხვარი, რომელიც რეალობას აჩვენებს", "practice-card": "კარგი გამოცდილების ბარათი", "swot": "SWOT ანალიზი", "intervention-plan": "ინტერვენციების დაგეგმვის ინსტრუმენტი",
     "student-feedback": "მოსწავლის უკუკავშირის ფორმა", "summative": "თვითშეფასება და ურთიერთშეფასება შემაჯამებელში",
     "critical-friend": "კრიტიკული მეგობარი", "teacher-tips": "მეთოდური რჩევები მასწავლებლებისა და დირექციისთვის", "wall": "გამოწვევების კედელი", "council-of-europe": "ევროპის საბჭოს მაგალითები"
   };
@@ -92,7 +92,7 @@
   // თვითშეფასება
   if (byId("assessForm")) (function () {
   var form = document.getElementById("assessForm"), result = document.getElementById("result");
-  var answers = store.get("assess"), total = AREAS.length * 3;
+  var answers = store.get("assess2"), total = AREAS.length * 3;
   // ვინ ავსებს: სკოლა, ჯგუფი და თარიღი
   var info = store.get("assessInfo"), d0 = new Date();
   var today = d0.getFullYear() + "-" + ("0" + (d0.getMonth() + 1)).slice(-2) + "-" + ("0" + d0.getDate()).slice(-2);
@@ -148,7 +148,7 @@
     if (e.target.type !== "radio") return;
     answers[e.target.name] = Number(e.target.value);
     document.getElementById(e.target.name).classList.remove("missing");
-    store.set("assess", answers); progress(); result.hidden = true;
+    store.set("assess2", answers); progress(); result.hidden = true;
   });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -200,7 +200,7 @@
     print.addEventListener("click", function () { window.print(); });
     var reset = el("button", { class: "quiet", type: "button", text: "თავიდან დაწყება" });
     reset.addEventListener("click", function () {
-      answers = {}; info = {}; store.del("assess"); store.del("assessInfo"); form.reset(); fillInfo(); progress(); result.hidden = true;
+      answers = {}; info = {}; store.del("assess2"); store.del("assessInfo"); form.reset(); fillInfo(); progress(); result.hidden = true;
       document.getElementById("assess").scrollIntoView();
     });
     // წერილი იხსნება სკოლის ელფოსტაში. საიტი თვითონ არაფერს აგზავნის

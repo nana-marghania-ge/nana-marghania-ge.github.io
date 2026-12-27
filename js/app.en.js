@@ -5,11 +5,11 @@
   var LEVELS = ["Not yet in place", "We have started", "We do this often", "It is established practice"];
   var AREAS = [
     { name: "Leadership and shared vision", items: [
-      "All staff understand the school's development priorities.",
+      "We reflect self-assessment results in the school development plan.",
       "We base our decisions on data and evidence.",
-      "Teachers take part in writing and reviewing the school plan."],
-      tools: ["focus-group","swot"],
-      ask: ["Which recent decision did we make without evidence, and what was the result?", "How will we know that everyone understands our priorities in the same way?"] },
+      "In questionnaires and focus groups we get honest answers, not “pleasing” ones."],
+      tools: ["focus-group","questionnaire","swot"],
+      ask: ["Which recent decision did we make without evidence, and what was the result?", "What would help people answer our questions honestly?"] },
     { name: "Teaching and learning", items: [
       "Teachers observe and discuss each other's lessons.",
       "Analysis of student results shapes how we plan teaching.",
@@ -25,8 +25,8 @@
     { name: "Planning and monitoring", items: [
       "Every activity has a person responsible and a deadline.",
       "We check the results of activities against indicators agreed in advance.",
-      "We confirm completed work with evidence."],
-      tools: ["intervention-plan","council-of-europe"],
+      "We share successful experience with colleagues and other schools."],
+      tools: ["intervention-plan","practice-card"],
       ask: ["Which planned activity was not carried out, and why?", "What evidence will convince us that an activity has worked?"] }
   ];
   var store = {
@@ -44,7 +44,7 @@
   }
 
   var TOOLS = {
-    "focus-group": "Focus Group Questions", "swot": "SWOT Analysis", "intervention-plan": "Intervention Planning Tool",
+    "focus-group": "Focus Group Questions", "questionnaire": "A Questionnaire That Shows Reality", "practice-card": "Good Practice Card", "swot": "SWOT Analysis", "intervention-plan": "Intervention Planning Tool",
     "student-feedback": "Student Feedback Form", "summative": "Self- and Peer Assessment in Summative Tasks",
     "critical-friend": "Critical Friend", "teacher-tips": "Practical Research Tips for Teachers and School Leaders", "wall": "Challenge Wall", "council-of-europe": "Council of Europe Examples"
   };
@@ -93,7 +93,7 @@
   // თვითშეფასება
   if (byId("assessForm")) (function () {
   var form = document.getElementById("assessForm"), result = document.getElementById("result");
-  var answers = store.get("assess"), total = AREAS.length * 3;
+  var answers = store.get("assess2"), total = AREAS.length * 3;
   // ვინ ავსებს: სკოლა, ჯგუფი და თარიღი
   var info = store.get("assessInfo"), d0 = new Date();
   var today = d0.getFullYear() + "-" + ("0" + (d0.getMonth() + 1)).slice(-2) + "-" + ("0" + d0.getDate()).slice(-2);
@@ -149,7 +149,7 @@
     if (e.target.type !== "radio") return;
     answers[e.target.name] = Number(e.target.value);
     document.getElementById(e.target.name).classList.remove("missing");
-    store.set("assess", answers); progress(); result.hidden = true;
+    store.set("assess2", answers); progress(); result.hidden = true;
   });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -201,7 +201,7 @@
     print.addEventListener("click", function () { window.print(); });
     var reset = el("button", { class: "quiet", type: "button", text: "Start again" });
     reset.addEventListener("click", function () {
-      answers = {}; info = {}; store.del("assess"); store.del("assessInfo"); form.reset(); fillInfo(); progress(); result.hidden = true;
+      answers = {}; info = {}; store.del("assess2"); store.del("assessInfo"); form.reset(); fillInfo(); progress(); result.hidden = true;
       document.getElementById("assess").scrollIntoView();
     });
     // წერილი იხსნება სკოლის ელფოსტაში. საიტი თვითონ არაფერს აგზავნის
