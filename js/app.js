@@ -63,6 +63,24 @@
   nav.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
 
+  // ზარი: ახალი მასალა. ნანახი ახსოვს მხოლოდ ამ ბრაუზერს
+  (function () {
+    var bell = byId("bell"), panel = byId("news"), count = byId("bellCount"), seen = store.get("news").ids || [];
+    var ids = Array.prototype.map.call(panel.querySelectorAll("li"), function (li) { return li.dataset.id; });
+    var fresh = ids.filter(function (i) { return seen.indexOf(i) < 0; }).length;
+    count.textContent = fresh; count.hidden = !fresh;
+    if (fresh) bell.setAttribute("aria-label", bell.getAttribute("aria-label") + ": " + fresh);
+    function show(open) {
+      panel.hidden = !open; bell.setAttribute("aria-expanded", open);
+      if (open) { setMenu(false); store.set("news", { ids: ids }); count.hidden = true; }
+    }
+    bell.addEventListener("click", function () { show(panel.hidden); });
+    menu.addEventListener("click", function () { show(false); });
+    document.addEventListener("click", function (e) { if (!panel.hidden && !e.target.closest(".bell")) show(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { show(false); bell.focus(); } });
+    if (location.hash === "#news") show(true);
+  })();
+
   // თვითშეფასება
   if (byId("assessForm")) (function () {
   var form = document.getElementById("assessForm"), result = document.getElementById("result");

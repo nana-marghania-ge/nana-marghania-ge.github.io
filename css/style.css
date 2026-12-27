@@ -21,7 +21,11 @@ a{color:inherit;text-underline-offset:4px}
 .brand{line-height:1.35;font-family:"Site Serif",serif;font-weight:600;text-decoration:none;font-size:1.1rem}
 nav{display:flex;gap:28px;margin-left:auto}nav a{text-decoration:none;font-size:.95rem;padding:10px 0}nav a:hover{text-decoration:underline}
 .menu{display:none;font:inherit;color:#fff;background:none;border:1px solid #ffffff80;border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer}
-.lang{flex:none;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 10px;margin-left:28px;border:1px solid #ffffff80;border-radius:6px;font-size:.95rem;text-decoration:none}.lang:hover{background:#ffffff1f}
+.menu svg{display:none}
+.bell{position:relative;flex:none;margin-left:28px}.bell button{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;color:#fff;background:none;border:1px solid #ffffff80;border-radius:6px;cursor:pointer}.bell button:hover{background:#ffffff1f}
+.bell .count{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--sun);color:#1b2b28;font:600 .78rem/20px "Site Sans",sans-serif;text-align:center}.bell .count[hidden]{display:none}
+.panel{position:absolute;right:0;top:56px;width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow:auto;background:#fff;color:#1b2b28;border-radius:8px;padding:20px 24px 8px;box-shadow:0 12px 40px #0b262340}.panel h2{font-size:1.25rem;margin:0 0 12px}.panel .needs{margin:0}.panel .needs li:last-child{border-bottom:0}
+.lang{flex:none;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 10px;margin-left:8px;border:1px solid #ffffff80;border-radius:6px;font-size:.95rem;text-decoration:none}.lang:hover{background:#ffffff1f}
 .hero{background:var(--pine);color:#fff;padding:clamp(40px,6vw,80px) 0 0;overflow:hidden}
 .hero h1 span{display:block}.hero h1 .gold{color:var(--sun)}
 .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:38em;margin:24px 0 28px}
@@ -152,3 +156,6 @@ nav a[aria-current]{border-bottom:2px solid var(--sun)}
 .file{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 20px}.file .more{margin-left:8px}
 @media(max-width:700px){.file .size{flex:1 0 auto}.file .more{margin-left:0}}
 .needs .who{display:flex;gap:6px 16px}.needs .who span{color:var(--pine);font-weight:600}.needs time{color:var(--soft)}
+@media(max-width:960px){.bell{margin-left:8px;position:static}.panel{right:16px;top:72px}}
+@media(max-width:700px){.menu{display:grid;place-items:center;width:44px;padding:0;flex:none}.menu svg{display:block}.menu span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:360px){.brand{font-size:.84rem;margin-right:6px}}

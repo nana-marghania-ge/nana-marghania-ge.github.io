@@ -35,6 +35,14 @@ def english_js():
     out = [l if l.strip().startswith("//") else re.sub(lit_re, lambda m: '"' + tr(m[1]) + '"', l) for l in lines]
     with open(os.path.join(R, "js/app.en.js"), "w", encoding="utf8") as f: f.write("// იქმნება ავტომატურად js/app.js-იდან (_src/build.py). ხელით არ შეცვალოთ.\n" + "\n".join(out))
 
+# ახალი მასალა (ზარი ზემოთ): _src/news.json. by: "მენტორი" ან სკოლის მოკლე სახელი. ჩანს ბოლო ხუთი.
+NEWS = sorted(json.load(open(f"{S}/news.json", encoding="utf8")), key=lambda x: x["date"], reverse=True)[:5]
+def news(x):
+    out = "" if x["url"].startswith("/") else ' target="_blank" rel="noopener"'
+    return f'<li data-id="{x["date"]} {esc(x["url"])}"><a href="{esc(x["url"])}"{out}><b>{esc(x["title"])}</b><span class="who"><span>{esc(x["by"])}</span> <time datetime="{x["date"]}">{".".join(reversed(x["date"].split("-")))}</time></span></a></li>'
+BELL = f'''<div class="bell"><button type="button" id="bell" aria-expanded="false" aria-controls="news" aria-label="ახალი მასალა"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="count" id="bellCount" hidden></span></button>
+<div class="panel" id="news" hidden><h2>ახალი მასალა</h2><ul class="needs">{"".join(news(x) for x in NEWS)}</ul></div></div>'''
+
 def page(path, title, desc, body, here=""):
     full = "თვითშეფასებიდან განვითარებამდე" if path == "index" else f"{title} | თვითშეფასებიდან განვითარებამდე"
     url = SITE + ("/" if path == "index" else f"/{path}.html")
@@ -65,8 +73,9 @@ def page(path, title, desc, body, here=""):
 <a class="skip" href="#main">შინაარსზე გადასვლა</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="/">თვითშეფასებიდან განვითარებამდე</a>
-<button class="menu" type="button" aria-expanded="false" aria-controls="nav">მენიუ</button>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>მენიუ</span></button>
 <nav id="nav" aria-label="მთავარი მენიუ">{nav}</nav>
+{BELL}
 {SW}
 </div></header>
 <main id="main">
@@ -195,11 +204,6 @@ STEPS = [("თვითშეფასება", "სად ვართ ახ
 PLAN = [("მომზადება", "შესრულებულია", ["ფოკუს-ჯგუფები მასწავლებლებთან, მოსწავლეებთან და მშობლებთან", "სკოლების საჭიროებების ანალიზი", "კრიტერიუმებისა და ინსტრუმენტების შემუშავება და განხილვა"]),
  ("განხორციელება", "დეკემბრიდან", ["ინსტრუმენტების გამოცდა კლასებში", "ჩართვა სკოლის ხარისხის განვითარების გეგმაში", "მონაცემების ანალიზი და კონსულტაცია თითოეულ სკოლასთან"]),
  ("მონიტორინგი და რეფლექსია", "სასწავლო წლის ბოლოს", ["ანალიტიკური ანგარიში", "საუკეთესო გამოცდილების გაზიარება სკოლებს შორის"])]
-# ახალი მასალა: _src/news.json (by: "მენტორი" ან სკოლის მოკლე სახელი). მთავარზე ჩანს ბოლო ხუთი.
-NEWS = sorted(json.load(open(f"{S}/news.json", encoding="utf8")), key=lambda x: x["date"], reverse=True)[:5]
-def news(x):
-    out = "" if x["url"].startswith("/") else ' target="_blank" rel="noopener"'
-    return f'<li><a href="{esc(x["url"])}"{out}><b>{esc(x["title"])}</b><span class="who"><span>{esc(x["by"])}</span> <time datetime="{x["date"]}">{".".join(reversed(x["date"].split("-")))}</time></span></a></li>'
 page("index", "თვითშეფასებიდან განვითარებამდე", "ნანა მარღანიას საგანმანათლებლო პლატფორმა სკოლებისთვის: თვითშეფასება, რეფლექსია, უკუკავშირი და მზა ინსტრუმენტები.",
  f'''<section class="hero"><div class="wrap"><h1>{e("span", "home.h1", "თვითშეფასებიდან")} {e("span", "home.h2", "განვითარებამდე", "gold")}</h1>
 {e("p", "home.lead", "სკოლების თანამშრომლობისა და რეფლექსიის სივრცე. აქ თავმოყრილია ინსტრუმენტები, რომლებიც სამ სკოლასთან ერთად შევიმუშავეთ ფოკუს-ჯგუფების მიგნებებზე დაყრდნობით.", "lead")}
@@ -209,7 +213,6 @@ page("index", "თვითშეფასებიდან განვით�
 <section class="tint idea"><div class="wrap">{e("p", "home.idea", "თვითშეფასება არ არის მხოლოდ არსებული მდგომარეობის აღწერა. ეს არის პრობლემების სიღრმისეული გააზრების, გადაწყვეტილებების მიღებისა და სკოლის უწყვეტი განვითარების საფუძველი.")}</div></section>
 <section><div class="wrap">{e("h2", "home.plan", "სამოქმედო გეგმა")}{e("p", "home.planintro", "მენტორინგი სამ ეტაპად მიმდინარეობს. ინსტრუმენტების შემუშავება და განხილვა სამივე სკოლასთან დასრულდა, დეკემბრიდან იწყება მათი გამოცდა და სკოლის სისტემაში ჩართვა.", "intro")}
 <ol class="plan">{"".join(f'<li>{e("p", f"plan{i}.when", w, "tag")}{e("h3", f"plan{i}.name", n)}<ul>{"".join(e("li", f"plan{i}.{j}", x) for j, x in enumerate(xs))}</ul></li>' for i, (n, w, xs) in enumerate(PLAN))}</ol></div></section>
-<section class="tint" id="news"><div class="wrap split"><div>{e("h2", "news.title", "ახალი მასალა")}{e("p", "news.intro", "აქ ჩანს, რას ამატებენ მენტორი და პარტნიორი სკოლები.", "intro")}</div><ul class="needs">{"".join(news(x) for x in NEWS)}</ul></div></section>
 <section class="lined"><div class="wrap person"><img src="/img/mentor.webp" width="177" height="177" alt="ნანა მარღანია"><div>{e("h2", "about.title", "ნანა მარღანია")}{e("p", "home.mentor", "მენტორი მასწავლებელი, განათლების ხარისხის ავტორიზაციის ექსპერტი, ევროპის საბჭოს ექსპერტ-ფასილიტატორი და ტრენერი.")}<a class="more" href="/about.html">გაიცანით მენტორი</a></div></div></section>''')
 
 # ---------- თვითშეფასება ----------
