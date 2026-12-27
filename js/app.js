@@ -45,7 +45,7 @@
   var TOOLS = {
     "focus-group": "ფოკუს-ჯგუფის კითხვები", "swot": "SWOT ანალიზი", "intervention-plan": "ინტერვენციების დაგეგმვის ინსტრუმენტი",
     "student-feedback": "მოსწავლის უკუკავშირის ფორმა", "summative": "თვითშეფასება და ურთიერთშეფასება შემაჯამებელში",
-    "critical-friend": "კრიტიკული მეგობარი", "wall": "გამოწვევების კედელი", "council-of-europe": "ევროპის საბჭოს მაგალითები"
+    "critical-friend": "კრიტიკული მეგობარი", "teacher-tips": "მეთოდური რჩევები მასწავლებლებისა და დირექციისთვის", "wall": "გამოწვევების კედელი", "council-of-europe": "ევროპის საბჭოს მაგალითები"
   };
   function toolName(id) { return (!EN && (window.CONTENT || {})[id + ".name"]) || TOOLS[id]; }
   function byId(id) { return document.getElementById(id); }

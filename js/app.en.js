@@ -46,7 +46,7 @@
   var TOOLS = {
     "focus-group": "Focus Group Questions", "swot": "SWOT Analysis", "intervention-plan": "Intervention Planning Tool",
     "student-feedback": "Student Feedback Form", "summative": "Self- and Peer Assessment in Summative Tasks",
-    "critical-friend": "Critical Friend", "wall": "Challenge Wall", "council-of-europe": "Council of Europe Examples"
+    "critical-friend": "Critical Friend", "teacher-tips": "Practical Research Tips for Teachers and School Leaders", "wall": "Challenge Wall", "council-of-europe": "Council of Europe Examples"
   };
   function toolName(id) { return (!EN && (window.CONTENT || {})[id + ".name"]) || TOOLS[id]; }
   function byId(id) { return document.getElementById(id); }
