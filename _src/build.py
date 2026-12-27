@@ -351,17 +351,27 @@ def event(x):
     d = ".".join(reversed(x["date"].split("-")))
     when = f'<time datetime="{x["date"]}">{d}</time>' + (f'<span>{x["time"]}</span>' if x["time"] else "")
     return f'<li class="{KIND[x["kind"]]}" data-date="{x["date"]}" data-time="{x["time"]}" tabindex="-1"><p class="when">{when}<span>{x["kind"]}</span></p><h3>{esc(x["title"])}</h3><p class="place">{esc(x["place"])}</p><p class="what">{esc(x["note"])}</p></li>'
-RHYTHM = [("ყოველ კვირას", "გამოწვევების კედლის შეჯამება პარასკევს", "დამრიგებელი და კლასი"), ("თვეში ან სემესტრში ერთხელ", "კრიტიკული მეგობრის ციკლი", "მასწავლებლების წყვილები"),
- ("შემაჯამებლისას", "თვითშეფასება და ურთიერთშეფასება რუბრიკით", "საგნის მასწავლებელი"), ("სემესტრის ბოლოს", "მოსწავლის უკუკავშირის ფორმა, შეჯამება და ერთი ცვლილება", "საგნის მასწავლებელი"),
- ("წლის ბოლოს", "ფოკუს-ჯგუფი ან გამოკითხვა: რა შეიცვალა", "სამუშაო ჯგუფი"), ("წლის ბოლოს", "სამი სკოლის ერთობლივი შეხვედრა და გამოცდილების გაზიარება", "სამუშაო ჯგუფები და მენტორი")]
+RHYTHM = [["მომზადება", "შესრულებულია", [["თვითშეფასებისა და რეფლექსიის არსებული გამოცდილების შესწავლა", ["ფოკუს-ჯგუფები მასწავლებლებთან, მოსწავლეებთან და მშობლებთან, მიგნებების ანალიზი"], "სამუშაო ჯგუფი და მენტორი", "ფოკუს-ჯგუფის ანგარიში"], ["თვითშეფასებისა და უკუკავშირის ინსტრუმენტების შემუშავება", ["ინსტრუმენტების განხილვა და სკოლის შენიშვნების გათვალისწინება"], "სამუშაო ჯგუფი და მენტორი", "ინსტრუმენტების საბოლოო ვერსია ინსტრუქციით"]]], ["განხორციელება", "დეკემბრიდან", [["სამუშაო შეხვედრა სკოლებთან და ინსტრუმენტების დანერგვა", ["სკოლა ირჩევს ინსტრუმენტს, პასუხისმგებელსა და ვადას", "ყოველ კვირას: გამოწვევების კედლის შეჯამება", "შემაჯამებლისას: თვითშეფასება და ურთიერთშეფასება რუბრიკით", "სემესტრში ერთხელ მაინც: კრიტიკული მეგობრის ციკლი", "სემესტრის ბოლოს: მოსწავლის უკუკავშირის ფორმა"], "სამუშაო ჯგუფი, დამრიგებლები, საგნის მასწავლებლები", "ინტერვენციის გეგმა და შევსებული ფორმები"], ["მონაცემების გაცნობა, კონსულტაცია და ანალიზში მხარდაჭერა", ["შედეგების შეჯამება და ერთი ცვლილების შეტანა სკოლის განვითარების გეგმაში"], "სამუშაო ჯგუფი და მენტორი", "სკოლის მონაცემების შემაჯამებელი ფურცელი"]]], ["მონიტორინგი და რეფლექსია", "სასწავლო წლის ბოლოს", [["მონაცემების ანალიზი და ანგარიშის მომზადება", ["ფოკუს-ჯგუფი ან გამოკითხვა: რა შეიცვალა წლის განმავლობაში", "მიგნებებისა და რეკომენდაციების განხილვა"], "სამუშაო ჯგუფი და მენტორი", "ანალიტიკური ანგარიში"], ["საუკეთესო პრაქტიკის გაზიარება", ["სამი სკოლის ერთობლივი შეხვედრა და წარმატებული მაგალითების წარდგენა"], "სამუშაო ჯგუფები და მენტორი", "კარგი გამოცდილების ბარათი"]]]]
+RCOL = ["აქტივობა გეგმიდან", "რას აკეთებს სკოლა", "ვინ", "მტკიცებულება"]
+def rhythm():
+    out, n = "", 0
+    for s, when, acts in RHYTHM:
+        out += f'<tbody><tr class="rstage"><th colspan="4" scope="colgroup"><span>{s}</span> <small>{when}</small></th></tr>'
+        for a, do, who, proof in acts:
+            n += 1
+            lab = lambda j: f'<span class="rlab">{RCOL[j]}</span>'
+            todo = e("div", f"ryt{n}.do0", do[0]) if len(do) == 1 else "<ul>" + "".join(e("li", f"ryt{n}.do{i}", d) for i, d in enumerate(do)) + "</ul>"
+            out += f'<tr><th scope="row"><span class="rnum">{n}</span>{e("span", f"ryt{n}.a", a)}</th><td>{lab(1)}{todo}</td><td>{lab(2)}{e("div", f"ryt{n}.who", who)}</td><td>{lab(3)}{e("div", f"ryt{n}.proof", proof)}</td></tr>'
+        out += "</tbody>"
+    return '<table class="rhythm"><thead><tr>' + "".join(f'<th scope="col">{c}</th>' for c in RCOL) + f"</tr></thead>{out}</table>"
 page("calendar", "კალენდარი", "შეხვედრები, ვადები, ეტაპები და სკოლის წლიური რიტმი.",
  head("calendar", "კალენდარი", "შეხვედრები, ვადები და ეტაპები ერთ ადგილას. ნებისმიერი ღონისძიება შეგიძლიათ თქვენს ტელეფონის ან Outlook-ის კალენდარში დაამატოთ.") +
  f'''<section class="tight"><div class="wrap calbox"><div class="cal" id="cal" hidden><div class="calhead"><button type="button" id="calPrev" aria-label="წინა თვე">‹</button><h2 id="calTitle" aria-live="polite"></h2><button type="button" id="calNext" aria-label="შემდეგი თვე">›</button></div>
 <div class="calgrid" id="calGrid"></div><p class="legend"><span class="meet">შეხვედრა</span><span class="due">ვადა</span><span class="stage">ეტაპი</span></p></div>
 <div><h2>რა იგეგმება</h2><p id="noEvents" hidden>ახალი ღონისძიება ჯერ არ არის დაგეგმილი.</p><ul class="events" id="events">{"".join(event(x) for x in EVENTS)}</ul><details id="pastBox" hidden><summary>უკვე ჩატარდა</summary><ul class="events" id="past"></ul></details></div></div></section>
-<section class="tint tight"><div class="wrap">{e("h2", "rhythm.title", "სკოლის წლიური რიტმი")}{e("p", "rhythm.intro", "ეს ნიმუშია: სკოლა მას თავისი განვითარების გეგმაში გადაიტანს და პასუხისმგებლებს დაუნიშნავს.", "intro")}
-<table class="rhythm"><thead><tr><th>როდის</th><th>რა</th><th>ვინ</th></tr></thead><tbody>{"".join("<tr>" + "".join(e("td", f"rh{i}.{j}", c) for j, c in enumerate(row)) + "</tr>" for i, row in enumerate(RHYTHM))}</tbody></table>
-<p><a class="more" href="/schools.html#planner">დაგეგმეთ თქვენი სკოლის აქტივობა</a></p></div></section>''', "calendar")
+<section class="tint tight"><div class="wrap">{e("h2", "rhythm.title", "სკოლის წლიური რიტმი სამოქმედო გეგმის მიხედვით")}{e("p", "rhythm.intro", "ცხრილი მიჰყვება რეგიონალური მენტორინგის სამოქმედო გეგმის სამ ეტაპსა და ექვს აქტივობას. სკოლას შეუძლია ის თავისი განვითარების გეგმაში გადაიტანოს და პასუხისმგებლები დაუნიშნოს.", "intro")}
+{rhythm()}
+<div class="row"><a class="more" href="/plan.html">სამოქმედო გეგმა ნაბიჯებად</a><a class="more" href="/schools.html#planner">დაგეგმეთ თქვენი სკოლის აქტივობა</a></div></div></section>''', "calendar")
 
 # ---------- ლიტერატურა ----------
 LIT = json.load(open(f"{S}/lit.json", encoding="utf8"))
