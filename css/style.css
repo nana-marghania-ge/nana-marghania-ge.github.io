@@ -149,3 +149,5 @@ nav a[aria-current]{border-bottom:2px solid var(--sun)}
 @media print{.top,footer,.editbar,.skip,.files,.files+.row,.status,#assessForm,#reflect,.note,.result .row,.result .uses{display:none!important}.band{background:none;color:#000;padding:0}.tint{background:none}section{padding:12px 0}.scroll{overflow:visible}.scroll table{min-width:0;font-size:.8rem}.track,.track i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 .kanote{color:var(--soft)}
+.file{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 20px}.file .more{margin-left:8px}
+@media(max-width:700px){.file .size{flex:1 0 auto}.file .more{margin-left:0}}

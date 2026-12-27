@@ -163,7 +163,7 @@ def files(t):
     out = ""
     for d, label, name in t["docs"]:
         ext = name.rsplit(".", 1)[1]
-        out += f'<a class="btn" href="/docs/{d}.{ext}" download="{esc(name)}">ჩამოტვირთვა: {esc(label)}</a><span class="size">{"Word" if ext == "docx" else "PowerPoint"}, {size(d + "." + ext)}</span>'
+        out += f'<div class="file"><a class="btn" href="/docs/{d}.pdf" target="_blank" rel="noopener">ამოსაბეჭდი ვერსია: {esc(label)}</a><span class="size">PDF, {size(d + ".pdf")}</span><a class="more" href="/docs/{d}.{ext}" download="{esc(name)}" aria-label="შესაცვლელი ვერსია: {esc(label)}">შესაცვლელი ვერსია</a><span class="size">{"Word" if ext == "docx" else "PowerPoint"}, {size(d + "." + ext)}</span></div>'
     return out
 def facts(t): return '<dl class="facts">' + "".join(f"<div><dt>{a}</dt>{e('dd', '%s.f%d' % (t['id'], i), b)}</div>" for i, (a, b) in enumerate(t["facts"])) + "</dl>"
 
@@ -172,8 +172,8 @@ for t in TOOLS:
     rows += f'''<li data-k="{t['k']}"><p class="tag">{t['tag']}</p><h2><a href="/tools/{t['id']}.html">{e("span", t['id'] + ".name", t['name'])}</a></h2>{e("p", t['id'] + ".text", t['text'])}{facts(t)}</li>'''
     body = f'''<section class="band"><div class="wrap"><p class="crumb"><a href="/tools.html">ყველა ინსტრუმენტი</a></p>{e("h1", t['id'] + ".name", t['name'])}{e("p", t['id'] + ".text", t['text'], "lead")}{facts(t)}</div></section>
 <section class="tight"><div class="wrap narrow">
-<div class="row files">{files(t)}</div>
-<div class="row"><a class="more" href="/schools.html?plan={t['id']}#planner">დაამატეთ თქვენს გეგმაში</a><button class="quiet" type="button" data-share>ბმულის გაზიარება</button><button class="quiet" type="button" data-print>ამობეჭდვა</button></div>
+<div class="files">{files(t)}</div>
+<div class="row"><a class="more" href="/schools.html?plan={t['id']}#planner">დაამატეთ თქვენს გეგმაში</a><button class="quiet" type="button" data-share>ბმულის გაზიარება</button></div>
 <p class="status" id="shareStatus" role="status"></p>'''
     if t["start"]:
         body += '<div class="begin"><h2>როგორ დავიწყოთ</h2><ol>' + "".join(e("li", f"{t['id']}.s{i}", s) for i, s in enumerate(t["start"])) + "</ol></div>"
