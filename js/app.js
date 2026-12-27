@@ -50,7 +50,7 @@
   function toolName(id) { return (!EN && (window.CONTENT || {})[id + ".name"]) || TOOLS[id]; }
   function byId(id) { return document.getElementById(id); }
   function saveFile(name, text, type, plain) {
-    count("save-" + name, "შენახვა: " + name, true);
+    use("save-" + name, "შენახვა: " + name);
     var url = URL.createObjectURL(new Blob([(plain ? "" : "\ufeff") + text], { type: type + ";charset=utf-8" }));
     var a = el("a", { href: url, download: name });
     document.body.appendChild(a); a.click(); a.remove();
@@ -64,6 +64,20 @@
   nav.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
 
+  // ზარისა და თვალის ჩამოსაშლელი ფანჯარა
+  function popup(btn, panel, opened) {
+    function show(open) {
+      panel.hidden = !open; btn.setAttribute("aria-expanded", open);
+      if (open) { setMenu(false); if (opened) opened(); }
+    }
+    btn.addEventListener("click", function () { show(panel.hidden); });
+    menu.addEventListener("click", function () { show(false); });
+    document.addEventListener("click", function (e) { if (!panel.hidden && !btn.parentNode.contains(e.target)) show(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { show(false); btn.focus(); } });
+    return show;
+  }
+  popup(byId("eye"), byId("stats"));
+
   // ზარი: ახალი მასალა. ნანახი ახსოვს მხოლოდ ამ ბრაუზერს
   (function () {
     var bell = byId("bell"), panel = byId("news"), count = byId("bellCount"), seen = store.get("news").ids || [];
@@ -71,14 +85,7 @@
     var fresh = ids.filter(function (i) { return seen.indexOf(i) < 0; }).length;
     count.textContent = fresh; count.hidden = !fresh;
     if (fresh) bell.setAttribute("aria-label", bell.getAttribute("aria-label") + ": " + fresh);
-    function show(open) {
-      panel.hidden = !open; bell.setAttribute("aria-expanded", open);
-      if (open) { setMenu(false); store.set("news", { ids: ids }); count.hidden = true; }
-    }
-    bell.addEventListener("click", function () { show(panel.hidden); });
-    menu.addEventListener("click", function () { show(false); });
-    document.addEventListener("click", function (e) { if (!panel.hidden && !e.target.closest(".bell")) show(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { show(false); bell.focus(); } });
+    var show = popup(bell, panel, function () { store.set("news", { ids: ids }); count.hidden = true; });
     if (location.hash === "#news") show(true);
   })();
 
@@ -162,6 +169,7 @@
       document.getElementById("assess").scrollIntoView();
     });
     result.appendChild(el("div", { class: "row" }, [print, reset]));
+    use("assess-result", "თვითშეფასების შედეგი");
     result.hidden = false; result.focus({ preventScroll: true }); result.scrollIntoView({ block: "start" });
   }
   })();
@@ -334,16 +342,27 @@
     navigator.sendBeacon(STATS + "/count?p=" + encodeURIComponent(path) + "&t=" + encodeURIComponent(title) + "&ns=true" + (event ? "&e=true" : "") +
       (from ? "&r=" + encodeURIComponent(from) : "") + "&s=" + screen.width + "&rnd=" + Math.random().toString(36).slice(2, 7));
   }
+  // ყოველი გამოყენება ორჯერ იგზავნება: თავისი სახელით და საერთო მთვლელში "usage"
+  function use(path, title) { count(path, title, true); count("usage", "გამოყენება სულ", true); }
   function view() { count(location.pathname.replace(/index\.html$/, ""), document.title); }
   view(); window.addEventListener("pageshow", function (e) { if (e.persisted) view(); });
   function clicked(e) {
     var a = e.target.closest && e.target.closest('a[href^="/docs/"]'); if (!a || (e.type === "auxclick" && e.button !== 1)) return;
-    var file = a.getAttribute("href").slice(6); count("file-" + file, "ფაილი: " + file, true);
+    var file = a.getAttribute("href").slice(6); use("file-" + file, "ფაილი: " + file);
   }
   document.addEventListener("click", clicked); document.addEventListener("auxclick", clicked);
-  if (window.fetch) fetch(STATS + "/counter/TOTAL.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    if (!d || !/\d/.test(d.count)) return;
-    var v = byId("views"); v.textContent = "ნახვები: " + d.count; v.hidden = false;
+  // TOTAL-ში გამოყენებებიც შედის, ამიტომ ნახვები = TOTAL - 2 * usage. usage 404-ია, სანამ პირველი გამოყენება არ იქნება.
+  function total(name) {
+    return fetch(STATS + "/counter/" + name + ".json").then(function (r) {
+      if (r.status === 404) return 0;
+      if (!r.ok) throw new Error(r.status);
+      return r.json().then(function (d) { return Number(String(d.count).replace(/\D/g, "")); });
+    });
+  }
+  if (window.fetch && window.Promise) Promise.all([total("TOTAL"), total("usage")]).then(function (n) {
+    var stat = { views: Math.max(n[0] - 2 * n[1], 0), uses: n[1] };
+    document.querySelectorAll("[data-stat]").forEach(function (b) { b.textContent = String(stat[b.dataset.stat]).replace(/\B(?=(\d{3})+$)/g, "\u00a0"); });
+    byId("views").hidden = byId("eyeBox").hidden = false;
   }).catch(function () {});
 
   // რედაქტორი იტვირთება მხოლოდ მფლობელის ბრაუზერში ან მისამართით #edit

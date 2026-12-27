@@ -407,5 +407,12 @@
 "დათვლა ქუქი-ფაილებს არ იყენებს.": "Counting does not use cookies.",
 "ნახვები:": "Views:",
 "ფაილი:": "File:",
-"შენახვა:": "Saved:"
+"შენახვა:": "Saved:",
+"საიტის სტატისტიკა": "Site statistics",
+"ნახვები": "Views",
+"გამოყენება": "Uses",
+"გამოყენება:": "Uses:",
+"გამოყენება სულ": "All uses",
+"თვითშეფასების შედეგი": "Self-assessment result",
+"გამოყენება: გახსნილი და შენახული ფაილები და შევსებული თვითშეფასება.": "Uses: files opened or saved, and completed self-assessments."
 }

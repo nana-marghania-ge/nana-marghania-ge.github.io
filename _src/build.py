@@ -43,6 +43,11 @@ def news(x):
 BELL = f'''<div class="bell"><button type="button" id="bell" aria-expanded="false" aria-controls="news" aria-label="ახალი მასალა"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="count" id="bellCount" hidden></span></button>
 <div class="panel" id="news" hidden><h2>ახალი მასალა</h2><ul class="needs">{"".join(news(x) for x in NEWS)}</ul></div></div>'''
 
+ICO = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.800"/></svg>'
+# თვალი: ნახვები და გამოყენება (რიცხვებს js/app.js სვამს, სანამ არ ჩაიტვირთება, დამალულია)
+EYE = f'''<div class="bell eye" id="eyeBox" hidden><button type="button" id="eye" aria-expanded="false" aria-controls="stats" aria-label="საიტის სტატისტიკა">{ICO}</button>
+<div class="panel" id="stats" hidden><h2>საიტის სტატისტიკა</h2><dl><div><dt>ნახვები</dt><dd data-stat="views"></dd></div><div><dt>გამოყენება</dt><dd data-stat="uses"></dd></div></dl><p>გამოყენება: გახსნილი და შენახული ფაილები და შევსებული თვითშეფასება.</p></div></div>'''
+
 def page(path, title, desc, body, here=""):
     full = "თვითშეფასებიდან განვითარებამდე" if path == "index" else f"{title} | თვითშეფასებიდან განვითარებამდე"
     url = SITE + ("/" if path == "index" else f"/{path}.html")
@@ -75,13 +80,14 @@ def page(path, title, desc, body, here=""):
 <a class="brand" href="/"><img src="/img/logo.svg" width="34" height="35" alt=""><span>თვითშეფასებიდან განვითარებამდე</span></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>მენიუ</span></button>
 <nav id="nav" aria-label="მთავარი მენიუ">{nav}</nav>
+{EYE}
 {BELL}
 {SW}
 </div></header>
 <main id="main">
 {body}
 </main>
-<footer><div class="wrap"><p>© 2026 ნანა მარღანია, მენტორი მასწავლებელი. ბაღდათის საგანმანათლებლო რესურსცენტრი</p><p class="views"><span id="views" hidden></span> <span>დათვლა ქუქი-ფაილებს არ იყენებს.</span></p><a href="#main">გვერდის დასაწყისი</a></div></footer>
+<footer><div class="wrap"><p>© 2026 ნანა მარღანია, მენტორი მასწავლებელი. ბაღდათის საგანმანათლებლო რესურსცენტრი</p><p class="views"><span id="views" hidden>{ICO}<span>ნახვები: <b data-stat="views"></b></span><span>გამოყენება: <b data-stat="uses"></b></span></span><span>დათვლა ქუქი-ფაილებს არ იყენებს.</span></p><a href="#main">გვერდის დასაწყისი</a></div></footer>
 <script src="/js/content.js"></script>
 <script src="/js/app.js"></script>
 </body>
