@@ -190,9 +190,27 @@ def files(t):
     return out
 def facts(t): return '<dl class="facts">' + "".join(f"<div><dt>{a}</dt>{e('dd', '%s.f%d' % (t['id'], i), b)}</div>" for i, (a, b) in enumerate(t["facts"])) + "</dl>"
 
+# აიქონები: 24x24, ერთი სისქის ხაზი. ფერი ჯგუფის მიხედვით (k-school, k-student, k-teacher)
+ICONS = {
+ "focus-group": "M4 5h11v8H9l-3 3v-3H4zM18 9h2v8h-2v3l-3-3h-4",
+ "swot": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+ "intervention-plan": "M5 20V5M5 5h12l-2.500 3.500L17 12H5M10 20h10",
+ "student-feedback": "M6 3h12v18H6zM9 8h6M9 12h6M9 16.500l1.500 1.500 3-3",
+ "summative": "M4 7l2 2 3-4M12 7h8M4 14l2 2 3-4M12 14h8M12 19.500h8",
+ "critical-friend": "M8.500 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20c0-4 2.500-6 6-6s6 2 6 6M15.500 4.300a3.500 3.500 0 0 1 0 6.400M17.500 14.500c2.500.7 4 2.500 4 5.500",
+ "teacher-tips": "M9 18h6M10 21h4M9 15.500c0-2-3-3-3-6.500a6 6 0 0 1 12 0c0 3.500-3 4.500-3 6.500z",
+ "wall": "M4 4h16v12H4zM8 8h3v4H8zM14 8h2M14 11h2M8 16l-1.500 4M16 16l1.500 4",
+ "council-of-europe": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3.500 6 3.500 9S15 18 12 21M12 3C9 6 8.500 9 8.500 12S9 18 12 21",
+ "school": "M3 10l9-6 9 6M5 9.500V20h14V9.500M10 20v-5h4v5M12 8.500v1",
+ "start0": "M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L21 21", "start1": "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
+ "start2": "M9 3h6M10 3v6l-5 9.500A1.700 1.700 0 0 0 6.500 21h11a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9",
+ "start3": "M12 15V4M8 7.500L12 3.500l4 4M5 12v8h14v-8"}
+def ico(i, k="school"):
+    return f'<span class="ico k-{k.split()[0]}" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="{ICONS[i]}" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+
 rows = ""
 for t in TOOLS:
-    rows += f'''<li data-k="{t['k']}"><p class="tag">{t['tag']}</p><h2><a href="/tools/{t['id']}.html">{e("span", t['id'] + ".name", t['name'])}</a></h2>{e("p", t['id'] + ".text", t['text'])}{facts(t)}</li>'''
+    rows += f'''<li data-k="{t['k']}">{ico(t['id'], t['k'])}<p class="tag">{t['tag']}</p><h2><a href="/tools/{t['id']}.html">{e("span", t['id'] + ".name", t['name'])}</a></h2>{e("p", t['id'] + ".text", t['text'])}{facts(t)}</li>'''
     body = f'''<section class="band"><div class="wrap"><p class="crumb"><a href="/tools.html">ყველა ინსტრუმენტი</a></p>{e("h1", t['id'] + ".name", t['name'])}{e("p", t['id'] + ".text", t['text'], "lead")}{facts(t)}</div></section>
 <section class="tight"><div class="wrap narrow">
 <div class="files">{files(t)}</div>
@@ -225,9 +243,9 @@ page("index", "თვითშეფასებიდან განვით�
 {e("p", "home.lead", "სკოლების თანამშრომლობისა და რეფლექსიის სივრცე. აქ თავმოყრილია ინსტრუმენტები, რომლებიც სამ სკოლასთან ერთად შევიმუშავეთ ფოკუს-ჯგუფების მიგნებებზე დაყრდნობით.", "lead")}
 <p class="actions"><a class="btn" href="/assess.html">შეაფასეთ თქვენი სკოლა</a><a class="link" href="/tools.html">ყველა ინსტრუმენტი</a></p>
 <ol class="steps">{"".join(f'<li><a href="{u}"><b>{a}</b><span>{b}</span></a></li>' for a, b, u in STEPS)}</ol></div></section>
-<section><div class="wrap split">{e("h2", "home.need", "რა გჭირდებათ დღეს?")}<ul class="needs">{"".join(f'<li><a href="/tools/{i}.html">{e("b", f"need.{i}", q)}{e("span", i + ".name", T[i]["name"])}</a></li>' for i, q in NEED)}</ul></div></section>
+<section><div class="wrap split">{e("h2", "home.need", "რა გჭირდებათ დღეს?")}<ul class="needs">{"".join(f'<li><a class="withico" href="/tools/{i}.html">{ico(i, T[i]["k"])}{e("b", f"need.{i}", q)}{e("span", i + ".name", T[i]["name"])}</a></li>' for i, q in NEED)}</ul></div></section>
 <section class="lined"><div class="wrap">{e("h2", "start.title", "როგორ დავიწყოთ")}{e("p", "start.intro", "დაიწყეთ ერთი ინსტრუმენტით და ერთი კლასით. ყოველი გამოყენება სკოლის თვითშეფასებისთვისაც გამოდგება და მასწავლებლის პორტფოლიოსთვისაც.", "intro")}
-<ol class="howto">{"".join(f'<li>{e("h3", f"start{i}.a", a)}{e("p", f"start{i}.b", t)}</li>' for i, (a, t) in enumerate(START))}</ol></div></section>
+<ol class="howto">{"".join(f'<li>{ico(f"start{i}", "student")}{e("h3", f"start{i}.a", a)}{e("p", f"start{i}.b", t)}</li>' for i, (a, t) in enumerate(START))}</ol></div></section>
 <section class="tint idea"><div class="wrap">{e("p", "home.idea", "თვითშეფასება არ არის მხოლოდ არსებული მდგომარეობის აღწერა. ეს არის პრობლემების სიღრმისეული გააზრების, გადაწყვეტილებების მიღებისა და სკოლის უწყვეტი განვითარების საფუძველი.")}</div></section>
 <section><div class="wrap">{e("h2", "home.plan", "სამოქმედო გეგმა")}{e("p", "home.planintro", "მენტორინგი სამ ეტაპად მიმდინარეობს. ინსტრუმენტების შემუშავება და განხილვა სამივე სკოლასთან დასრულდა, დეკემბრიდან იწყება მათი გამოცდა და სკოლის სისტემაში ჩართვა.", "intro")}
 <ol class="plan">{"".join(f'<li>{e("p", f"plan{i}.when", w, "tag")}{e("h3", f"plan{i}.name", n)}<ul>{"".join(e("li", f"plan{i}.{j}", x) for j, x in enumerate(xs))}</ul></li>' for i, (n, w, xs) in enumerate(PLAN))}</ol></div></section>
@@ -249,7 +267,7 @@ EXP = [("მორგებული ინსტრუმენტი", "სა
 opts = "".join(f'<option value="{i}">{esc(n.replace("სსიპ ბაღდათის მუნიციპალიტეტის ", ""))}</option>' for i, n, _ in SCH)
 page("schools", "პარტნიორი სკოლები", "სამი პარტნიორი სკოლა, აქტივობების დამგეგმავი და გამოცდილების გაზიარება.",
  head("schools", "პარტნიორი სკოლები", "თითოეულმა სკოლამ საკუთარი საჭიროებიდან გამომდინარე აირჩია, საიდან დაიწყოს.") +
- f'''<section class="tight"><div class="wrap"><ul class="schools">{"".join(f'<li data-link="{i}.link" data-url="">{e("h2", i + ".name", n)}<p class="tag">პირველი ნაბიჯი</p>{e("p", i + ".step", s)}<div class="door"></div></li>' for i, n, s in SCH)}</ul></div></section>
+ f'''<section class="tight"><div class="wrap"><ul class="schools">{"".join(f'<li data-link="{i}.link" data-url="">{ico("school")}{e("h2", i + ".name", n)}<p class="tag">პირველი ნაბიჯი</p>{e("p", i + ".step", s)}<div class="door"></div></li>' for i, n, s in SCH)}</ul></div></section>
 <section class="tint" id="planner"><div class="wrap">{e("h2", "planner.title", "აქტივობების დამგეგმავი")}{e("p", "planner.intro", "ჩაწერეთ აქტივობა, თარიღი და სტატუსი. ჩანაწერები მხოლოდ თქვენს ბრაუზერში ინახება და სხვა სკოლები ვერ ხედავენ. მენტორისთვის გასაგზავნად ცხრილი ფაილად ჩამოტვირთეთ.", "intro")}
 <div class="plannerbox"><form id="planForm" novalidate><label class="wide" for="pTitle">აქტივობა</label><input class="wide" id="pTitle" maxlength="120" placeholder="მაგალითად: ფოკუს-ჯგუფის შეხვედრა">
 <div><label for="pSchool">სკოლა</label><select id="pSchool">{opts}</select></div><div><label for="pDate">თარიღი</label><input id="pDate" type="date"></div><div><label for="pStatus">სტატუსი</label><select id="pStatus"><option value="planned">დაგეგმილი</option><option value="progress">მიმდინარე</option><option value="done">შესრულებული</option></select></div>
