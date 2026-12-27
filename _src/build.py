@@ -19,13 +19,13 @@ def tr(s):
     return s.replace(core, EN[core])
 def english(path, out, url, en, SW):
     ka = "/" if path == "index" else f"/{path}.html"
-    parts = re.split(r'(<article class="doc">.*?</article>)', out, flags=re.S)
+    parts = re.split(r'(<article [^>]*class="doc">.*?</article>)', out, flags=re.S)
     for i in range(0, len(parts), 2):
         t = re.sub(r">([^<]+)<", lambda m: ">" + esc(tr(html.unescape(m[1])), quote=False) + "<" if re.search("[ა-ჰ]", m[1]) else m[0], parts[i])
         t = re.sub(r'\b(content|alt|placeholder|aria-label)="([^"]*[ა-ჰ][^"]*)"', lambda m: f'{m[1]}="{esc(tr(html.unescape(m[2])))}"', t)
         parts[i] = re.sub(r'href="/(?!css/|docs/|img/|js/|en/)', 'href="/en/', t)
     if len(parts) > 1: parts[0] += '<p class="note kanote">The document below and the files to download are in Georgian.</p>'
-    o = "".join(p.replace('<article class="doc">', '<article class="doc" lang="ka">') for p in parts)
+    o = "".join(p.replace(' class="doc">', ' class="doc" lang="ka">') for p in parts)
     o = o.replace('<html lang="ka">', '<html lang="en">').replace(SW, f'<a class="lang" href="{ka}" hreflang="ka" lang="ka" aria-label="ქარ, ქართული ვერსია">ქარ</a>')
     o = o.replace(f'rel="canonical" href="{url}"', f'rel="canonical" href="{SITE}{en}"').replace(f'og:url" content="{url}"', f'og:url" content="{SITE}{en}"').replace("/js/app.js", "/js/app.en.js")
     f = os.path.join(R, "en", path + ".html"); os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -121,9 +121,9 @@ TOOLS = [
   start=["ერთი წინადადებით ჩაწერეთ, რის გაგება გინდათ.", "აირჩიეთ ერთი ნიმუში და მოარგეთ თქვენს სკოლას.", "სთხოვეთ 2–3 კოლეგას საცდელად შევსება და მხოლოდ შემდეგ გააგზავნეთ."],
   docs=[("questionnaire", "ინსტრუქცია და ნიმუშები", "კითხვარის_ინსტრუქცია_და_ნიმუშები.docx"), ("honest-answers", "სტატია: რატომ ვპასუხობთ „სწორად“", "სტატია_სოციალური_სასურველობის_ეფექტი.docx")]),
  dict(id="swot", k="school", tag="სკოლის დონე", name="SWOT ანალიზი",
-  text="სკოლის ძლიერი და სუსტი მხარეების, შესაძლებლობებისა და საფრთხეების ანალიზი, სადაც ყოველ ჩანაწერს მტკიცებულება ახლავს: „რით ვიცით ეს?“ TOWS მატრიცით ანალიზი კონკრეტულ სტრატეგიებად იქცევა.",
+  text="სკოლის ძლიერი და სუსტი მხარეების, შესაძლებლობებისა და საფრთხეების ანალიზი, სადაც ყოველ ჩანაწერს მტკიცებულება ახლავს: „საიდან ვიცით ეს?“ TOWS მატრიცით ანალიზი კონკრეტულ სტრატეგიებად იქცევა.",
   facts=[(W, "სამუშაო ჯგუფი, მასწავლებლები, მოსწავლეები, მშობლები"), (DL, "90-წუთიანი სამუშაო შეხვედრა"), ("შეიცავს", "3 სამუშაო ფურცელს, მათ შორის მოსწავლეებისთვის")],
-  start=["მოამზადეთ ფოკუს-ჯგუფისა და უკუკავშირის ფორმის შედეგები.", "მონაწილეებმა ჯერ ჩუმად, ინდივიდუალურად ჩაწერონ თითო აზრი თითო ფურცელზე.", "ყოველ ჩანაწერზე იკითხეთ: „რით ვიცით ეს?“ და აირჩიეთ 2–4 სტრატეგია."],
+  start=["მოამზადეთ ფოკუს-ჯგუფისა და უკუკავშირის ფორმის შედეგები.", "მონაწილეებმა ჯერ ჩუმად, ინდივიდუალურად ჩაწერონ თითო აზრი თითო ფურცელზე.", "ყოველ ჩანაწერზე იკითხეთ: „საიდან ვიცით ეს?“ და აირჩიეთ 2–4 სტრატეგია."],
   docs=[("swot", "მეთოდოლოგია და ფურცლები", "SWOT_ანალიზი_სკოლის_თვითშეფასებისთვის.docx")]),
  dict(id="intervention-plan", k="school", tag="სკოლის დონე", name="ინტერვენციების დაგეგმვის ინსტრუმენტი",
   text="ფოკუს-ჯგუფის მიგნებიდან სამოქმედო გეგმამდე: მიგნება, გამომწვევი მიზეზი, ინტერვენცია, პასუხისმგებელი, ვადა და როგორ გავზომავთ ცვლილებას.",
@@ -180,6 +180,9 @@ TOOLS = [
 ]
 T = {t["id"]: t for t in TOOLS}
 
+SW = [("s", "S", "ძლიერი მხარეები", "რა გამოგვდის კარგად?", "შიდა"), ("w", "W", "სუსტი მხარეები", "რა გვიჭირს?", "შიდა"),
+ ("o", "O", "შესაძლებლობები", "რა გარე რესურსი გამოვიყენოთ?", "გარე"), ("t", "T", "საფრთხეები", "რა გარე ფაქტორი გვიშლის ხელს?", "გარე")]
+SWOTFIG = '<figure class="swotfig"><ul>' + "".join(f'<li class="sw-{c}"><span class="ltr" aria-hidden="true">{l}</span><b>{n}</b><span>{q}</span><small>{g} გარემო</small></li>' for c, l, n, q, g in SW) + '</ul><figcaption>SWOT-ის ოთხი კომპონენტი</figcaption></figure>'
 def view(name):
     if name == "council-of-europe":
         slides = json.load(open(f"{S}/slides.json", encoding="utf8"))
@@ -205,16 +208,19 @@ def view(name):
         n[0] += 1; alt = re.search(r'alt="([^"]*)"', m[0])
         return f'<img src="/img/wall-{n[0]}.webp" width="1200" height="750" loading="lazy" alt="{WALL[n[0]-1]}">'
     v = re.sub(r"<img[^>]*>", img, v)
+    if name == "swot": v = re.sub(r"(გამომდინარე ნაბიჯები</p>)", lambda m: m[1] + SWOTFIG, v, count=1)
     return v.replace("<a ", '<a target="_blank" rel="noopener" ')
 WALL = ["გამოწვევების კედლის მაკეტი", "გამოწვევების კედლის მეორე მაკეტი", "გამოწვევების კედლის მესამე მაკეტი"]
 
 def size(f):
     b = os.path.getsize(f"{R}/docs/{f}"); return f"{b/1e6:.1f} მბ" if b > 1e6 else f"{round(b/1000)} კბ"
 def files(t):
-    out = ""
+    out, many = "", len(t["docs"]) > 1
     for d, label, name in t["docs"]:
-        ext = name.rsplit(".", 1)[1]
-        out += f'<div class="file"><a class="btn" href="/docs/{d}.pdf" target="_blank" rel="noopener">ამოსაბეჭდი ვერსია: {esc(label)}</a><span class="size">PDF, {size(d + ".pdf")}</span><a class="more" href="/docs/{d}.{ext}" download="{esc(name)}" aria-label="შესაცვლელი ვერსია: {esc(label)}">შესაცვლელი ვერსია</a><span class="size">{"Word" if ext == "docx" else "PowerPoint"}, {size(d + "." + ext)}</span></div>'
+        ext, l = name.rsplit(".", 1)[1], esc(label)
+        w = "Word" if ext == "docx" else "PowerPoint"
+        fill = "შეავსეთ ან შეცვალეთ" if ext == "docx" else "ჩამოტვირთეთ პრეზენტაცია"
+        out += (f'<p class="fname">{l}</p>' if many else "") + f'<div class="file"><a class="btn" href="#read-{d}" aria-label="წაიკითხეთ სრულად: {l}">წაიკითხეთ სრულად</a><span class="act"><a class="more print" href="/docs/{d}.pdf" target="_blank" rel="noopener" aria-label="დაბეჭდეთ: {l}">დაბეჭდეთ</a><span class="size">PDF, {size(d + ".pdf")}</span></span><span class="act"><a class="more fill" href="/docs/{d}.{ext}" download="{esc(name)}" aria-label="{fill}: {l}">{fill}</a><span class="size">{w}, {size(d + "." + ext)}</span></span></div>'
     return out
 def facts(t): return '<dl class="facts">' + "".join(f"<div><dt>{a}</dt>{e('dd', '%s.f%d' % (t['id'], i), b)}</div>" for i, (a, b) in enumerate(t["facts"])) + "</dl>"
 
@@ -270,14 +276,14 @@ for t in TOOLS:
 {stage(t['id'])}
 <div class="files">{files(t)}</div>
 <div class="row"><a class="more" href="/schools.html?plan={t['id']}#planner">დაამატეთ თქვენს გეგმაში</a><button class="quiet" type="button" data-share>ბმულის გაზიარება</button></div>
-<p class="status" id="shareStatus" role="status"></p>'''
+<p class="status" id="shareStatus" role="status"></p><details class="howuse"><summary>როგორ გამოვიყენო ეს გვერდი?</summary><ol><li>„წაიკითხეთ სრულად“ აჩვენებს მთელ ტექსტს აქვე. არაფერი იწერება.</li><li>„დაბეჭდეთ“ ხსნის PDF-ს: დაბეჭდეთ და შეავსეთ ხელით.</li><li>„შეავსეთ ან შეცვალეთ“ იწერს ფაილს თქვენს კომპიუტერში: შეავსეთ და შეინახეთ.</li><li>შევსებული ფურცელი გაუგზავნეთ მენტორს. საიტზე პასუხები თავისით არ ჩნდება.</li></ol></details>'''
     if t["start"]:
         body += '<div class="begin"><h2>როგორ დავიწყოთ</h2><ol>' + "".join(e("li", f"{t['id']}.s{i}", s) for i, s in enumerate(t["start"])) + "</ol></div>"
     if t.get("notes"):
         body += '<div class="begin mnote"><h2>მენტორის შენიშვნები</h2><ul>' + "".join(e("li", f"{t['id']}.n{i}", s) for i, s in enumerate(t["notes"])) + "</ul></div>"
     many = len(t["docs"]) > 1
     for d, label, _ in t["docs"]:
-        body += f'<article class="doc">{f"<h2>{label}</h2>" if many else ""}{view(d)}</article>'
+        body += f'<article id="read-{d}" class="doc">{f"<h2>{label}</h2>" if many else ""}{view(d)}</article>'
     page("tools/" + t["id"], t["name"], t["text"], body + "</div></section>", "tools")
 
 page("tools", "ინსტრუმენტები", "ავტორისეული ინსტრუმენტები სკოლის თვითშეფასების, რეფლექსიისა და უკუკავშირისთვის.",
@@ -287,8 +293,7 @@ page("tools", "ინსტრუმენტები", "ავტორის�
 <ul class="toollist" id="findlist">{rows}</ul></div></section>''', "tools")
 
 # ---------- მთავარი ----------
-NEED = [("focus-group", "გვინდა დავინახოთ სკოლის რეალური სურათი"), ("questionnaire", "გვინდა გულწრფელი პასუხები"), ("swot", "გვინდა გავიგოთ, რა გვაძლიერებს და რა გვაფერხებს"), ("intervention-plan", "გვჭირდება სამოქმედო გეგმა"),
- ("student-feedback", "მინდა, მოსწავლეების აზრი მოვისმინო"), ("critical-friend", "მინდა კოლეგის უკუკავშირი"), ("wall", "მინდა, კლასმა სირთულეებზე ღიად ისაუბროს"), ("parent-card", "მინდა, მშობელმა შეფასება გაიგოს")]
+NEED = [("focus-group", "სკოლის საჭიროებების კვლევა"), ("questionnaire", "მონაცემების შეგროვება ანონიმური გამოკითხვით"), ("swot", "შიდა და გარე ფაქტორების ანალიზი"), ("intervention-plan", "განვითარების პრიორიტეტების დაგეგმვა"), ("student-feedback", "სწავლების შეფასება მოსწავლის პერსპექტივიდან"), ("critical-friend", "კოლეგიური დაკვირვება და პროფესიული რეფლექსია"), ("wall", "სასწავლო სირთულეების გამოვლენა კლასში"), ("parent-card", "მშობელთან კომუნიკაცია შეფასების შესახებ")]
 STEPS = [("თვითშეფასება", "სად ვართ ახლა?", "/assess.html"), ("რეფლექსია", "რატომ არის ასე?", "/assess.html#reflect"), ("გადაწყვეტილება", "რას შევცვლით?", "/tools/intervention-plan.html"), ("განვითარება", "რა გაუმჯობესდა?", "/schools.html#planner")]
 PLAN = [("მომზადება", "შესრულებულია", ["ფოკუს-ჯგუფები მასწავლებლებთან, მოსწავლეებთან და მშობლებთან", "სკოლების საჭიროებების ანალიზი", "კრიტერიუმებისა და ინსტრუმენტების შემუშავება და განხილვა"]),
  ("განხორციელება", "დეკემბრიდან", ["ინსტრუმენტების გამოცდა კლასებში", "ჩართვა სკოლის ხარისხის განვითარების გეგმაში", "მონაცემების ანალიზი და კონსულტაცია თითოეულ სკოლასთან"]),
@@ -300,7 +305,7 @@ page("index", "თვითშეფასებიდან განვით�
 {e("p", "home.lead", "სკოლების თანამშრომლობისა და რეფლექსიის სივრცე. აქ თავმოყრილია ინსტრუმენტები, რომლებიც სამ სკოლასთან ერთად შევიმუშავეთ ფოკუს-ჯგუფების მიგნებებზე დაყრდნობით.", "lead")}
 <p class="actions"><a class="btn" href="/assess.html">შეაფასეთ თქვენი სკოლა</a><a class="link" href="/tools.html">ყველა ინსტრუმენტი</a></p>
 <ol class="steps">{"".join(f'<li><a href="{u}"><b>{a}</b><span>{b}</span></a></li>' for a, b, u in STEPS)}</ol></div></section>
-<section><div class="wrap split">{e("h2", "home.need", "რა გჭირდებათ დღეს?")}<ul class="needs">{"".join(f'<li><a class="withico" href="/tools/{i}.html">{ico(i, T[i]["k"])}{e("b", f"need.{i}", q)}{e("span", i + ".name", T[i]["name"])}</a></li>' for i, q in NEED)}</ul></div></section>
+<section><div class="wrap split">{e("h2", "home.need", "ინსტრუმენტები საჭიროებების მიხედვით")}<ul class="needs">{"".join(f'<li><a class="withico" href="/tools/{i}.html">{ico(i, T[i]["k"])}{e("b", f"need.{i}", q)}{e("span", i + ".name", T[i]["name"])}</a></li>' for i, q in NEED)}</ul></div></section>
 <section class="lined"><div class="wrap">{e("h2", "start.title", "როგორ დავიწყოთ")}{e("p", "start.intro", "დაიწყეთ ერთი ინსტრუმენტით და ერთი კლასით. ყოველი გამოყენება სკოლის თვითშეფასებისთვისაც გამოდგება და მასწავლებლის პორტფოლიოსთვისაც.", "intro")}
 <ol class="howto">{"".join(f'<li>{ico(f"start{i}", "student")}{e("h3", f"start{i}.a", a)}{e("p", f"start{i}.b", t)}</li>' for i, (a, t) in enumerate(START))}</ol></div></section>
 <section class="tint idea"><div class="wrap">{e("p", "home.idea", "თვითშეფასება არ არის მხოლოდ არსებული მდგომარეობის აღწერა. ეს არის პრობლემების სიღრმისეული გააზრების, გადაწყვეტილებების მიღებისა და სკოლის უწყვეტი განვითარების საფუძველი.")}</div></section>

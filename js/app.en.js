@@ -401,3 +401,57 @@
   }
   window.addEventListener("hashchange", maybeEditor); maybeEditor();
 })();
+
+// პატარა მინიშნებები: ჩნდება კურსორის მიტანისას ან კლავიატურით გადასვლისას
+(function () {
+  const TIPS = [
+    ['.file .btn', "The full text opens right here, nothing is downloaded."],
+    ['.file .print', "Opens the PDF. Print it and fill it in by hand."],
+    ['.file .fill', "The file is saved to your computer. Edit it or fill it in, then save it."],
+    ['a[href*="?plan="]', "Adds the tool to your school planner: set a date and status."],
+    ['[data-share]', "Send the link to this page to a colleague."],
+    ['.steps a[href$="/assess.html"], .hero .btn', "Answer 12 statements and see where to start."],
+    ['.steps a[href$="#reflect"]', "Answer four questions about one specific case."],
+    ['.steps a[href*="intervention"]', "Choose one change, a responsible person and a deadline."],
+    ['.steps a[href$="#planner"]', "Record an activity and mark what is done."],
+    ['#pTitle', "Write briefly: what you will do and in which class."],
+    ['#pNote', "What worked and what changed. Do not write student names."],
+    ['#planCsv', "Download the table and send it to the mentor."],
+    ['#find', "Type a word, for example: feedback."],
+    ['#bell', "Shows the latest materials."],
+    ['#writeBtn', "Have a question? Write to the mentor."]
+  ];
+  const tip = document.createElement("div"); let cur = null, timer = 0, keys = false, off = null; // off: დაჭერის ან Esc-ის შემდეგ აღარ ბრუნდება, სანამ კურსორი არ გავა
+  tip.className = "tip"; tip.id = "tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; document.body.append(tip);
+  function find(n) {
+    if (!n || !n.closest) return null;
+    for (const x of TIPS) { const el = n.closest(x[0]); if (el) return [el, x[1]]; }
+    return null;
+  }
+  function hide() { clearTimeout(timer); if (cur) cur.removeAttribute("aria-describedby"); cur = null; keys = false; tip.hidden = true; }
+  function show(f, wait) {
+    if (cur === f[0]) return;
+    hide(); cur = f[0];
+    timer = setTimeout(function () {
+      if (!cur || !cur.isConnected) return;
+      tip.textContent = f[1]; tip.hidden = false; cur.setAttribute("aria-describedby", "tip");
+      const r = cur.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, W = document.documentElement.clientWidth;
+      const top = r.top - h - 10, up = top > 76 || r.bottom + h + 10 > innerHeight;
+      tip.style.left = Math.max(8, Math.min(W - w - 8, r.left + Math.min(r.width, 320) / 2 - w / 2)) + "px";
+      tip.style.top = (up ? top : r.bottom + 10) + "px";
+    }, wait);
+  }
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    const f = find(e.target);
+    if (f && f[0] === off) return;
+    off = null;
+    if (f) show(f, 250); else if (!keys) hide();
+  }, { passive: true });
+  document.addEventListener("focusin", function (e) { const f = find(e.target); if (f && e.target.matches(":focus-visible")) { show(f, 0); keys = true; } else hide(); });
+  document.addEventListener("focusout", hide);
+  document.addEventListener("pointerdown", function (e) { const f = find(e.target); off = f && f[0]; hide(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { off = cur; hide(); } });
+  document.documentElement.addEventListener("pointerleave", hide);
+  addEventListener("scroll", function () { const f = keys && find(cur); hide(); if (f) { show(f, 150); keys = true; } }, { passive: true });
+})();
