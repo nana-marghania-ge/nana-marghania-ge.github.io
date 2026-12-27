@@ -48,7 +48,7 @@
   var form = document.getElementById("assessForm"), result = document.getElementById("result");
   var answers = store.get("assess"), total = AREAS.length * 3;
   AREAS.forEach(function (area, a) {
-    var box = el("div", { class: "area" }, [el("h3", { text: area.name })]);
+    var box = el("div", { class: "area" }, [el("h3", { text: area.name, "data-edit": "area" + a })]);
     area.items.forEach(function (text, i) {
       var id = "q" + a + "_" + i;
       var opts = el("div", { class: "scale" }, LEVELS.map(function (lab, l) {
@@ -56,8 +56,12 @@
         if (answers[id] === l + 1) input.checked = true;
         return el("label", {}, [input, el("span", { text: lab })]);
       }));
-      box.appendChild(el("fieldset", { id: id }, [el("legend", { text: text }), opts]));
+      box.appendChild(el("fieldset", { id: id }, [el("legend", { text: text, "data-edit": id }), opts]));
     });
+    // განსახილველი კითხვები: ჩანს მხოლოდ რედაქტირებისას და შედეგში
+    box.appendChild(el("ul", { class: "asks", id: "asks" + a }, area.ask.map(function (q, i) {
+      return el("li", { text: q, "data-edit": "ask" + a + "_" + i });
+    })));
     form.appendChild(box);
   });
   var status = el("p", { class: "status", role: "status" });
@@ -83,7 +87,11 @@
   });
   function showResult() {
     var scores = AREAS.map(function (area, a) {
-      return { area: area, sum: answers["q" + a + "_0"] + answers["q" + a + "_1"] + answers["q" + a + "_2"] };
+      return {
+        name: document.querySelector("[data-edit=area" + a + "]").textContent,
+        ask: Array.prototype.map.call(document.querySelectorAll("#asks" + a + " li"), function (li) { return li.textContent; }).filter(Boolean),
+        sum: answers["q" + a + "_0"] + answers["q" + a + "_1"] + answers["q" + a + "_2"]
+      };
     });
     var min = Math.min.apply(null, scores.map(function (s) { return s.sum; }));
     var low = scores.filter(function (s) { return s.sum === min; });
@@ -92,7 +100,7 @@
     scores.forEach(function (s) {
       var fill = el("i"); fill.style.width = (s.sum / 12 * 100) + "%";
       result.appendChild(el("div", { class: "meter" + (s.sum === min && min < 12 ? " low" : "") }, [
-        el("span", { text: s.area.name }), el("b", { text: s.sum + " / 12" }),
+        el("span", { text: s.name }), el("b", { text: s.sum + " / 12" }),
         el("div", { class: "track", "aria-hidden": "true" }, [fill])]));
     });
     if (min === 12) {
@@ -100,8 +108,8 @@
     } else {
       result.appendChild(el("h4", { text: "საიდან დაიწყოთ განხილვა" }));
       low.forEach(function (s) {
-        result.appendChild(el("p", { class: "lowname", text: s.area.name }));
-        result.appendChild(el("ul", {}, s.area.ask.map(function (q) { return el("li", { text: q }); })));
+        result.appendChild(el("p", { class: "lowname", text: s.name }));
+        result.appendChild(el("ul", {}, s.ask.map(function (q) { return el("li", { text: q }); })));
       });
     }
     var print = el("button", { class: "btn", type: "button", text: "ამობეჭდვა ან PDF" });
@@ -139,10 +147,33 @@
 
   // სკოლები
   var list = document.getElementById("schoolList");
-  (window.SCHOOLS || []).forEach(function (s) {
-    var ok = /^https:\/\//.test(s.link);
-    list.appendChild(el("li", {}, [el("h3", { text: s.name }), ok
-      ? el("a", { href: s.link, target: "_blank", rel: "noopener", text: "სამუშაო სივრცის გახსნა" })
-      : el("span", { text: "სივრცე მზადდება" })]));
+  (window.SCHOOLS || []).forEach(function (s, i) {
+    list.appendChild(el("li", { "data-link": "link" + i, "data-url": s.link }, [
+      el("h3", { text: s.name, "data-edit": "school" + i }), el("div", { class: "door" })]));
   });
+
+  // ფანქრით შეცვლილი ტექსტები (js/content.js) ანაცვლებს საწყისს
+  function apply(content) {
+    document.querySelectorAll("[data-edit]").forEach(function (n) {
+      if (typeof content[n.dataset.edit] === "string") n.textContent = content[n.dataset.edit];
+    });
+    document.querySelectorAll("[data-link]").forEach(function (n) {
+      if (typeof content[n.dataset.link] === "string") n.dataset.url = content[n.dataset.link];
+      var door = n.querySelector(".door"); door.textContent = "";
+      door.appendChild(/^https:\/\//.test(n.dataset.url)
+        ? el("a", { href: n.dataset.url, target: "_blank", rel: "noopener", text: "სამუშაო სივრცის გახსნა" })
+        : el("span", { text: "სივრცე მზადდება" }));
+    });
+  }
+  apply(window.CONTENT || {});
+  window.SITE = { apply: apply, el: el };
+
+  // რედაქტორი იტვირთება მხოლოდ მფლობელის ბრაუზერში ან მისამართით #edit
+  var loaded = false;
+  function maybeEditor() {
+    var key = null; try { key = localStorage.getItem("editorKey"); } catch (e) {}
+    if (loaded || (!key && location.hash !== "#edit")) return;
+    loaded = true; document.body.appendChild(el("script", { src: "js/editor.js" }));
+  }
+  window.addEventListener("hashchange", maybeEditor); maybeEditor();
 })();

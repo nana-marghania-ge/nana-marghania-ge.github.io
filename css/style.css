@@ -22,7 +22,7 @@ a{color:inherit;text-underline-offset:4px}
 nav{display:flex;gap:28px}nav a{text-decoration:none;font-size:.95rem;padding:10px 0}nav a:hover{text-decoration:underline}
 .menu{display:none;font:inherit;color:#fff;background:none;border:1px solid #ffffff80;border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer}
 .hero{background:var(--pine);color:#fff;padding:clamp(40px,6vw,80px) 0 0;overflow:hidden}
-.hero h1 span{display:block;color:var(--sun)}
+.hero h1 span{display:block}.hero h1 .gold{color:var(--sun)}
 .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:38em;margin:24px 0 28px}
 .actions,.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 .btn{display:inline-flex;align-items:center;font:600 1rem/1.4 Sans,sans-serif;background:var(--sun);color:var(--ink);border:0;border-radius:6px;padding:13px 22px;min-height:48px;text-decoration:none;cursor:pointer}
@@ -92,3 +92,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body>*:not(main),main>*:not(#assess),#assess h2,#assess .intro,#assessForm,.result .row{display:none!important}.tint{background:none;padding:0}.track,.track i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.asks,[data-edit]:empty,.books li:has(cite:empty){display:none}
+.editbar{position:fixed;right:16px;bottom:16px;z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;max-width:calc(100% - 32px);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;box-shadow:0 6px 24px #0b2a2638}
+.editbar p{margin:0;font-size:.95rem}.editbar p:empty,.editbar [hidden]{display:none}
+.editbar button:disabled{opacity:.5;cursor:default}
+.keybox{border:0;border-radius:8px;padding:28px;width:min(480px,calc(100% - 32px));color:var(--ink)}
+.keybox::backdrop{background:#0b2a26b3}.keybox h2{font-size:1.5rem;margin-bottom:12px}.keybox label{font-weight:600}
+.keybox input,.door input{display:block;width:100%;font:inherit;min-height:48px;padding:8px 12px;border:1px solid #81948f;border-radius:6px;margin:6px 0 12px}
+.keybox .err{color:#a3281a}.keybox .err:empty{display:none}.keybox .row{margin-bottom:12px}
+.editing{padding-bottom:110px}
+.editing .asks{display:block;border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.editing [data-edit]{outline:1px dashed #7d938f;outline-offset:1px;cursor:text}
+.editing [data-edit]:focus{outline:3px solid var(--sun);box-shadow:none}
+.editing [data-edit]:empty{display:block;min-height:1.6em}.editing .books li:has(cite:empty){display:block}
+@media print{.editbar{display:none!important}}
