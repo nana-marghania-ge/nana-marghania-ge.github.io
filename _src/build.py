@@ -95,7 +95,7 @@ def page(path, title, desc, body, here=""):
 <main id="main">
 {body}
 </main>
-<footer><div class="wrap"><p>© 2026 ნანა მარღანია, მენტორი მასწავლებელი. ბაღდათის საგანმანათლებლო რესურსცენტრი</p><p class="views"><span id="views" hidden>{ICO}<span>ნახვები: <b data-stat="views"></b></span><span>გამოყენება: <b data-stat="uses"></b></span></span><span>დათვლა ქუქი-ფაილებს არ იყენებს.</span></p><p class="footlinks"><a href="/about.html#contact">მოგვწერეთ</a><a href="#main">გვერდის დასაწყისი</a></p></div></footer>
+<footer><div class="wrap"><div class="own"><p>© 2026 ნანა მარღანია, მენტორი მასწავლებელი. ბაღდათის საგანმანათლებლო რესურსცენტრი</p><p class="rights">დოკუმენტების გამოყენების, მორგებისა და გაზიარებისას ავტორის მითითება აუცილებელია. კომერციული მიზნით გამოყენება დაუშვებელია.</p></div><p class="views"><span id="views" hidden>{ICO}<span>ნახვები: <b data-stat="views"></b></span><span>გამოყენება: <b data-stat="uses"></b></span></span><span>დათვლა ქუქი-ფაილებს არ იყენებს.</span></p><p class="footlinks"><a href="/about.html#contact">მოგვწერეთ</a><a href="#main">გვერდის დასაწყისი</a></p></div></footer>
 {WRITE}
 <script src="/js/content.js"></script>
 <script src="/js/app.js"></script>
@@ -185,6 +185,7 @@ def view(name):
         slides = json.load(open(f"{S}/slides.json", encoding="utf8"))
         return '<div class="slides">' + "".join(f'<img src="/img/slide-{i}.webp" width="1467" height="825" loading="lazy" alt="{esc("სლაიდი %d. " % i + ". ".join(s))}">' for i, s in enumerate(slides, 1)) + "</div>"
     v = open(f"{S}/views/{name}.html", encoding="utf8").read()
+    v = re.sub(r"<p><em>©[^<]*</em></p>", "", v)  # საავტორო წარწერა გვერდის ბოლოშია (footer); Word და PDF ფაილებში უცვლელია
     v = re.sub(r"<colgroup>.*?</colgroup>", "", v, flags=re.S)
     v = re.sub(r' (style|class|width|height)="[^"]*"', "", v)
     def bullets(m):
