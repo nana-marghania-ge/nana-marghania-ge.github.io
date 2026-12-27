@@ -206,3 +206,8 @@ li:hover>.ico,a:hover>.ico{transform:rotate(-6deg) scale(1.1)}
 @keyframes ring{25%{transform:rotate(14deg)}60%{transform:rotate(-10deg)}}@keyframes blink{50%{transform:scaleY(.2)}}
 }}
 @media print{.ico{display:none}}
+.needblock{margin-top:clamp(40px,5vw,64px)}.needblock .intro{margin:8px 0 24px}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}.trio>div{border-top:3px solid var(--sun);padding-top:16px}.trio h3{color:var(--pine);margin:0 0 8px}.trio p{margin:0 0 8px}
+.callout{margin-top:48px;background:var(--mist);border-radius:8px;padding:clamp(20px,3vw,32px)}.callout h2{font-size:1.5rem;margin:0 0 8px}.callout p{max-width:42em;margin:0 0 18px}
+@media(max-width:900px){.trio{grid-template-columns:1fr}}
+@media print{.trio{grid-template-columns:repeat(3,1fr);gap:14px 20px}.needblock{margin-top:18px;break-inside:avoid}.needblock h2{font-size:1.25rem}.needblock .intro{margin:2px 0 8px}.trio h3{font-size:1rem}.trio p{font-size:.86rem;line-height:1.45}}
+@media print{.noprint{display:none}.trio p.pages a{padding:0;margin-right:12px}}
