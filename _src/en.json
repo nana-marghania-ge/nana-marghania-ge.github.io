@@ -728,5 +728,21 @@
 "სწავლების შეფასება მოსწავლის პერსპექტივიდან": "Evaluating teaching from the student’s perspective",
 "კოლეგიური დაკვირვება და პროფესიული რეფლექსია": "Peer observation and professional reflection",
 "სასწავლო სირთულეების გამოვლენა კლასში": "Identifying learning difficulties in class",
-"მშობელთან კომუნიკაცია შეფასების შესახებ": "Communicating with parents about assessment"
+"მშობელთან კომუნიკაცია შეფასების შესახებ": "Communicating with parents about assessment",
+"ჯერ მიუთითეთ სკოლა, შემდეგ უპასუხეთ დებულებებს. პასუხები მხოლოდ თქვენს ბრაუზერში ინახება. მენტორი შედეგს მიიღებს მხოლოდ მაშინ, თუ თავად გაუგზავნით. კითხვარი შიდა განხილვისთვისაა და ოფიციალურ შეფასებას არ ცვლის.": "First choose your school, then respond to the statements. Your answers are stored only in your browser. The mentor receives the result only if you send it yourself. The questionnaire is for internal discussion and does not replace official evaluation.",
+"აირჩიეთ სკოლა": "Choose a school",
+"სხვა სკოლა": "Another school",
+"დირექცია": "School leadership",
+"მასწავლებლები": "Teachers",
+"სკოლის სახელი": "School name",
+"რომელი სკოლა ავსებს?": "Which school is completing this?",
+"ვინ ავსებს?": "Who is completing it?",
+"შევსების თარიღი": "Date completed",
+"ჯერ მიუთითეთ, რომელი სკოლა ავსებს.": "First choose which school is completing this.",
+"სკოლის შედეგი": "School result",
+"შედეგის გაგზავნა მენტორთან": "Send the result to the mentor",
+"სკოლა:": "School:",
+"ავსებს:": "Completed by:",
+"თარიღი:": "Date:",
+"თვითშეფასების შედეგი:": "Self-assessment result:"
 }

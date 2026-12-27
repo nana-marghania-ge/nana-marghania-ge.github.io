@@ -94,6 +94,35 @@
   if (byId("assessForm")) (function () {
   var form = document.getElementById("assessForm"), result = document.getElementById("result");
   var answers = store.get("assess"), total = AREAS.length * 3;
+  // ვინ ავსებს: სკოლა, ჯგუფი და თარიღი
+  var info = store.get("assessInfo"), d0 = new Date();
+  var today = d0.getFullYear() + "-" + ("0" + (d0.getMonth() + 1)).slice(-2) + "-" + ("0" + d0.getDate()).slice(-2);
+  function pick(id, first, list) {
+    return el("select", { id: id }, [el("option", { value: "", text: first })].concat(list.map(function (o) { return el("option", { value: o[0], text: o[1] }); })));
+  }
+  var aSchool = pick("aSchool", "Choose a school", [["obcha", "Giorgi Getsadze Public School of the Village of Pirveli Obcha"], ["dimi1", "Dimi Village Public School No. 1"], ["dimi", "Dimi Village Public School"], ["other", "Another school"]]);
+  var aOther = el("input", { id: "aOther", maxlength: "120" });
+  var aWho = pick("aWho", "Choose", [["group", "Working group"], ["lead", "School leadership"], ["teachers", "Teachers"]]);
+  var aDate = el("input", { id: "aDate", type: "date" });
+  var otherBox = el("div", { class: "wide" }, [el("label", { for: "aOther", text: "School name" }), aOther]);
+  form.appendChild(el("div", { class: "whobox" }, [
+    el("div", { class: "wide" }, [el("label", { for: "aSchool", text: "Which school is completing this?" }), aSchool]), otherBox,
+    el("div", {}, [el("label", { for: "aWho", text: "Who is completing it?" }), aWho]),
+    el("div", {}, [el("label", { for: "aDate", text: "Date completed" }), aDate])]));
+  function fillInfo() {
+    aSchool.value = info.school || ""; aOther.value = info.other || ""; aWho.value = info.who || ""; aDate.value = info.date || today;
+    otherBox.hidden = aSchool.value !== "other";
+  }
+  fillInfo();
+  function chosen(s) { return s.value ? s.options[s.selectedIndex].textContent : ""; }
+  function schoolName() { return aSchool.value === "other" ? aOther.value.trim() : chosen(aSchool); }
+  function niceDate() { return (aDate.value || today).split("-").reverse().join("."); }
+  function saveInfo() {
+    info = { school: aSchool.value, other: aOther.value, who: aWho.value, date: aDate.value }; store.set("assessInfo", info);
+    otherBox.hidden = aSchool.value !== "other"; result.hidden = true;
+    if (schoolName()) { aSchool.classList.remove("missing"); aOther.classList.remove("missing"); }
+  }
+  form.querySelector(".whobox").addEventListener("input", saveInfo);
   AREAS.forEach(function (area, a) {
     var box = el("div", { class: "area" }, [el("h3", { text: area.name, "data-edit": "area" + a })]);
     area.items.forEach(function (text, i) {
@@ -117,12 +146,17 @@
   function progress() { status.textContent = "Completed " + Object.keys(answers).length + " / " + total; }
   progress();
   form.addEventListener("change", function (e) {
+    if (e.target.type !== "radio") return;
     answers[e.target.name] = Number(e.target.value);
     document.getElementById(e.target.name).classList.remove("missing");
     store.set("assess", answers); progress(); result.hidden = true;
   });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (!schoolName()) {
+      var need = aSchool.value === "other" ? aOther : aSchool;
+      need.classList.add("missing"); status.textContent = "First choose which school is completing this."; need.focus(); return;
+    }
     var missing = Array.prototype.filter.call(form.querySelectorAll("fieldset"), function (f) {
       f.classList.toggle("missing", !answers[f.id]); return !answers[f.id];
     });
@@ -143,7 +177,8 @@
     var min = Math.min.apply(null, scores.map(function (s) { return s.sum; }));
     var low = scores.filter(function (s) { return s.sum === min; });
     result.textContent = "";
-    result.appendChild(el("h3", { text: "Your result" }));
+    result.appendChild(el("h3", { text: "School result" }));
+    result.appendChild(el("p", { class: "whois" }, [el("b", { text: schoolName() }), el("span", { text: (aWho.value ? chosen(aWho) + ", " : "") + niceDate() })]));
     scores.forEach(function (s) {
       var fill = el("i"); fill.style.width = (s.sum / 12 * 100) + "%";
       result.appendChild(el("div", { class: "meter" + (s.sum === min && min < 12 ? " low" : "") }, [
@@ -166,9 +201,21 @@
     print.addEventListener("click", function () { window.print(); });
     var reset = el("button", { class: "quiet", type: "button", text: "Start again" });
     reset.addEventListener("click", function () {
-      answers = {}; store.del("assess"); form.reset(); progress(); result.hidden = true;
+      answers = {}; info = {}; store.del("assess"); store.del("assessInfo"); form.reset(); fillInfo(); progress(); result.hidden = true;
       document.getElementById("assess").scrollIntoView();
     });
+    // წერილი იხსნება სკოლის ელფოსტაში. საიტი თვითონ არაფერს აგზავნის
+    var phone = window.matchMedia("(pointer: coarse)").matches, to = byId("write").dataset.to;
+    var letter = ["School: " + schoolName(), "Completed by: " + (chosen(aWho) || "-"), "Date: " + niceDate(), ""].concat(scores.map(function (s, a) {
+      return s.name + ": " + s.sum + " / 12 (" + [0, 1, 2].map(function (i) { return answers["q" + a + "_" + i]; }).join(", ") + ")";
+    }), ["", "1 = " + LEVELS[0] + ", 4 = " + LEVELS[3]]).join("\n");
+    var su = encodeURIComponent("Self-assessment result: " + schoolName()), body = encodeURIComponent(letter);
+    var gm = el("a", { class: "btn", id: "aGmail", target: "_blank", rel: "noopener", text: "Send the result to the mentor", href: "https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + su + "&body=" + body });
+    var ml = el("a", { class: phone ? "btn" : "more", id: "aMail", text: phone ? "Send the result to the mentor" : "Use another email app", href: "mailto:" + to + "?subject=" + su + "&body=" + body.replace(/%0A/g, "%0D%0A") });
+    [gm, ml].forEach(function (x) { x.addEventListener("click", function () { count("contact", "Contact us", true); }); });
+    result.appendChild(el("div", { class: "row send" }, phone ? [ml] : [gm, ml]));
+    result.appendChild(el("p", { class: "hint noprint", text: "Your email opens with the message ready. Press send there." }));
+    print.className = "quiet";
     result.appendChild(el("div", { class: "row" }, [print, reset]));
     use("assess-result", "Self-assessment result");
     result.hidden = false; result.focus({ preventScroll: true }); result.scrollIntoView({ block: "start" });

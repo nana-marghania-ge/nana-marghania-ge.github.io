@@ -251,3 +251,8 @@ li:hover>.stage img{transform:translateY(-8px)}
 .sw-s{background:#1b7467}.sw-w{background:#b8492f}.sw-o{background:#2a5c8a}.sw-t{background:#6d4177}.swotfig figcaption{margin-top:8px;font-size:.92rem;color:var(--soft)}
 @media(max-width:560px){.swotfig li{padding:14px 9px;grid-template-columns:1fr}.swotfig .ltr{grid-row:auto;font-size:2rem}.swotfig b{font-size:.86rem}}
 @media print{.swotfig li{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* ვინ ავსებს თვითშეფასებას */
+.whobox{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:0 0 34px;padding:20px 22px 24px;border-radius:8px;background:var(--mist)}.whobox>div{min-width:0}.whobox .wide{grid-column:1/-1}.whobox [hidden]{display:none}.whobox label{display:block;font-weight:600;margin:8px 0 4px}
+.whobox input,.whobox select{font:inherit;color:inherit;min-height:48px;padding:8px 12px;border:1px solid #81948f;border-radius:6px;background:#fff;width:100%}.whobox .missing{border:2px solid #b8492f}
+.whois b,.whois span{display:block}.whois span{color:var(--soft)}
+@media(max-width:700px){.whobox{grid-template-columns:1fr;padding:14px 16px 18px}}
