@@ -238,3 +238,4 @@ li:hover>.stage img{transform:translateY(-8px)}
 .uses{list-style:none;margin:0;padding:0}.uses li+li{margin-top:10px}.planmore{margin-top:28px}
 @media(max-width:760px){.acts>li{grid-template-columns:44px 1fr;gap:8px 16px}.acts>li>div:last-child{grid-column:1/-1;margin-top:12px}}
 .uses a.withico{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.uses .ico{grid-row:auto;display:grid;margin:0}.uses .withico b{align-self:center}
+.mnote{background:#fdf6e3;border-left:4px solid var(--sun)}.mnote ul{margin:0;padding-left:1.2em}
