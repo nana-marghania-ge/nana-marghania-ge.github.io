@@ -10,7 +10,7 @@ def p(d, f, o=""): return f'<path d="{d}" fill="{f}"{o}/>'
 def l(d, s, w=2.5): return f'<path d="{d}" fill="none" stroke="{s}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
 def g(x, y, s, *k): return f'<g transform="translate({x} {y}) scale({s})">' + "".join(k) + "</g>"
 def face(): return c(-9, 2, 2.2, "#3a2a22") + c(9, 2, 2.2, "#3a2a22") + l("M-7 12q7 6 14 0", "#b8492f", 2.2) + c(-16, 10, 4, "#eba58c", ' opacity=".55"') + c(16, 10, 4, "#eba58c", ' opacity=".55"')
-def person(x, y, s, shirt, hair="#4a2f27", style="short", collar=False):
+def person(x, y, s, shirt, hair="#4a2f27", style="short", collar=False, bust=True):
     """ბიუსტი: (x, y) თავის ცენტრია, მხრები 90 ერთეულით ქვემოთ მთავრდება"""
     back = ""
     if style == "long": back = p("M-34 0C-38-32-18-42 0-42S38-32 34 0c-3 18 6 34 1 52-20 11-50 11-70 0-5-18 4-34 1-52z", hair)
@@ -20,7 +20,7 @@ def person(x, y, s, shirt, hair="#4a2f27", style="short", collar=False):
            "bun": "M-27 0c-2-24 10-33 27-33s29 9 27 33c-4-10-10-16-18-18-10 4-22 4-28 3-4 4-6 8-8 15z",
            "pony": "M-27 0c-2-24 10-33 27-33s29 9 27 33c-3-10-8-15-13-18-12 6-24 6-33 4-4 3-6 7-8 14z",
            "short": "M-27-2c-5-24 11-34 28-33 18 1 29 13 26 33-4-6-6-10-8-14-12 4-26 4-37 0-4 4-7 8-9 14z"}[style]
-    return g(x, y, s, back, r(-10, 18, 20, 24, "#f0c3a0"), p("M-54 100c0-40 12-58 42-66 6 9 18 9 24 0 30 8 42 26 42 66z", shirt),
+    return g(x, y, s, back, r(-10, 18, 20, 24, "#f0c3a0"), p("M-54 100c0-40 12-58 42-66 6 9 18 9 24 0 30 8 42 26 42 66z", shirt) if bust else "",
              p("m-13 35 13 11 13-11 4 5-17 14-17-14z", "#fff") if collar else "", "" if style == "long" else c(-26, 3, 5, "#f0c3a0") + c(26, 3, 5, "#f0c3a0"), f'<ellipse rx="26" ry="28" fill="{SKIN}"/>', p(top, hair), face())
 def bubble(x, y, w, h, inner="", f="#fff", left=True):
     t = x + (w * .25 if left else w * .75)
@@ -83,32 +83,47 @@ SCENES = {"focus-group": ("blue", focus_group), "questionnaire": ("teal", questi
 # ---------- სკოლების ბარათები (360x190) და მთავარი გვერდი (460x400) ----------
 def cloud(x, y, s=1): return g(x, y, s, c(0, 0, 12, "#fff", ' opacity=".85"') + c(15, -6, 15, "#fff", ' opacity=".85"') + c(32, 0, 12, "#fff", ' opacity=".85"') + r(0, 0, 32, 12, "#fff", 0, ' opacity=".85"'))
 def tree(x, y, s=1, f="#58a487"): return g(x, y, s, r(-3, -20, 6, 22, "#8a5a2c"), c(0, -34, 18, f), c(-11, -24, 12, f), c(11, -24, 12, f))
+def geoflag(x, y):
+    """საქართველოს დროშა 36x24"""
+    red = "#e8112d"
+    def bol(u, v): return r(u-1.1, v-3.2, 2.2, 6.4, red) + r(u-3.2, v-1.1, 6.4, 2.2, red)
+    return r(x, y, 36, 24, "#fff", 0, ' stroke="#b9c6ca" stroke-width=".8"') + r(x+15.6, y, 4.8, 24, red) + r(x, y+9.6, 36, 4.8, red) + "".join(bol(x+u, y+v) for u in (7.8, 28.2) for v in (4.8, 19.2))
 def school(x, y, s, wall, roof, flag=SUN):
     win = "".join(r(-78 + i*26 + (52 if i > 1 else 0), -44, 16, 18, "#cfe6f2", 2, ' stroke="#fff" stroke-width="2.500"') for i in range(4))
-    return g(x, y, s, r(-88, -58, 176, 58, wall, 2), r(-94, -66, 188, 10, roof, 2), win, r(-26, -78, 52, 78, wall), p("M-34-76 0-104 34-76z", roof), c(0, -84, 7, "#fff"), l("M0-88v4l3 2", PINE, 1.6), r(-11, -30, 22, 30, roof, 2), r(-17, -62, 34, 16, "#cfe6f2", 2, ' stroke="#fff" stroke-width="2.500"'), l("M0-104v-22", "#50625f", 2.5), p("M1-126h20l-5 6 5 6H1z", flag))
+    return g(x, y, s, r(-88, -58, 176, 58, wall, 2), r(-94, -66, 188, 10, roof, 2), win, r(-26, -78, 52, 78, wall), p("M-34-76 0-104 34-76z", roof), c(0, -84, 7, "#fff"), l("M0-88v4l3 2", PINE, 1.6), r(-11, -30, 22, 30, roof, 2), r(-17, -62, 34, 16, "#cfe6f2", 2, ' stroke="#fff" stroke-width="2.500"'), l("M0-104v-22", "#50625f", 2.5), geoflag(1, -128) if flag == "ge" else p("M1-126h20l-5 6 5 6H1z", flag))
 def land(sky, hill, near): return r(0, 0, 360, 190, sky) + p("M0 104q70-44 150-16 90-46 210 4v98H0z", hill) + p("M0 140q180-26 360 0v50H0z", near)
 def bench(): return r(0, 172, 360, 18, "#c99463") + r(0, 168, 360, 8, "#dcae7e")
-def pupil(x, y, s, shirt, hair, style="short", skin=None, glasses=False, aid=False, collar=False):
-    """ადამიანი კანის ფერით, სათვალით ან სმენის აპარატით"""
-    o = person(x, y, s, shirt, hair, style, collar)
-    if skin: o = o.replace(SKIN, skin[0]).replace("#f0c3a0", skin[1])
-    x2 = c(-9, 2, 7, "none", ' stroke="#2f3f4a" stroke-width="2.4"') + c(9, 2, 7, "none", ' stroke="#2f3f4a" stroke-width="2.4"') + l("M-2 1h4", "#2f3f4a", 2.4) if glasses else ""
-    if aid: x2 += l("M25-6q10-2 9 7-1 7-7 6", "#2a5c8a", 4)
-    return o + (g(x, y, s, x2) if x2 else "")
-def wheelchair(x, y):
-    """სავარძლის ზურგი და თვლები წინა ხედით; ადამიანი შუაში ჯდება"""
-    return r(x-21, y+14, 42, 44, "#2f3f4a", 5) + l(f"M{x-21} {y+18}h-6M{x+21} {y+18}h6", "#2f3f4a", 4), "".join(f'<ellipse cx="{x+d}" cy="{y+44}" rx="5" ry="21" fill="#dfe7ea" stroke="#2f3f4a" stroke-width="3.500"/>' for d in (-29, 29)) + l(f"M{x-28} {y+33}h12M{x+28} {y+33}h-12", "#2f3f4a", 5)
-def partner(wall, roof, flag):
-    """სამივე სკოლას ერთი და იგივე კომპოზიცია და ჯგუფი აქვს, განსხვავდება მხოლოდ შენობის ფერი"""
-    back, front = wheelchair(181, 134)
-    dark, mid = ("#8d5a3c", "#7a4b31"), ("#d9a273", "#c78f62")
-    return (land("#dcedf5", "#b1d5c0", "#86bba0") + cloud(26, 34, .9) + cloud(292, 30, .85) + tree(28, 122, .9) + tree(334, 122, .9, "#439a8c") + school(180, 112, .8, wall, roof, flag) +
-            pupil(88, 126, .64, SUN, "#4a2f27", "long") + pupil(276, 126, .64, "#e9dcc3", "#a9adb0", glasses=True, collar=True) +
-            pupil(134, 141, .52, "#58a487", "#241c19", skin=dark) + pupil(322, 141, .52, PLUM, "#2b2320", "bun", skin=mid) + pupil(230, 141, .52, "#d67558", "#8a5a2c", aid=True) +
-            back + pupil(181, 134, .57, "#8db6d8", "#6b4226", "pony") + front)
-def obcha(): return partner("#f6e3bf", CORAL, SUN)
-def dimi1(): return partner("#ffffff", BLUE, CORAL)
-def dimi(): return partner("#f3d2c2", TEAL, SUN)
+def fig(x, y, s, shirt, low, hair, style="short", la=(-15, -36), ra=(15, -36), legs="stand", skirt=False, child=True, collar=False):
+    """მთელი ფიგურა: (x, y) ფეხებია, la და ra ხელების ბოლოები; სიმაღლე 100 ერთეული"""
+    leg = {"stand": ((-5, 0), (5, 0)), "run": ((-17, -5), (13, 0)), "sit": ((-3, 0), (6, 0))}[legs]
+    if legs == "sit": lo = l("M-4-24h16v22", low, 9) + l("M4-24h14v22", low, 9) + l("M12 0h5M18 0h5", "#50443c", 5)
+    else: lo = "".join(l(f"M{-4 if u < 0 else 4}-38L{u} {v-3}", SKIN if skirt else low, 7 if skirt else 9) + l(f"M{u} {v-1}h{4 if legs == 'run' else (-2 if u < 0 else 2)}", "#50443c", 6) for u, v in leg)
+    dy = 18 if legs == "sit" else 0
+    arm = "".join(l(f"M{d} {-62+dy}L{(d+hx)/2+(3 if hx > d else -3)} {(-62+dy+hy)/2+3} {hx} {hy}", shirt, 7) + c(hx, hy, 4, SKIN) for d, (hx, hy) in ((-9, la), (9, ra)))
+    body = p(f"M-12 {-36+dy}v-24q0-9 9-9h6q9 0 9 9v24z", shirt)
+    if skirt and legs != "sit": body += p("M-12-42h24l6 22h-36z", low)
+    k = .50 if child else .44
+    return g(x, y, s, lo, body, g(0, -84+dy-(2 if child else 0), k, person(0, 0, 1, shirt, hair, style, False, False)), p(f"m-5 {-69+dy} 5 5 5-5 2 2-7 7-7-7z", "#fff") if collar else "", arm)
+def yard(wall, roof):
+    return land("#dcedf5", "#b1d5c0", "#86bba0") + cloud(40, 34, .9) + cloud(292, 34, .85) + tree(30, 124, .95) + tree(336, 122, .95, "#439a8c") + school(180, 112, .8, wall, roof, "ge") + p("M158 112h44l22 78h-88z", "#e9dcc3")
+def ball(x, y): return c(x, y, 6, "#fff", ' stroke="#50625f" stroke-width="1.200"') + p(f"m{x} {y-3} 3 2.200-1.200 3.400h-3.600l-1.200-3.400z", "#50625f")
+def seat(x, y, w): return r(x, y-14, w, 4, "#b98a5a", 1) + r(x+5, y-10, 4, 11, "#8a5a2c") + r(x+w-9, y-10, 4, 11, "#8a5a2c")
+def openbook(x, y, f="#fff"): return p(f"M{x-9} {y-4}q5-2 9 1 4-3 9-1v8q-5-2-9 1-4-3-9-1z", f, ' stroke="#50625f" stroke-width=".9"')
+# სამივე სკოლაში ორი მასწავლებელი და ოთხი მოსწავლეა, განსხვავდება საქმიანობა და შენობის ფერი
+def obcha():
+    return (yard("#f6e3bf", CORAL) + fig(112, 168, .64, SUN, PINE, "#4a2f27", "long", (-13, -38), (20, -50), child=False, skirt=True) + fig(150, 168, .66, BLUE, "#50443c", "#2b2320", "short", (-18, -48), (13, -36), child=False, collar=True) + r(125, 131, 10, 13, "#fff", 1, ' stroke="#50625f" stroke-width=".8"') + lines(127.500, 135, [5, 5], gap=4, w=1) +
+            seat(186, 170, 50) + fig(200, 169, .52, "#58a487", BLUE, "#6b4226", "short", (6, -34), (18, -35), "sit") + openbook(207, 151) + fig(224, 169, .52, CORAL, PLUM, "#4a2f27", "pony", (-10, -36), (14, -34), "sit") +
+            fig(272, 178, .52, SUN, BLUE, "#2b2320", "short", (-20, -52), (20, -58), "run") + fig(328, 178, .52, PLUM, PINE, "#6b4226", "bun", (-18, -66), (18, -50)) + ball(302, 174))
+def dimi1():
+    tab = r(117, 137, 22, 15, "#2f3f4a", 2) + r(119, 139, 18, 11, "#fff", 1) + tick(122, 144, .4) + lines(129, 143, [6, 6], gap=4, w=1.200)
+    sap = l("M268 176v-26", "#8a5a2c", 3) + p("M268 160q-14-1-15-13 13 0 15 13zM268 154q12-2 13-14-13 1-13 14z", "#4c9a6d") + f'<ellipse cx="268" cy="177" rx="15" ry="4" fill="#8a5a2c"/>'
+    can = p("M286 146h13v11h-13z", CORAL) + l("M286 153l-8-5", CORAL, 3) + "".join(l(f"M{276-i*3} {151+i*2}v4", "#5aa0d0", 1.500) for i in range(3))
+    return (yard("#ffffff", BLUE) + fig(104, 170, .64, TEAL, "#50443c", "#4a2f27", "bun", (-13, -38), (24, -46), child=False, skirt=True) + fig(150, 174, .52, SUN, BLUE, "#6b4226", "short", (-24, -48), (14, -36)) + fig(182, 176, .52, "#d67558", PINE, "#4a2f27", "pony", (-16, -38), (15, -58), skirt=True) + tab +
+            fig(238, 178, .52, BLUE, "#50443c", "#2b2320", "short", (-14, -36), (26, -42)) + sap + fig(308, 178, .52, PLUM, PINE, "#6b4226", "long", (-24, -50), (14, -36), skirt=True) + can + fig(336, 170, .64, "#58a487", "#50443c", "#2b2320", "short", (-14, -40), (12, -38), child=False, collar=True))
+def dimi():
+    board = l("M212 176l8-50M264 176l-8-50", "#8a5a2c", 3) + r(210, 118, 56, 36, "#1d4b44", 2, ' stroke="#b98a5a" stroke-width="3"') + l("M217 146l12-8 10 3 16-14m0 0h-6m6 0v6", "#fff", 2) + lines(217, 126, [18], w=1.800)
+    return (yard("#f3d2c2", TEAL) + fig(108, 168, .52, CORAL, BLUE, "#2b2320", "short", (-20, -56), (20, -50), "run") + fig(142, 176, .52, SUN, PLUM, "#6b4226", "pony", (-18, -52), (20, -60), "run", skirt=True) + fig(182, 170, .64, BLUE, "#50443c", "#6b4226", "short", (-14, -38), (28, -56), child=False, collar=True) + board +
+            fig(284, 178, .52, "#58a487", PINE, "#4a2f27", "long", (-18, -70), (13, -36), skirt=True) + fig(310, 180, .52, SUN, BLUE, "#2b2320", "short", (-13, -36), (10, -40)) + fig(338, 170, .64, PLUM, PINE, "#4a2f27", "bun", (-20, -46), (13, -38), child=False, skirt=True))
 def home():
     ring = c(230, 176, 168, "#d2e6e0") + c(230, 176, 118, "#e8f0ee")
     board = r(122, 34, 216, 132, "#1d4b44", 8, ' stroke="#b98a5a" stroke-width="8"') + "".join(r(148 + i*44, 142 - h, 30, h, k, 3) for i, (h, k) in enumerate(((26, "#a9cbc4"), (46, "#c9dfd9"), (68, "#e8f0ee"), (92, SUN)))) + l("M150 104l44-20 44-14 58-26m0 0-14-1m14 1-7 12", "#fff", 3.5)
