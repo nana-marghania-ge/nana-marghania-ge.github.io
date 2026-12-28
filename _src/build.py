@@ -395,22 +395,43 @@ page("calendar", "კალენდარი", "შეხვედრები,
 
 # ---------- ლიტერატურა ----------
 LIT = json.load(open(f"{S}/lit.json", encoding="utf8"))
+# ყდები ჩვენი ნახატებია (წიგნების ნამდვილ ყდებს არ ვიყენებთ): ფერი ტიპს აჩვენებს, ნიშანი თემას
+BTYPE = {"სახელმძღვანელო": "guide", "წიგნი": "book", "სტატია": "article", "კვლევა": "study"}
+BICON = {
+ "find": "M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L21 21",
+ "check": "M5 4h14v16H5zM8 9l1.500 1.500L12 8M14 9.500h2.500M8 15l1.500 1.500L12 14M14 15.500h2.500",
+ "school": "M3 10l9-6 9 6M5 9.500V20h14V9.500M10 20v-5h4v5",
+ "cycle": "M19 8a8 8 0 0 0-14-1M5 3v4h4M5 16a8 8 0 0 0 14 1M19 21v-4h-4",
+ "people": "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.500 19c0-3 2.500-5 5.500-5s5.500 2 5.500 5M14.500 14.200c3.500-.8 7 1.300 7 4.800",
+ "voice": "M4 5h16v11h-8l-4 4v-4H4zM8 9h8M8 12.500h5",
+ "glasses": "M6.500 17a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM17.500 17a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM10 13c1-1 3-1 4 0M3 13l2-7M21 13l-2-7",
+ "ladder": "M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8",
+ "shield": "M12 3l8 3v6c0 4.500-3.500 7.500-8 9-4.500-1.500-8-4.500-8-9V6zM8.500 12l2.500 2.500 4.500-5",
+ "chart": "M4 4v16h16M8 16v-4M12 16V8M16 16v-6",
+ "grow": "M12 21v-9M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2.500-5-6.500-5 0 3.500 2.500 5 6.500 5z",
+ "star": "M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z",
+ "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+ "net": "M12 8a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM5 20a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM19 20a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM10.800 7.700L6.300 15.300M13.200 7.700l4.500 7.600M7.500 17.500h9",
+ "video": "M3 6h12v12H3zM15 10.500l6-3.500v10l-6-3.500z"}
+BPIC = {"lit-ear": "find", "lit-form": "check", "lit-manage": "school", "lit-hgios": "cycle", "lit0": "people", "lit1": "voice", "lit2": "school", "lit3": "glasses", "lit4": "ladder", "lit5": "shield", "lit6": "chart", "lit7": "grow", "lit8": "star", "lit9": "grid", "lit10": "net", "lit11": "people", "lit12": "video"}
+def cover(x):
+    return f'''<svg class="cover" viewBox="0 0 96 132" aria-hidden="true"><path class="pg" d="M8 8h82v118H8z"/><path class="bk" d="M6 4h80a4 4 0 0 1 4 4v112H12a6 6 0 0 0-6 6z"/><path class="sp" d="M6 4h9v117a7 7 0 0 0-9 5z"/><path class="ln" d="M26 20h40M26 28h24"/><circle class="ci" cx="52" cy="70" r="25"/><svg x="36" y="54" width="32" height="32" viewBox="0 0 24 24"><path class="ic" d="{BICON[BPIC.get(x["key"], "find")]}"/></svg><text x="52" y="112" text-anchor="middle">{x["year"]}</text></svg>'''
 def lit(x):
     lang = "" if re.search("[ა-ჰ]", x["title"]) else ' lang="en"'
     name = f'<a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["title"])}</a>' if x.get("url") else esc(x["title"])
-    more = f'<ul class="litpages">{"".join(f'<li><a href="{esc(x["url"])}#page={n}" target="_blank" rel="noopener">{esc(q)}</a></li>' for q, n in x["pages"])}</ul>' if x.get("pages") else ""
+    short = x.get("pages") and max(len(q) for q, n in x["pages"]) < 12
+    more = f'<ul class="litpages{" pills" if short else ""}">{"".join(f'<li><a href="{esc(x["url"])}#page={n}" target="_blank" rel="noopener">{esc(q)}</a></li>' for q, n in x["pages"])}</ul>' if x.get("pages") else ""
     if x.get("local"): more += f'<p class="read"><a href="{x["local"]}">ქართული შეჯამება</a></p>'
     if x.get("isbn"): more += f'<p class="by">ISBN {x["isbn"]}</p>'
-    return f'<li data-k="{x["type"]}"><p class="tag">{x["type"]}</p><h2{lang}>{name}</h2><p class="by">{esc(", ".join(filter(None, [x["author"], x["year"]])))}</p>{e("p", x["key"], x["desc"])}{more}</li>'
+    return f'<li data-k="{x["type"]}" class="b-{BTYPE[x["type"]]}">{cover(x)}<div><p class="tag">{x["type"]}</p><h2{lang}>{name}</h2><p class="by">{esc(", ".join(filter(None, [x["author"], x["year"]])))}</p>{e("p", x["key"], x["desc"])}{more}</div></li>'
 kinds = list(dict.fromkeys(x["type"] for x in LIT))
-G1, G2 = "https://rm.coe.int/-/1680adefbc", "https://rm.coe.int/practical-resources-for-the-development-of-participatory-culture-in-sc/48802dc31c"
-def guide(name, url, pages): return f'<div><h3>{name}</h3><p><a href="{url}" target="_blank" rel="noopener">სრული გზამკვლევი</a></p><p class="pages">{"".join(f"<a href={chr(34)}{url}#page={p}{chr(34)} target=_blank rel=noopener>გვ. {p}</a>" for p in pages)}</p></div>'
+STARTERS = [("/tools/reading.html", "reading", "თვითშეფასება და რეფლექსია სკოლაში", "მიდგომები, მეთოდები და ინსტრუმენტები სამუშაო ჯგუფისთვის."),
+ ("/formative.html", "summative", "განმავითარებელი შეფასება", "ცხრა მარტივი ხერხი გაკვეთილისთვის, წიგნის გვერდების მითითებით."),
+ ("/school-strategy.html", "data-summary", "თვითშეფასებიდან სკოლის განვითარების გეგმამდე", "დიაგრამები, კითხვები და მზა ფურცლები სკოლის გუნდისთვის.")]
 page("library", "ლიტერატურა", "კვლევები, წიგნები და გზამკვლევები თვითშეფასებასა და რეფლექსიაზე.",
  head("library", "ლიტერატურა", "კვლევები, წიგნები და სახელმძღვანელოები, რომლებსაც ჩვენი ინსტრუმენტები ეყრდნობა, და დამატებითი მასალა თვითშეფასებასა და რეფლექსიაზე.") +
- f'''<section class="tight"><div class="wrap"><h2>ევროპის საბჭოს გზამკვლევები</h2><div class="duo guides">{guide("მოსწავლეთა მონაწილეობა სკოლის დემოკრატიულ მმართველობაში", G1, [27, 32, 34, 60])}{guide("პრაქტიკული რესურსები სკოლაში მონაწილეობითი კულტურის განვითარებისთვის", G2, [7, 12, 81])}</div>
-<div class="callout"><h2>თვითშეფასება და რეფლექსია სკოლაში</h2><p>მენტორის საკითხავი მასალა სამუშაო ჯგუფებისთვის: მიდგომები, მეთოდები და ინსტრუმენტები.</p><a class="btn" href="/tools/reading.html">წაიკითხეთ მასალა</a></div>
-<div class="callout"><h2>განმავითარებელი შეფასება</h2><p>ცხრა ხერხი თვითშეფასებისთვის, რეფლექსიისა და უკუკავშირისთვის: მოკლე ამონარიდები წიგნიდან, გვერდების მითითებით.</p><a class="btn" href="/formative.html">ამონარიდების ნახვა</a></div></div></section>
-<section class="tint tight"><div class="wrap"><div class="finder"><label for="find">მოძებნეთ ავტორით ან სათაურით</label><input id="find" type="search" autocomplete="off"><div class="chips" role="group" aria-label="ფილტრი"><button type="button" data-f="" aria-pressed="true">ყველა</button>{"".join(f'<button type="button" data-f="{k}" aria-pressed="false">{k}</button>' for k in kinds)}</div><p class="status" id="found" role="status"></p></div>
+ f'''<section class="tight"><div class="wrap">{e("h2", "lib.start", "დაიწყეთ აქედან")}{e("p", "lib.starttext", "სამი მოკლე მასალა ქართულად, რომლებიც სამუშაო ჯგუფს პირველივე შეხვედრისთვის გამოადგება.", "intro")}<ul class="starters">{"".join(f'<li><a href="{u}"><img src="/img/scene-{g}.svg" width="640" height="300" alt="" loading="lazy"><b>{e("span", f"ls{i}.a", a)}</b>{e("span", f"ls{i}.b", c)}</a></li>' for i, (u, g, a, c) in enumerate(STARTERS))}</ul></div></section>
+<section class="tint tight"><div class="wrap">{e("h2", "lib.all", "წიგნების თარო")}<div class="finder"><label for="find">მოძებნეთ ავტორით ან სათაურით</label><input id="find" type="search" autocomplete="off"><div class="chips" role="group" aria-label="ფილტრი"><button type="button" data-f="" aria-pressed="true">ყველა</button>{"".join(f'<button type="button" data-f="{k}" aria-pressed="false">{k}</button>' for k in kinds)}</div><p class="status" id="found" role="status"></p></div>
 <ul class="toollist lit" id="findlist">{"".join(lit(x) for x in LIT)}</ul></div></section>''', "library")
 
 # ---------- განმავითარებელი შეფასება: ამონარიდები წიგნიდან ----------

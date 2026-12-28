@@ -63,7 +63,21 @@
   "type": "სახელმძღვანელო",
   "desc": "მზა აქტივობები: გუნდური თვითშეფასება, ერთგვერდიანი დაგეგმვა, მშობელთა ჩართულობის შეფასება.",
   "url": "https://rm.coe.int/practical-resources-for-the-development-of-participatory-culture-in-sc/48802dc31c",
-  "key": "lit0"
+  "key": "lit0",
+  "pages": [
+   [
+    "გვ. 7",
+    7
+   ],
+   [
+    "გვ. 12",
+    12
+   ],
+   [
+    "გვ. 81",
+    81
+   ]
+  ]
  },
  {
   "title": "მოსწავლეთა მონაწილეობა სკოლის დემოკრატიულ მმართველობაში",
@@ -72,7 +86,25 @@
   "type": "სახელმძღვანელო",
   "desc": "სკოლის თვითშეფასების ჯგუფი, მოსწავლის ხმა, უკუკავშირი სასწავლო დავალებებზე.",
   "url": "https://rm.coe.int/-/1680adefbc",
-  "key": "lit1"
+  "key": "lit1",
+  "pages": [
+   [
+    "გვ. 27",
+    27
+   ],
+   [
+    "გვ. 32",
+    32
+   ],
+   [
+    "გვ. 34",
+    34
+   ],
+   [
+    "გვ. 60",
+    60
+   ]
+  ]
  },
  {
   "title": "Schools Must Speak for Themselves: The Case for School Self-Evaluation",
