@@ -398,7 +398,7 @@ LIT = json.load(open(f"{S}/lit.json", encoding="utf8"))
 def lit(x):
     lang = "" if re.search("[ა-ჰ]", x["title"]) else ' lang="en"'
     name = f'<a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["title"])}</a>' if x.get("url") else esc(x["title"])
-    more = f'<ul class="litpages">{"".join(f"<li>{esc(q)}</li>" for q in x["pages"])}</ul>' if x.get("pages") else ""
+    more = f'<ul class="litpages">{"".join(f'<li><a href="{esc(x["url"])}#page={n}" target="_blank" rel="noopener">{esc(q)}</a></li>' for q, n in x["pages"])}</ul>' if x.get("pages") else ""
     if x.get("isbn"): more += f'<p class="by">ISBN {x["isbn"]}</p>'
     return f'<li data-k="{x["type"]}"><p class="tag">{x["type"]}</p><h2{lang}>{name}</h2><p class="by">{esc(", ".join(filter(None, [x["author"], x["year"]])))}</p>{e("p", x["key"], x["desc"])}{more}</li>'
 kinds = list(dict.fromkeys(x["type"] for x in LIT))
