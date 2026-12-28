@@ -397,7 +397,10 @@ page("calendar", "კალენდარი", "შეხვედრები,
 LIT = json.load(open(f"{S}/lit.json", encoding="utf8"))
 def lit(x):
     lang = "" if re.search("[ა-ჰ]", x["title"]) else ' lang="en"'
-    return f'<li data-k="{x["type"]}"><p class="tag">{x["type"]}</p><h2{lang}><a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["title"])}</a></h2><p class="by">{esc(", ".join(filter(None, [x["author"], x["year"]])))}</p>{e("p", x["key"], x["desc"])}</li>'
+    name = f'<a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["title"])}</a>' if x.get("url") else esc(x["title"])
+    more = f'<ul class="litpages">{"".join(f"<li>{esc(q)}</li>" for q in x["pages"])}</ul>' if x.get("pages") else ""
+    if x.get("isbn"): more += f'<p class="by">ISBN {x["isbn"]}</p>'
+    return f'<li data-k="{x["type"]}"><p class="tag">{x["type"]}</p><h2{lang}>{name}</h2><p class="by">{esc(", ".join(filter(None, [x["author"], x["year"]])))}</p>{e("p", x["key"], x["desc"])}{more}</li>'
 kinds = list(dict.fromkeys(x["type"] for x in LIT))
 G1, G2 = "https://rm.coe.int/-/1680adefbc", "https://rm.coe.int/practical-resources-for-the-development-of-participatory-culture-in-sc/48802dc31c"
 def guide(name, url, pages): return f'<div><h3>{name}</h3><p><a href="{url}" target="_blank" rel="noopener">სრული გზამკვლევი</a></p><p class="pages">{"".join(f"<a href={chr(34)}{url}#page={p}{chr(34)} target=_blank rel=noopener>გვ. {p}</a>" for p in pages)}</p></div>'
