@@ -20,7 +20,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://nana-marghania.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#123f3a">
 <link rel="icon" href="/img/icon.svg">
-<link rel="stylesheet" href="/css/style.css?v=231ca639">
+<link rel="stylesheet" href="/css/style.css?v=76e65c11">
 </head>
 <body>
 <a class="skip" href="#main">შინაარსზე გადასვლა</a>
@@ -31,21 +31,425 @@
 <div class="bell eye" id="eyeBox" hidden><button type="button" id="eye" aria-expanded="false" aria-controls="stats" aria-label="საიტის სტატისტიკა"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.800"/></svg></button>
 <div class="panel" id="stats" hidden><h2>საიტის სტატისტიკა</h2><dl><div><dt>ნახვები</dt><dd data-stat="views"></dd></div><div><dt>გამოყენება</dt><dd data-stat="uses"></dd></div></dl><p>გამოყენება: გახსნილი და შენახული ფაილები და შევსებული თვითშეფასება.</p></div></div>
 <div class="bell"><button type="button" id="bell" aria-expanded="false" aria-controls="news" aria-label="ახალი მასალა"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="count" id="bellCount" hidden></span></button>
-<div class="panel" id="news" hidden><h2>ახალი მასალა</h2><ul class="needs"><li data-id="2026-12-28 /school-strategy.html"><a href="/school-strategy.html"><b>თვითშეფასებიდან სკოლის განვითარების გეგმამდე</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-28">28.12.2026</time></span></a></li><li data-id="2026-12-28 /tools/parent-card.html"><a href="/tools/parent-card.html"><b>ახალი ბარათი მშობლისთვის: თვითშეფასება და რეფლექსია სახლში</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-28">28.12.2026</time></span></a></li><li data-id="2026-12-28 /library.html"><a href="/library.html"><b>ახალი წიგნი: თანამედროვე სკოლის მართვა</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-28">28.12.2026</time></span></a></li><li data-id="2026-12-27 /tools/reading.html"><a href="/tools/reading.html"><b>საკითხავი მასალა: თვითშეფასება და რეფლექსია სკოლაში</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-27">27.12.2026</time></span></a></li><li data-id="2026-12-27 /plan.html"><a href="/plan.html"><b>სამოქმედო გეგმის გვერდი და ორი ახალი ფორმა სკოლებისთვის</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-27">27.12.2026</time></span></a></li></ul></div></div>
+<div class="panel" id="news" hidden><h2>ახალი მასალა</h2><ul class="needs"><li data-id="2026-12-28 /school-strategy.html"><a href="/school-strategy.html"><b>სკოლის თვითშეფასების ფურცლები: ქართული ადაპტირებული ვერსია</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-28">28.12.2026</time></span></a></li><li data-id="2026-12-28 /tools/parent-card.html"><a href="/tools/parent-card.html"><b>ახალი ბარათი მშობლისთვის: თვითშეფასება და რეფლექსია სახლში</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-28">28.12.2026</time></span></a></li><li data-id="2026-12-28 /library.html"><a href="/library.html"><b>ახალი წიგნი: თანამედროვე სკოლის მართვა</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-28">28.12.2026</time></span></a></li><li data-id="2026-12-27 /tools/reading.html"><a href="/tools/reading.html"><b>საკითხავი მასალა: თვითშეფასება და რეფლექსია სკოლაში</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-27">27.12.2026</time></span></a></li><li data-id="2026-12-27 /plan.html"><a href="/plan.html"><b>სამოქმედო გეგმის გვერდი და ორი ახალი ფორმა სკოლებისთვის</b><span class="who"><span>მენტორი</span> <time datetime="2026-12-27">27.12.2026</time></span></a></li></ul></div></div>
 <a class="lang" href="/en/school-strategy.html" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
 </div></header>
 <main id="main">
 <section class="band"><div class="wrap"><h1 data-edit="school-strategy.title">თვითშეფასებიდან სკოლის განვითარების გეგმამდე</h1><p class="lead" data-edit="school-strategy.intro">როგორ აქციოს სკოლამ თვითშეფასება და რეფლექსია სტრატეგიის ნაწილად: მოკლე შეჯამება გვერდების მითითებით.</p></div></section><section class="tight"><div class="wrap needblock"><h2 data-edit="hg.a">სამი კითხვა სკოლისთვის</h2><div class="trio"><div><h3 data-edit="hga0.a">როგორ ვმუშაობთ?</h3><p data-edit="hga0.b">სკოლა თავის მუშაობას შიგნიდან უყურებს: რა გამოგვდის კარგად და რა არის გასაუმჯობესებელი. პასუხი ერთობლივია და მხოლოდ ადმინისტრაციას არ ეკუთვნის.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=10" target="_blank" rel="noopener">გვ. 9</a></p></div><div><h3 data-edit="hga1.a">საიდან ვიცით?</h3><p data-edit="hga1.b">მოსაზრებას მტკიცებულება სჭირდება. ერთმანეთს ადარებენ სამ წყაროს: მონაცემებს, ადამიანების აზრს და პრაქტიკაზე პირდაპირ დაკვირვებას.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=12" target="_blank" rel="noopener">გვ. 11</a></p></div><div><h3 data-edit="hga2.a">რას ვაკეთებთ ახლა?</h3><p data-edit="hga2.b">მიგნებიდან გამომდინარე სკოლა პრიორიტეტს ირჩევს და გეგმავს ცვლილებას. შემდეგ ამოწმებს, რა შეიცვალა მოსწავლისთვის.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=10" target="_blank" rel="noopener">გვ. 9–10</a></p></div></div></div></section>
-<section class="lined"><div class="wrap needblock"><h2 data-edit="hg.b">როდის ხდება თვითშეფასება სტრატეგიის ნაწილი</h2><div class="trio"><div><h3 data-edit="hgb0.a">მუდმივი პროცესია</h3><p data-edit="hgb0.b">თვითშეფასება მთელი წლის ჩვეულებრივი საქმეა და არა ერთჯერადი ღონისძიება ან ზედმეტი საბუთი. მტკიცებულება ყოველდღიური მუშაობიდან გროვდება.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=13" target="_blank" rel="noopener">გვ. 12</a></p></div><div><h3 data-edit="hgb1.a">ყველა მონაწილეობს</h3><p data-edit="hgb1.b">ჩართულნი არიან მასწავლებლები, მოსწავლეები და მშობლები. სკოლას შეუძლია აჩვენოს, რა შეიცვალა მათი აზრის გათვალისწინებით.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=21" target="_blank" rel="noopener">გვ. 20–21</a></p></div><div><h3 data-edit="hgb2.a">რეფლექსიისთვის დრო გამოყოფილია</h3><p data-edit="hgb2.b">სკოლა იცავს დროს პროფესიული საუბრისთვის, კოლეგებთან სწავლისა და თვითშეფასებისთვის, რომ გეგმაში ყველამ შეიტანოს წვლილი.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=25" target="_blank" rel="noopener">გვ. 24</a></p></div></div></div></section>
+<section class="lined"><div class="wrap needblock"><h2 data-edit="hg.d">თვითშეფასება დიაგრამებში</h2><p class="intro" data-edit="hg.dn">დიაგრამები სახელმძღვანელოს იდეებს ეყრდნობა, ნახატები კი ჩვენია და ჩვენს სკოლებს მორგებულია.</p><div class="dias"><figure><h3 data-edit="hgd0.a">შიგნით, გარეთ, წინ</h3><svg class="dia" viewBox="0 0 360 336" role="img" aria-label="შიგნით, გარეთ, წინ"><path d="M250.5 90.9A120 120 0 0 1 298.2 167.2" fill="none" stroke="#f2b632" stroke-width="9" stroke-linecap="round"/><path d="M283.4 169.8 L312.9 164.6 L300.0 185.9z" fill="#f2b632"/><path d="M228.8 297.6A120 120 0 0 1 139.0 300.8" fill="none" stroke="#f2b632" stroke-width="9" stroke-linecap="round"/><path d="M144.1 286.7 L133.8 314.9 L121.8 293.0z" fill="#f2b632"/><path d="M60.7 175.5A120 120 0 0 1 102.9 96.1" fill="none" stroke="#f2b632" stroke-width="9" stroke-linecap="round"/><path d="M112.5 107.6 L93.2 84.6 L118.2 85.1z" fill="#f2b632"/><circle cx="180.0" cy="68.0" r="63" fill="#1b7467"/><text x="180.0" y="54.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">შიგნით</text><text x="180.0" y="72.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">როგორ</text><text x="180.0" y="90.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">ვმუშაობთ</text><circle cx="283.9" cy="248.0" r="63" fill="#2a5c8a"/><text x="283.9" y="234.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">გარეთ</text><text x="283.9" y="252.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">რას ვისწავლით</text><text x="283.9" y="270.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">სხვებისგან</text><circle cx="76.1" cy="248.0" r="63" fill="#a8432b"/><text x="76.1" y="234.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">წინ</text><text x="76.1" y="252.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">რა გვინდა</text><text x="76.1" y="270.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">მომავალში</text><text x="180" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2b29">მოსწავლის</text><text x="180" y="210" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2b29">წინსვლა</text></svg><figcaption><p data-edit="hgd0.b">სკოლა ჯერ საკუთარ მუშაობას აანალიზებს, შემდეგ სხვის გამოცდილებას ეცნობა და ბოლოს ცვლილებას გეგმავს. წრე მუდმივად გრძელდება.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=10" target="_blank" rel="noopener">დიაგრამა 2, გვ. 9</a></p></figcaption></figure><figure><h3 data-edit="hgd1.a">სამი წყარო, ერთი დასკვნა</h3><svg class="dia" viewBox="0 0 360 336" role="img" aria-label="სამი წყარო, ერთი დასკვნა"><circle cx="112" cy="108" r="98" fill="#1b7467" fill-opacity=".95"/><circle cx="248" cy="108" r="98" fill="#2a5c8a" fill-opacity=".95"/><circle cx="180" cy="224" r="98" fill="#a8432b" fill-opacity=".95"/><circle cx="180" cy="148" r="50" fill="#f2b632"/><text x="180" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2b29">სანდო</text><text x="180" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2b29">დასკვნა</text><text x="80" y="88" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">მონაცემები</text><text x="80" y="106" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">შედეგები,</text><text x="80" y="124" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">დასწრება</text><text x="280" y="88" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">აზრი</text><text x="280" y="106" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">კითხვარი,</text><text x="280" y="124" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">ფოკუს-ჯგუფი</text><text x="180" y="238" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">დაკვირვება</text><text x="180" y="256" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">გაკვეთილზე,</text><text x="180" y="274" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">კრიტერიუმებით</text></svg><figcaption><p data-edit="hgd1.b">დასკვნა სანდოა, როცა მონაცემები, ადამიანების აზრი და დაკვირვება ერთსა და იმავეს გვაჩვენებს.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=12" target="_blank" rel="noopener">დიაგრამა 4, გვ. 11</a></p></figcaption></figure><figure><h3 data-edit="hgd2.a">ვინ რას აკეთებს</h3><svg class="dia" viewBox="0 0 360 336" role="img" aria-label="ვინ რას აკეთებს"><rect x="6" y="6" width="284" height="56" rx="10" fill="#1b7467"/><circle cx="34" cy="34" r="15" fill="#f2b632"/><text x="34" y="39" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2b29">1</text><text x="60" y="30" text-anchor="start" font-size="14.5" font-weight="700" fill="#fff">მასწავლებელი</text><text x="60" y="48" text-anchor="start" font-size="13.5" font-weight="500" fill="#fff">აფასებს საკუთარ გაკვეთილს</text><rect x="22" y="71" width="284" height="56" rx="10" fill="#2a5c8a"/><circle cx="50" cy="99" r="15" fill="#f2b632"/><text x="50" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2b29">2</text><text x="76" y="95" text-anchor="start" font-size="14.5" font-weight="700" fill="#fff">კათედრა</text><text x="76" y="113" text-anchor="start" font-size="13.5" font-weight="500" fill="#fff">თანხმდება პრიორიტეტებზე</text><rect x="38" y="136" width="284" height="56" rx="10" fill="#a8432b"/><circle cx="66" cy="164" r="15" fill="#f2b632"/><text x="66" y="169" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2b29">3</text><text x="92" y="160" text-anchor="start" font-size="14.5" font-weight="700" fill="#fff">სკოლის ხელმძღვანელობა</text><text x="92" y="178" text-anchor="start" font-size="13.5" font-weight="500" fill="#fff">გეგმავს ცვლილებას</text><rect x="54" y="201" width="284" height="56" rx="10" fill="#6d4177"/><circle cx="82" cy="229" r="15" fill="#f2b632"/><text x="82" y="234" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2b29">4</text><text x="108" y="225" text-anchor="start" font-size="14.5" font-weight="700" fill="#fff">პარტნიორი სკოლები</text><text x="108" y="243" text-anchor="start" font-size="13.5" font-weight="500" fill="#fff">ეხმარებიან ერთმანეთს</text><rect x="70" y="266" width="284" height="56" rx="10" fill="#123f3a"/><circle cx="98" cy="294" r="15" fill="#f2b632"/><text x="98" y="299" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2b29">5</text><text x="124" y="290" text-anchor="start" font-size="14.5" font-weight="700" fill="#fff">რესურსცენტრი</text><text x="124" y="308" text-anchor="start" font-size="13.5" font-weight="500" fill="#fff">აზიარებს გამოცდილებას</text></svg><figcaption><p data-edit="hgd2.b">თვითშეფასება ერთი გაკვეთილიდან იწყება და სკოლების თანამშრომლობამდე მიდის.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=11" target="_blank" rel="noopener">დიაგრამა 3, გვ. 10</a></p></figcaption></figure><figure><h3 data-edit="hgd3.a">ოთხი კითხვა დაწყებამდე</h3><svg class="dia" viewBox="0 0 360 336" role="img" aria-label="ოთხი კითხვა დაწყებამდე"><circle cx="180" cy="168" r="163" fill="#123f3a"/><circle cx="180" cy="206" r="125" fill="#1b7467"/><circle cx="180" cy="243" r="88" fill="#2a5c8a"/><circle cx="180" cy="279" r="52" fill="#f2b632"/><text x="180" y="38" text-anchor="middle" font-size="14" font-weight="500" fill="#fff">ვინ მოგვცემს</text><text x="180" y="56" text-anchor="middle" font-size="14" font-weight="500" fill="#fff">მტკიცებულებას?</text><text x="180" y="117" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">რა კრიტერიუმით</text><text x="180" y="135" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">ვაფასებთ?</text><text x="180" y="188" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">რა კითხვას</text><text x="180" y="206" text-anchor="middle" font-size="13.5" font-weight="500" fill="#fff">ვიკვლევთ?</text><text x="180" y="276" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1b2b29">ვინ</text><text x="180" y="294" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1b2b29">გვიძღვება?</text></svg><figcaption><p data-edit="hgd3.b">დაიწყეთ შუა წრიდან: ვინ უძღვება პროცესს, რას ვიკვლევთ, რომელი კრიტერიუმით და ვისგან მივიღებთ მტკიცებულებას.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=13" target="_blank" rel="noopener">დიაგრამა 5, გვ. 12</a></p></figcaption></figure></div></div></section>
+<section class="tint tight" id="sheets"><div class="wrap split"><div><h2 data-edit="hg.s">სამუშაო ფურცლები ქართულად</h2></div><div class="text"><p data-edit="hg.sn">სახელმძღვანელოს შემოკლებული ქართული ადაპტაცია: ოთხი ფურცელი თვითშეფასებაზე, რეფლექსიაზე, უკუკავშირსა და სტრატეგიაზე, ბოლოს კი განვითარების გეგმის ცხრილი. ერთი შეხვედრისთვის ერთი ფურცელი საკმარისია.</p><div class="files"><div class="file"><a class="btn" href="#read-school-sheets" aria-label="წაიკითხეთ სრულად: ქართული ადაპტირებული ვერსია">წაიკითხეთ სრულად</a><span class="act"><a class="more print" href="/docs/school-sheets.pdf" target="_blank" rel="noopener" aria-label="დაბეჭდეთ: ქართული ადაპტირებული ვერსია">დაბეჭდეთ</a><span class="size">PDF, 362 კბ</span></span><span class="act"><a class="more fill" href="/docs/school-sheets.docx" download="სკოლის_თვითშეფასების_ფურცლები.docx" aria-label="შეავსეთ ან შეცვალეთ: ქართული ადაპტირებული ვერსია">შეავსეთ ან შეცვალეთ</a><span class="size">Word, 207 კბ</span></span></div></div></div></div></section>
+<section><div class="wrap needblock"><h2 data-edit="hg.b">როდის ხდება თვითშეფასება სტრატეგიის ნაწილი</h2><div class="trio"><div><h3 data-edit="hgb0.a">მუდმივი პროცესია</h3><p data-edit="hgb0.b">თვითშეფასება მთელი წლის ჩვეულებრივი საქმეა და არა ერთჯერადი ღონისძიება ან ზედმეტი საბუთი. მტკიცებულება ყოველდღიური მუშაობიდან გროვდება.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=13" target="_blank" rel="noopener">გვ. 12</a></p></div><div><h3 data-edit="hgb1.a">ყველა მონაწილეობს</h3><p data-edit="hgb1.b">ჩართულნი არიან მასწავლებლები, მოსწავლეები და მშობლები. სკოლას შეუძლია აჩვენოს, რა შეიცვალა მათი აზრის გათვალისწინებით.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=21" target="_blank" rel="noopener">გვ. 20–21</a></p></div><div><h3 data-edit="hgb2.a">რეფლექსიისთვის დრო გამოყოფილია</h3><p data-edit="hgb2.b">სკოლა იცავს დროს პროფესიული საუბრისთვის, კოლეგებთან სწავლისა და თვითშეფასებისთვის, რომ გეგმაში ყველამ შეიტანოს წვლილი.</p><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=25" target="_blank" rel="noopener">გვ. 24</a></p></div></div></div></section>
 <section class="tint tight"><div class="wrap split"><div><h2 data-edit="hg.q">კითხვები სამუშაო ჯგუფისთვის</h2><p data-edit="hg.qn">აირჩიეთ ორი კითხვა და განიხილეთ ერთ შეხვედრაზე.</p></div><div class="text"><ol><li><span data-edit="hgq0">რამდენად ესმის თითოეულ თანამშრომელს თავისი როლი სკოლის გაუმჯობესებაში?</span><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=22" target="_blank" rel="noopener">გვ. 21</a></p></li><li><span data-edit="hgq1">რამდენად ვრთავთ მოსწავლეებსა და მშობლებს თვითშეფასებასა და დაგეგმვაში?</span><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=22" target="_blank" rel="noopener">გვ. 21</a></p></li><li><span data-edit="hgq2">როგორ ვახალისებთ მასწავლებელს, დაფიქრდეს საკუთარ პრაქტიკაზე და გაუზიაროს კოლეგას?</span><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=22" target="_blank" rel="noopener">გვ. 21</a></p></li><li><span data-edit="hgq3">საიდან ვიცით, რომ ცვლილებამ მოსწავლეს უკეთესი შედეგი მოუტანა?</span><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=22" target="_blank" rel="noopener">გვ. 21</a></p></li><li><span data-edit="hgq4">ცვლილების ტემპი ისეა დაგეგმილი, რომ სიახლის დამკვიდრებას დრო ჰყოფნის?</span><p class="pages"><a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf#page=26" target="_blank" rel="noopener">გვ. 25</a></p></li></ol></div></div></section>
 <section class="tight"><div class="wrap split"><div><h2 data-edit="hg.w">რომელი ინსტრუმენტი დაგვეხმარება</h2><p class="tag" data-edit="hg.wn">ეს თანმიმდევრობა ჩვენი დამატებაა.</p></div><ul class="needs"><li><a href="/assess.html"><b>სკოლის თვითშეფასება</b><span>სად ვართ ახლა</span></a></li><li><a href="/tools/focus-group.html"><b>ფოკუს-ჯგუფის კითხვები</b><span>რას ფიქრობენ მასწავლებლები, მოსწავლეები და მშობლები</span></a></li><li><a href="/tools/data-summary.html"><b>სკოლის მონაცემების შემაჯამებელი ფურცელი</b><span>რას გვეუბნება შეგროვებული მონაცემები</span></a></li><li><a href="/tools/critical-friend.html"><b>კრიტიკული მეგობარი</b><span>რას ვხედავთ პრაქტიკაზე დაკვირვებით</span></a></li><li><a href="/tools/intervention-plan.html"><b>ინტერვენციების დაგეგმვის ინსტრუმენტი</b><span>რა შევცვალოთ, ვინ და როდის</span></a></li></ul></div></section>
 <section class="lined tight"><div class="wrap split"><h2>წყარო</h2><div class="text"><p lang="en">Education Scotland (2015). <a href="https://education.gov.scot/nih/Documents/Frameworks_SelfEvaluation/FRWK2_NIHeditHGIOS%20/FRWK2_HGIOS4.pdf" target="_blank" rel="noopener">How good is our school? 4th edition</a>. Livingston. ISBN 978-0-7053-1889-1. © Crown copyright, 2015. <a href="http://www.nationalarchives.gov.uk/doc/open-government-licence" target="_blank" rel="noopener">Open Government Licence</a>.</p><p>ეს მოკლე შეჯამებაა ჩვენი სიტყვებით და არა სრული თარგმანი. დოკუმენტი შოტლანდიის სკოლებისთვის შეიქმნა. საქართველოს ავტორიზაციის სტანდარტებს ის არ ცვლის, თვითშეფასების პროცესის მოსაწყობად კი გამოგადგებათ.</p></div></div></section>
+<section class="lined tight"><div class="wrap toolpage"><article id="read-school-sheets" class="doc"><h3>სკოლის თვითშეფასების ფურცლები</h3>
+<p>ქართული ადაპტირებული ვერსია სახელმძღვანელოსი How good is our school?
+(Education Scotland, 2015)</p>
+<p>ფურცლები ეხმარება სკოლას, ერთობლივად დაინახოს, როგორ მუშაობს
+თვითშეფასება, რეფლექსია და უკუკავშირი, და მიგნება განვითარების გეგმაში
+გადაიტანოს.</p>
+<h3>სამი მთავარი კითხვა</h3>
+<div class="scroll" tabindex="0"><table>
+
+<thead>
+<tr>
+<th><strong>კითხვა</strong></th>
+<th><strong>რას ვაკეთებთ</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>როგორ ვმუშაობთ?</td>
+<td>ვნიშნავთ, რა ჩანს სკოლაში უკვე და რა ჯერ არა.</td>
+</tr>
+<tr>
+<td>საიდან ვიცით?</td>
+<td>თითოეულ პასუხს ვუწერთ მტკიცებულებას.</td>
+</tr>
+<tr>
+<td>რას ვაკეთებთ ახლა?</td>
+<td>ვირჩევთ ერთ ან ორ პრიორიტეტს და ვგეგმავთ ცვლილებას.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>როგორ გამოვიყენოთ</h3>
+<p>1. <strong>შეკრიბეთ ჯგუფი:</strong> ადმინისტრაცია, მასწავლებლები,
+მოსწავლეებისა და მშობლების წარმომადგენლები.</p>
+<p>2. <strong>აირჩიეთ ერთი ფურცელი</strong> ერთი შეხვედრისთვის. ოთხივეს
+ერთად შევსება საჭირო არ არის.</p>
+<p>3. <strong>ჯერ თითოეულმა ცალკე მონიშნოს,</strong> შემდეგ შეადარეთ
+პასუხები. განსხვავებული პასუხი საუბრის საუკეთესო დასაწყისია.</p>
+<p>4. <strong>მტკიცებულების გარეშე დარჩენილი პასუხი</strong> მონიშნეთ:
+„ჯერ არ ვიცით“.</p>
+<p>5. <strong>შეავსეთ ბოლო ფურცელი:</strong> მიგნებიდან განვითარების
+გეგმამდე.</p>
+<h3>საიდან მოვიტანოთ მტკიცებულება</h3>
+<div class="scroll" tabindex="0"><table>
+
+<thead>
+<tr>
+<th><strong>წყარო</strong></th>
+<th><strong>მაგალითი</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>მონაცემები</td>
+<td>დასწრება, შეფასების შედეგები, გამოკითხვის პასუხები</td>
+</tr>
+<tr>
+<td>ადამიანების აზრი</td>
+<td>ფოკუს-ჯგუფი, კითხვარი, საუბარი მოსწავლეებთან და მშობლებთან</td>
+</tr>
+<tr>
+<td>დაკვირვება პრაქტიკაზე</td>
+<td>გაკვეთილზე დასწრება წინასწარ შეთანხმებული კრიტერიუმებით</td>
+</tr>
+</tbody>
+</table></div>
+<h3>სამი დონე</h3>
+<p><strong>ვიწყებთ:</strong> ცალკეული მცდელობებია.
+<strong>ნაწილობრივ:</strong> ზოგ კლასში ან ზოგ მასწავლებელთან მუშაობს.
+<strong>მუდმივად:</strong> მთელი სკოლის ჩვეულებრივი პრაქტიკაა.</p>
+<p>ეს სამი დონე ჩვენი დამატებაა. ფურცელი სკოლებს ერთმანეთს არ ადარებს და
+მასწავლებლის შესაფასებლად არ გამოიყენება.</p>
+<h3>ფურცელი 1. თვითშეფასება</h3>
+<p>თვითშეფასება მთელი სკოლის საქმეა და გაუმჯობესებას ემსახურება.</p>
+<div class="scroll" tabindex="0"><table>
+
+<thead>
+<tr>
+<th><strong>რა ჩანს სკოლაში</strong></th>
+<th><strong>სად ვართ</strong></th>
+<th><strong>საიდან ვიცით (მტკიცებულება)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>თვითშეფასება მთელი წლის განმავლობაში გრძელდება და ერთჯერადი
+ღონისძიება არ არის.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>მასწავლებლები, მოსწავლეები და მშობლები მონაწილეობენ სკოლის
+გაუმჯობესებაში.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>სკოლას საერთო წარმოდგენა აქვს თავის ძლიერ მხარეებსა და
+გასაუმჯობესებელზე.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>დასკვნები მონაცემებს ეყრდნობა და არა მხოლოდ შთაბეჭდილებას.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>ჩანს, რა შეიცვალა მოსწავლისთვის თვითშეფასების შემდეგ.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>განსახილველი კითხვები</h3>
+<p>• რამდენად ესმის თითოეულ თანამშრომელს თავისი როლი სკოლის
+გაუმჯობესებაში?</p>
+<p>• საიდან ვიცით, რომ ცვლილებამ მოსწავლეს უკეთესი შედეგი მოუტანა?</p>
+<p><strong>ჩვენი მთავარი დასკვნა:</strong></p>
+<div class="scroll" tabindex="0"><table>
+
+<tbody>
+</tbody>
+</table></div>
+<p>წყარო: How good is our school?, გვ. 20–21. ადაპტირებულია.</p>
+<h3>ფურცელი 2. რეფლექსია და კოლეგიური სწავლა</h3>
+<p>მასწავლებლები ფიქრობენ საკუთარ პრაქტიკაზე და ერთმანეთისგან
+სწავლობენ.</p>
+<div class="scroll" tabindex="0"><table>
+
+<thead>
+<tr>
+<th><strong>რა ჩანს სკოლაში</strong></th>
+<th><strong>სად ვართ</strong></th>
+<th><strong>საიდან ვიცით (მტკიცებულება)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>მასწავლებლებს აქვთ გამოყოფილი დრო პროფესიული საუბრისა და
+რეფლექსიისთვის.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>კოლეგები ერთმანეთს უზიარებენ პრაქტიკას, სირთულეებსაც და
+წარმატებასაც.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>პროფესიული განვითარების თემებს თვითშეფასების შედეგებით ვირჩევთ.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>მასწავლებელს შეუძლია თქვას, რა შეცვალა თავის გაკვეთილზე და
+რატომ.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>მოსწავლეებიც ფიქრობენ საკუთარ სწავლაზე და თავად ისახავენ
+მიზანს.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>განსახილველი კითხვები</h3>
+<p>• როგორ ვახალისებთ მასწავლებელს, დაფიქრდეს საკუთარ პრაქტიკაზე და
+გაუზიაროს კოლეგას?</p>
+<p>• საიდან ვიცით, რომ ჩვენი პროფესიული სწავლა მოსწავლეს ეხმარება?</p>
+<p><strong>ჩვენი მთავარი დასკვნა:</strong></p>
+<div class="scroll" tabindex="0"><table>
+
+<tbody>
+</tbody>
+</table></div>
+<p>წყარო: How good is our school?, გვ. 21–24. ადაპტირებულია.</p>
+<h3>ფურცელი 3. უკუკავშირი და შეფასება</h3>
+<p>უკუკავშირი მოსწავლეს აჩვენებს, სად არის და რა გააკეთოს შემდეგ.</p>
+<div class="scroll" tabindex="0"><table>
+
+<thead>
+<tr>
+<th><strong>რა ჩანს სკოლაში</strong></th>
+<th><strong>სად ვართ</strong></th>
+<th><strong>საიდან ვიცით (მტკიცებულება)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>მოსწავლე იღებს კონკრეტულ უკუკავშირს და იცის, რა გააუმჯობესოს.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>მოსწავლეს ზუსტი წარმოდგენა აქვს საკუთარ წინსვლაზე.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>მოსწავლეები ერთმანეთს სასარგებლო უკუკავშირს აძლევენ.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>მოსწავლეს ესმის, რას სწავლობს და რისთვის.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>შეფასების შედეგით მასწავლებელი შემდეგ ნაბიჯს გეგმავს.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>განსახილველი კითხვები</h3>
+<p>• რამდენად ვაძლევთ ყველა მოსწავლეს თვითშეფასებისა და ურთიერთშეფასების
+საშუალებას? საიდან ვიცით, რომ ეს სწავლას ეხმარება?</p>
+<p>• რამდენად ვრთავთ მოსწავლეებსა და მშობლებს სწავლის დაგეგმვასა და
+შეფასებაში?</p>
+<p><strong>ჩვენი მთავარი დასკვნა:</strong></p>
+<div class="scroll" tabindex="0"><table>
+
+<tbody>
+</tbody>
+</table></div>
+<p>წყარო: How good is our school?, გვ. 36–37. ადაპტირებულია.</p>
+<h3>ფურცელი 4. სტრატეგია და ცვლილების მართვა</h3>
+<p>განვითარების გეგმა თვითშეფასების მიგნებებიდან იწყება.</p>
+<div class="scroll" tabindex="0"><table>
+
+<thead>
+<tr>
+<th><strong>რა ჩანს სკოლაში</strong></th>
+<th><strong>სად ვართ</strong></th>
+<th><strong>საიდან ვიცით (მტკიცებულება)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>სკოლის ხედვა და ღირებულებები მასწავლებლებთან, მოსწავლეებთან და
+მშობლებთან ერთად არის შემუშავებული.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>გეგმის პრიორიტეტები თვითშეფასების მტკიცებულებებს ეყრდნობა.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>ყველას ესმის, რატომ არის ცვლილება საჭირო.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>ცვლილების ტემპი რეალისტურია და სიახლეს დამკვიდრების დრო აქვს.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+<tr>
+<td>სკოლა ამოწმებს, რა შედეგი მოიტანა ცვლილებამ.</td>
+<td>☐ ვიწყებთ<br />
+☐ ნაწილობრივ<br />
+☐ მუდმივად<br />
+☐ ჯერ არ ვიცით</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>განსახილველი კითხვები</h3>
+<p>• რამდენად ვეყრდნობით სკოლის ხედვასა და ღირებულებებს, როცა
+პრიორიტეტებს ვირჩევთ?</p>
+<p>• ცვლილების ტემპი ისეა დაგეგმილი, რომ სიახლის დამკვიდრებას დრო
+ჰყოფნის?</p>
+<p><strong>ჩვენი მთავარი დასკვნა:</strong></p>
+<div class="scroll" tabindex="0"><table>
+
+<tbody>
+</tbody>
+</table></div>
+<p>წყარო: How good is our school?, გვ. 24–25. ადაპტირებულია.</p>
+<h3>მიგნებიდან განვითარების გეგმამდე</h3>
+<p>აირჩიეთ ერთი ან ორი პრიორიტეტი. ბევრ მიზანს ერთად სჯობს ერთი,
+რომელსაც ბოლომდე მიიყვანთ.</p>
+<div class="scroll" tabindex="0"><table>
+
+<thead>
+<tr>
+<th></th>
+<th><strong>პრიორიტეტი 1</strong></th>
+<th><strong>პრიორიტეტი 2</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>რა დავინახეთ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>რა მტკიცებულება გვაქვს</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>რა უნდა შეიცვალოს მოსწავლისთვის</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>რას გავაკეთებთ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ვინ არის პასუხისმგებელი და ვადა</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>როგორ გავიგებთ, რომ შეიცვალა</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>როდის გადავხედავთ</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>ეს ცხრილი ჩვენი დამატებაა.</p>
+<p><strong>წყარო და ლიცენზია:</strong> Education Scotland (2015). How
+good is our school? 4th edition. ISBN 978-0-7053-1889-1. © Crown
+copyright, 2015. გამოყენებულია Open Government Licence-ის პირობებით. ეს
+არის შემოკლებული ქართული ადაპტაცია და არა ოფიციალური თარგმანი; Education
+Scotland-ს ის არ დაუმოწმებია. ფურცლები საქართველოს ავტორიზაციის
+სტანდარტებს არ ცვლის.</p>
+<p>ადაპტაცია: ნანა მარღანია, მენტორი მასწავლებელი · ბაღდათის
+საგანმანათლებლო რესურსცენტრი</p>
+</article></div></section>
 </main>
 <footer><div class="wrap"><div class="own"><p>© 2026 ნანა მარღანია, მენტორი მასწავლებელი. ბაღდათის საგანმანათლებლო რესურსცენტრი</p><p class="rights">დოკუმენტების გამოყენების, მორგებისა და გაზიარებისას ავტორის მითითება აუცილებელია. კომერციული მიზნით გამოყენება დაუშვებელია.</p></div><p class="views"><span id="views" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.800"/></svg><span>ნახვები: <b data-stat="views"></b></span><span>გამოყენება: <b data-stat="uses"></b></span></span><span>დათვლა ქუქი-ფაილებს არ იყენებს.</span></p><p class="footlinks"><a href="/about.html#contact">მოგვწერეთ</a><a href="#main">გვერდის დასაწყისი</a></p></div></footer>
 <div class="write" id="write" data-to="nana.marghania18@gmail.com" hidden><button type="button" class="btn" id="writeBtn" aria-expanded="false" aria-controls="writeBox"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 5.500h18v13H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg><span>მოგვწერეთ</span></button>
 <div class="panel" id="writeBox" hidden><h2>მოგვწერეთ</h2><label for="wName">სახელი და სკოლა</label><input id="wName" autocomplete="name"><label for="wText">თქვენი შეტყობინება</label><textarea id="wText" rows="5"></textarea><p role="status" id="wStatus"></p>
 <div class="row"><a class="btn" id="wGmail" href="/about.html#contact" target="_blank" rel="noopener">გაგზავნა Gmail-ით</a><a class="more" id="wMail" href="/about.html#contact">სხვა ელფოსტით</a></div><p class="hint">გაიხსნება თქვენი ელფოსტა მზა წერილით. იქ დააჭირეთ გაგზავნას.</p></div></div>
 <script src="/js/content.js"></script>
-<script src="/js/app.js?v=231ca639"></script>
+<script src="/js/app.js?v=76e65c11"></script>
 </body>
 </html>
