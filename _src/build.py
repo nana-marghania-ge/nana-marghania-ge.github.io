@@ -19,6 +19,13 @@ def tr(s):
     return s.replace(core, EN[core])
 # ნომერი იცვლება ყოველ ცვლილებაზე, რომ ბრაუზერმა ძველი ფაილი არ აჩვენოს
 import hashlib
+def imgver(t):
+    """ნახატის მისამართს მისი შიგთავსის ნომერს ამატებს: შეცვლილი ნახატი ბრაუზერში თავისით ახლდება"""
+    def v(m): return f"{m[1]}{m[2]}?v=" + hashlib.md5(open(os.path.join(R, m[2][1:]), "rb").read()).hexdigest()[:8]
+    return re.sub(r"""(src="|url\(["']?)(/img/[\w.-]+)(?:\?v=\w+)?""", v, t)
+_c = os.path.join(R, "css/style.css"); _t = open(_c, encoding="utf8").read()
+if imgver(_t) != _t:
+    with open(_c, "w", encoding="utf8") as _f: _f.write(imgver(_t))
 VER = hashlib.md5(b"".join(open(os.path.join(R, f), "rb").read() for f in ("js/app.js", "css/style.css", "_src/en.json"))).hexdigest()[:8]
 def english(path, out, url, en, SW):
     ka = "/" if path == "index" else f"/{path}.html"
@@ -32,7 +39,7 @@ def english(path, out, url, en, SW):
     o = o.replace('<html lang="ka">', '<html lang="en">').replace(SW, f'<a class="lang" href="{ka}" hreflang="ka" lang="ka" aria-label="ქარ, ქართული ვერსია">ქარ</a>')
     o = o.replace(f'rel="canonical" href="{url}"', f'rel="canonical" href="{SITE}{en}"').replace(f'og:url" content="{url}"', f'og:url" content="{SITE}{en}"').replace("/img/cover.jpg", "/img/cover-en.jpg").replace("/js/app.js", "/js/app.en.js")
     f = os.path.join(R, "en", path + ".html"); os.makedirs(os.path.dirname(f), exist_ok=True)
-    with open(f, "w", encoding="utf8") as h: h.write(o)
+    with open(f, "w", encoding="utf8") as h: h.write(imgver(o))
 def english_js():
     lines = open(os.path.join(R, "js/app.js"), encoding="utf8").read().replace('"“?"', '"”?"').replace('"/tools/"', '"/en/tools/"').split("\n")
     lit_re = r'"((?:[^"\\]|\\.)*)"'
@@ -109,7 +116,7 @@ def page(path, title, desc, body, here=""):
 </body>
 </html>
 '''
-    with open(os.path.join(R, path + ".html"), "w", encoding="utf8") as f: f.write(out)
+    with open(os.path.join(R, path + ".html"), "w", encoding="utf8") as f: f.write(imgver(out))
     english(path, out, url, en, SW)
 
 def head(key, title, intro):
