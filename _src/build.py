@@ -30,7 +30,7 @@ def english(path, out, url, en, SW):
     if len(parts) > 1: parts[0] += '<p class="note kanote">The document below and the files to download are in Georgian.</p>'
     o = "".join(p.replace(' class="doc">', ' class="doc" lang="ka">') for p in parts)
     o = o.replace('<html lang="ka">', '<html lang="en">').replace(SW, f'<a class="lang" href="{ka}" hreflang="ka" lang="ka" aria-label="ქარ, ქართული ვერსია">ქარ</a>')
-    o = o.replace(f'rel="canonical" href="{url}"', f'rel="canonical" href="{SITE}{en}"').replace(f'og:url" content="{url}"', f'og:url" content="{SITE}{en}"').replace("/js/app.js", "/js/app.en.js")
+    o = o.replace(f'rel="canonical" href="{url}"', f'rel="canonical" href="{SITE}{en}"').replace(f'og:url" content="{url}"', f'og:url" content="{SITE}{en}"').replace("/img/cover.jpg", "/img/cover-en.jpg").replace("/js/app.js", "/js/app.en.js")
     f = os.path.join(R, "en", path + ".html"); os.makedirs(os.path.dirname(f), exist_ok=True)
     with open(f, "w", encoding="utf8") as h: h.write(o)
 def english_js():
@@ -76,7 +76,11 @@ def page(path, title, desc, body, here=""):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/img/share.png">
+<meta property="og:image" content="{SITE}/img/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(title)}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="ka" href="{url}">
 <link rel="alternate" hreflang="en" href="{SITE}{en}">
