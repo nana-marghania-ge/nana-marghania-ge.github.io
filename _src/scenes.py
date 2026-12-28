@@ -88,15 +88,27 @@ def school(x, y, s, wall, roof, flag=SUN):
     return g(x, y, s, r(-88, -58, 176, 58, wall, 2), r(-94, -66, 188, 10, roof, 2), win, r(-26, -78, 52, 78, wall), p("M-34-76 0-104 34-76z", roof), c(0, -84, 7, "#fff"), l("M0-88v4l3 2", PINE, 1.6), r(-11, -30, 22, 30, roof, 2), r(-17, -62, 34, 16, "#cfe6f2", 2, ' stroke="#fff" stroke-width="2.500"'), l("M0-104v-22", "#50625f", 2.5), p("M1-126h20l-5 6 5 6H1z", flag))
 def land(sky, hill, near): return r(0, 0, 360, 190, sky) + p("M0 104q70-44 150-16 90-46 210 4v98H0z", hill) + p("M0 140q180-26 360 0v50H0z", near)
 def bench(): return r(0, 172, 360, 18, "#c99463") + r(0, 168, 360, 8, "#dcae7e")
-def obcha():
-    return (land("#dcedf5", "#a9d0bd", "#7fb79f") + cloud(24, 30) + cloud(290, 26, .8) + tree(20, 134, .9) + school(180, 128, .82, "#f6e3bf", CORAL) + tree(342, 134, .9, "#439a8c") +
-            person(82, 118, .62, SUN, style="long") + person(278, 118, .62, BLUE, "#2b2320", collar=True) + bench() + bubble(100, 58, 48, 26, tick(112, 71, .8) + lines(130, 71, [10], w=2.5)) + bubble(214, 58, 46, 26, star(229, 71, .75) + star(246, 71, .75), "#fff", False) + sheet(152, 168, 54, 14))
-def dimi1():
-    lap = r(140, 104, 104, 66, "#50625f", 6) + r(146, 110, 92, 54, "#fff", 2) + "".join(r(153, 117 + i*15, 9, 9, "#fff", 2, f' stroke="{BLUE}" stroke-width="2"') + lines(168, 122 + i*15, [[56, 42, 50][i]], w=2.5) for i in range(3)) + tick(154, 121, .7) + tick(154, 151, .7) + p("M126 176l10-8h112l10 8z", "#e9dcc3")
-    return (land("#fdeed0", "#b9d8a6", "#8fbf8a") + c(312, 34, 17, "#ffd45e") + cloud(34, 34, .9) + school(196, 126, .78, "#fff", BLUE, CORAL) + tree(20, 138, .9) + tree(346, 138, .85, "#439a8c") + person(78, 118, .64, "#58a487", "#6b4226", collar=True) + person(300, 122, .6, PLUM, style="pony") + bench() + lap)
-def dimi():
-    box = p("M252 128h62v44h-62z", "#fff") + r(246, 120, 74, 10, "#e9dcc3", 3) + p("m270 98 24-3 4 26h-26z", "#fff") + lines(276, 104, [12, 12], w=2) + r(264, 123, 38, 4, PINE, 2) + tick(276, 151, 1.1, TEAL)
-    return (land("#e4eefa", "#b3d2c8", "#86bba6") + cloud(296, 28, .9) + cloud(16, 26, .8) + school(176, 126, .8, "#f3d2c2", TEAL) + tree(344, 118, .8) + person(64, 114, .66, CORAL, style="bun") + person(136, 128, .54, SUN, "#6b4226") + person(200, 128, .54, BLUE, style="pony") + bench() + box + sheet(90, 169, 44, 12))
+def pupil(x, y, s, shirt, hair, style="short", skin=None, glasses=False, aid=False, collar=False):
+    """ადამიანი კანის ფერით, სათვალით ან სმენის აპარატით"""
+    o = person(x, y, s, shirt, hair, style, collar)
+    if skin: o = o.replace(SKIN, skin[0]).replace("#f0c3a0", skin[1])
+    x2 = c(-9, 2, 7, "none", ' stroke="#2f3f4a" stroke-width="2.4"') + c(9, 2, 7, "none", ' stroke="#2f3f4a" stroke-width="2.4"') + l("M-2 1h4", "#2f3f4a", 2.4) if glasses else ""
+    if aid: x2 += l("M25-6q10-2 9 7-1 7-7 6", "#2a5c8a", 4)
+    return o + (g(x, y, s, x2) if x2 else "")
+def wheelchair(x, y):
+    """სავარძლის ზურგი და თვლები წინა ხედით; ადამიანი შუაში ჯდება"""
+    return r(x-21, y+14, 42, 44, "#2f3f4a", 5) + l(f"M{x-21} {y+18}h-6M{x+21} {y+18}h6", "#2f3f4a", 4), "".join(f'<ellipse cx="{x+d}" cy="{y+44}" rx="5" ry="21" fill="#dfe7ea" stroke="#2f3f4a" stroke-width="3.500"/>' for d in (-29, 29)) + l(f"M{x-28} {y+33}h12M{x+28} {y+33}h-12", "#2f3f4a", 5)
+def partner(wall, roof, flag):
+    """სამივე სკოლას ერთი და იგივე კომპოზიცია და ჯგუფი აქვს, განსხვავდება მხოლოდ შენობის ფერი"""
+    back, front = wheelchair(181, 134)
+    dark, mid = ("#8d5a3c", "#7a4b31"), ("#d9a273", "#c78f62")
+    return (land("#dcedf5", "#b1d5c0", "#86bba0") + cloud(26, 34, .9) + cloud(292, 30, .85) + tree(28, 122, .9) + tree(334, 122, .9, "#439a8c") + school(180, 112, .8, wall, roof, flag) +
+            pupil(88, 126, .64, SUN, "#4a2f27", "long") + pupil(276, 126, .64, "#e9dcc3", "#a9adb0", glasses=True, collar=True) +
+            pupil(134, 141, .52, "#58a487", "#241c19", skin=dark) + pupil(322, 141, .52, PLUM, "#2b2320", "bun", skin=mid) + pupil(230, 141, .52, "#d67558", "#8a5a2c", aid=True) +
+            back + pupil(181, 134, .57, "#8db6d8", "#6b4226", "pony") + front)
+def obcha(): return partner("#f6e3bf", CORAL, SUN)
+def dimi1(): return partner("#ffffff", BLUE, CORAL)
+def dimi(): return partner("#f3d2c2", TEAL, SUN)
 def home():
     ring = c(230, 176, 168, "#d2e6e0") + c(230, 176, 118, "#e8f0ee")
     board = r(122, 34, 216, 132, "#1d4b44", 8, ' stroke="#b98a5a" stroke-width="8"') + "".join(r(148 + i*44, 142 - h, 30, h, k, 3) for i, (h, k) in enumerate(((26, "#a9cbc4"), (46, "#c9dfd9"), (68, "#e8f0ee"), (92, SUN)))) + l("M150 104l44-20 44-14 58-26m0 0-14-1m14 1-7 12", "#fff", 3.5)
