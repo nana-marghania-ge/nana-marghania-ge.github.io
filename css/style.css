@@ -269,3 +269,4 @@ li:hover>.stage img{transform:translateY(-8px)}
 .needhead img{display:block;width:100%;max-width:460px;height:auto;margin-top:28px;border-radius:12px}.schools>li{overflow:hidden}.schools .pic{display:block;width:calc(100% + 48px);max-width:none;height:auto;max-height:240px;object-fit:cover;object-position:bottom;margin:-24px -24px 0}.schools .pic+.ico{margin-top:-28px;position:relative;box-shadow:0 0 0 5px #fff}
 @media(max-width:760px){.needhead img{max-width:360px;margin:20px auto 0}}@media print{.needhead img,.schools .pic{display:none}}
 .litpages{margin:0 0 14px;padding-left:20px;font-size:.95rem}.litpages li{margin:4px 0}
+.needblock h2+.trio{margin-top:28px}.text ol .pages{margin:2px 0 10px}
