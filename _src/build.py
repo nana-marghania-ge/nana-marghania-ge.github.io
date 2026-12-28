@@ -346,14 +346,14 @@ page("assess", "თვითშეფასება და რეფლექ�
 <div class="row"><button class="btn" type="submit">ფაილად ჩამოტვირთვა</button><button class="quiet" type="button" id="clearReflect">ჩანაწერის წაშლა</button></div><p class="status" id="reflectStatus" role="status"></p></form></div></section>''', "assess")
 
 # ---------- სკოლები ----------
-SCH = [("obcha", "სსიპ ბაღდათის მუნიციპალიტეტის გიორგი გეწაძის სახელობის სოფელ პირველი ობჩის საჯარო სკოლა", "სამუშაო ჯგუფის წევრების ფუნქციების დაკავშირება სკოლის საჭიროებასთან, კრიტიკული მეგობარი და კრიტერიუმებზე დაფუძნებული უკუკავშირი."),
- ("dimi1", "სსიპ ბაღდათის მუნიციპალიტეტის სოფელ დიმის №1 საჯარო სკოლა", "მოსწავლის უკუკავშირის ფორმა ციფრულად, სემესტრის ბოლოს, შედეგების შეჯამებით და საგნის ფარგლებში ცვლილებით."),
- ("dimi", "სსიპ ბაღდათის მუნიციპალიტეტის სოფელ დიმის საჯარო სკოლა", "მოსწავლის უკუკავშირის ფორმა, დამრიგებლის ჩართულობა და უკუკავშირის შეგროვების სტრატეგია.")]
+SCH = [("obcha", "სსიპ ბაღდათის მუნიციპალიტეტის გიორგი გეწაძის სახელობის სოფელ პირველი ობჩის საჯარო სკოლა"),
+ ("dimi1", "სსიპ ბაღდათის მუნიციპალიტეტის სოფელ დიმის №1 საჯარო სკოლა"),
+ ("dimi", "სსიპ ბაღდათის მუნიციპალიტეტის სოფელ დიმის საჯარო სკოლა")]
 EXP = [("მორგებული ინსტრუმენტი", "საგნისა და კლასის მითითებით."), ("შევსებული ნიმუში", "მოსწავლეთა სახელების გარეშე."), ("მოკლე რეფლექსია", "რა გავაკეთეთ, რა შეიცვალა და რას შევცვლიდით.")]
-opts = "".join(f'<option value="{i}">{esc(n.replace("სსიპ ბაღდათის მუნიციპალიტეტის ", ""))}</option>' for i, n, _ in SCH)
+opts = "".join(f'<option value="{i}">{esc(n.replace("სსიპ ბაღდათის მუნიციპალიტეტის ", ""))}</option>' for i, n in SCH)
 page("schools", "პარტნიორი სკოლები", "სამი პარტნიორი სკოლა, აქტივობების დამგეგმავი და გამოცდილების გაზიარება.",
- head("schools", "პარტნიორი სკოლები", "თითოეულმა სკოლამ საკუთარი საჭიროებიდან გამომდინარე აირჩია, საიდან დაიწყოს.") +
- f'''<section class="tight"><div class="wrap"><ul class="schools">{"".join(f'<li data-link="{i}.link" data-url=""><img class="pic" src="/img/scene-school-{i}.svg" width="360" height="190" alt="">{ico("school")}{e("h2", i + ".name", n)}<p class="tag">პირველი ნაბიჯი</p>{e("p", i + ".step", s)}<p class="read"><a href="/formative.html#chapters">წასაკითხი თავები</a></p><div class="door"></div></li>' for i, n, s in SCH)}</ul></div></section>
+ head("schools", "პარტნიორი სკოლები", "სამი სკოლა თვითშეფასების, რეფლექსიისა და უკუკავშირის კულტურას ერთად ავითარებს.") +
+ f'''<section class="tight"><div class="wrap"><ul class="schools">{"".join(f'<li data-link="{i}.link" data-url=""><img class="pic" src="/img/scene-school-{i}.svg" width="360" height="190" alt="">{ico("school")}{e("h2", i + ".name", n)}<p class="read"><a href="/formative.html#chapters">წასაკითხი თავები</a></p><div class="door"></div></li>' for i, n in SCH)}</ul></div></section>
 <section class="tint" id="planner"><div class="wrap">{e("h2", "planner.title", "აქტივობების დამგეგმავი")}{e("p", "planner.intro", "ჩაწერეთ აქტივობა, თარიღი და სტატუსი. ჩანაწერები მხოლოდ თქვენს ბრაუზერში ინახება და სხვა სკოლები ვერ ხედავენ. მენტორისთვის გასაგზავნად ცხრილი ფაილად ჩამოტვირთეთ.", "intro")}
 <div class="plannerbox"><form id="planForm" novalidate><label class="wide" for="pTitle">აქტივობა</label><input class="wide" id="pTitle" maxlength="120" placeholder="მაგალითად: ფოკუს-ჯგუფის შეხვედრა">
 <div><label for="pSchool">სკოლა</label><select id="pSchool">{opts}</select></div><div><label for="pDate">თარიღი</label><input id="pDate" type="date"></div><div><label for="pStatus">სტატუსი</label><select id="pStatus"><option value="planned">დაგეგმილი</option><option value="progress">მიმდინარე</option><option value="done">შესრულებული</option></select></div>
