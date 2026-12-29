@@ -350,11 +350,18 @@ SCH = [("obcha", "სსიპ ბაღდათის მუნიციპა
  ("dimi1", "სსიპ ბაღდათის მუნიციპალიტეტის სოფელ დიმის №1 საჯარო სკოლა"),
  ("dimi", "სსიპ ბაღდათის მუნიციპალიტეტის სოფელ დიმის საჯარო სკოლა")]
 EXP = [("მორგებული ინსტრუმენტი", "საგნისა და კლასის მითითებით."), ("შევსებული ნიმუში", "მოსწავლეთა სახელების გარეშე."), ("მოკლე რეფლექსია", "რა გავაკეთეთ, რა შეიცვალა და რას შევცვლიდით.")]
+# სკოლის მიერ მონიშნული ინსტრუმენტები: _src/used.json (სკოლა: ინსტრუმენტების id-ები). ივსება მხოლოდ სკოლის წერილის შემდეგ
+USED = json.load(open(f"{S}/used.json", encoding="utf8"))
+def usedby(i):
+    if not USED.get(i): return ""
+    return '<p class="tag">გამოყენებული ინსტრუმენტები</p><ul class="usedlist">' + "".join(f'<li><a href="/tools/{x}.html">{esc(T[x]["name"])}</a></li>' for x in USED[i]) + "</ul>"
 opts = "".join(f'<option value="{i}">{esc(n.replace("სსიპ ბაღდათის მუნიციპალიტეტის ", ""))}</option>' for i, n in SCH)
 page("schools", "პარტნიორი სკოლები", "სამი პარტნიორი სკოლა, აქტივობების დამგეგმავი და გამოცდილების გაზიარება.",
  head("schools", "პარტნიორი სკოლები", "სამი სკოლა თვითშეფასების, რეფლექსიისა და უკუკავშირის კულტურას ერთად ავითარებს.") +
- f'''<section class="tight"><div class="wrap"><ul class="schools">{"".join(f'<li data-link="{i}.link" data-url=""><img class="pic" src="/img/scene-school-{i}.svg" width="360" height="190" alt="">{ico("school")}{e("h2", i + ".name", n)}<p class="read"><a href="/formative.html#chapters">წასაკითხი თავები</a></p><div class="door"></div></li>' for i, n in SCH)}</ul></div></section>
-<section class="tint" id="planner"><div class="wrap">{e("h2", "planner.title", "აქტივობების დამგეგმავი")}{e("p", "planner.intro", "ჩაწერეთ აქტივობა, თარიღი და სტატუსი. ჩანაწერები მხოლოდ თქვენს ბრაუზერში ინახება და სხვა სკოლები ვერ ხედავენ. მენტორისთვის გასაგზავნად ცხრილი ფაილად ჩამოტვირთეთ.", "intro")}
+ f'''<section class="tight"><div class="wrap"><ul class="schools">{"".join(f'<li data-link="{i}.link" data-url=""><img class="pic" src="/img/scene-school-{i}.svg" width="360" height="190" alt="">{ico("school")}{e("h2", i + ".name", n)}{usedby(i)}<div class="mine" data-mine="{i}" hidden></div><div class="door"></div></li>' for i, n in SCH)}</ul></div></section>
+<section class="tint" id="used"><div class="wrap split"><div>{e("h2", "used.title", "რა გამოვიყენეთ")}{e("p", "used.intro", "მონიშნეთ ინსტრუმენტები, რომლებიც სკოლამ უკვე გამოიყენა, და გაუგზავნეთ მენტორს. ამის შემდეგ სია სკოლის ბარათზე გამოჩნდება.")}</div>
+<form id="usedForm" data-to="{MAIL}"><label for="uSchool">სკოლა</label><select id="uSchool"><option value="">აირჩიეთ სკოლა</option>{opts}</select><fieldset id="uTools" disabled><legend>გამოყენებული ინსტრუმენტები</legend><div class="pick">{"".join(f'<label class="tick"><input type="checkbox" value="{t["id"]}"><span>{esc(t["name"])}</span></label>' for t in TOOLS)}</div></fieldset><div class="row" id="uSend" hidden><a class="btn" id="uGmail" target="_blank" rel="noopener" href="#used">გაუგზავნეთ მენტორს</a><a class="more" id="uMail" href="#used">სხვა ელფოსტით</a></div><p class="status" id="uStatus" role="status">ჯერ აირჩიეთ სკოლა.</p></form></div></section>
+<section id="planner"><div class="wrap">{e("h2", "planner.title", "აქტივობების დამგეგმავი")}{e("p", "planner.intro", "ჩაწერეთ აქტივობა, თარიღი და სტატუსი. ჩანაწერები მხოლოდ თქვენს ბრაუზერში ინახება და სხვა სკოლები ვერ ხედავენ. მენტორისთვის გასაგზავნად ცხრილი ფაილად ჩამოტვირთეთ.", "intro")}
 <div class="plannerbox"><form id="planForm" novalidate><label class="wide" for="pTitle">აქტივობა</label><input class="wide" id="pTitle" maxlength="120" placeholder="მაგალითად: ფოკუს-ჯგუფის შეხვედრა">
 <div><label for="pSchool">სკოლა</label><select id="pSchool">{opts}</select></div><div><label for="pDate">თარიღი</label><input id="pDate" type="date"></div><div><label for="pStatus">სტატუსი</label><select id="pStatus"><option value="planned">დაგეგმილი</option><option value="progress">მიმდინარე</option><option value="done">შესრულებული</option></select></div>
 <label class="wide" for="pNote">მოკლე აღწერა ან შედეგი</label><textarea class="wide" id="pNote" rows="2" maxlength="500"></textarea>

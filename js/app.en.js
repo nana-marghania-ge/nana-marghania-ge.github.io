@@ -274,6 +274,45 @@
     });
   });
 
+  // სკოლის მიერ გამოყენებული ინსტრუმენტები: მონიშვნა ბრაუზერში ინახება და წერილით იგზავნება
+  if (byId("usedForm")) (function () {
+    var form = byId("usedForm"), school = byId("uSchool"), used = store.get("used"), boxes = Array.prototype.slice.call(form.querySelectorAll("input"));
+    var small = window.matchMedia("(pointer: coarse)").matches;
+    function label(x) { return x.parentNode.textContent.trim(); }
+    function cards() {
+      document.querySelectorAll("[data-mine]").forEach(function (n) {
+        var ids = used[n.dataset.mine] || [], list = boxes.filter(function (x) { return ids.indexOf(x.value) > -1; });
+        n.textContent = ""; n.hidden = !list.length;
+        if (!list.length) return;
+        n.appendChild(el("p", { class: "tag", text: "Your selection" }));
+        n.appendChild(el("ul", { class: "usedlist" }, list.map(function (x) { return el("li", { text: label(x) }); })));
+        n.appendChild(el("p", { class: "by", text: "Visible only in this browser for now. The mentor will publish it for everyone." }));
+      });
+    }
+    function draw() {
+      var on = boxes.filter(function (x) { return x.checked; });
+      byId("uTools").disabled = !school.value; byId("uSend").hidden = !on.length;
+      byId("uStatus").textContent = !school.value ? "Choose a school first." : on.length ? "Your email will open with the message ready. Press send there." : "Tick at least one tool.";
+      if (on.length) {
+        var su = encodeURIComponent("Tools used by the school"), body = encodeURIComponent(school.options[school.selectedIndex].text + "\n\n" + on.map(function (x) { return "- " + label(x); }).join("\n"));
+        byId("uGmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + form.dataset.to + "&su=" + su + "&body=" + body;
+        byId("uMail").href = "mailto:" + form.dataset.to + "?subject=" + su + "&body=" + body.replace(/%0A/g, "%0D%0A");
+      }
+    }
+    if (small) { byId("uGmail").hidden = true; byId("uMail").className = "btn"; byId("uMail").textContent = "Send to the mentor"; }
+    school.value = "";
+    school.addEventListener("change", function () {
+      var ids = used[school.value] || [];
+      boxes.forEach(function (x) { x.checked = ids.indexOf(x.value) > -1; }); draw();
+    });
+    byId("uTools").addEventListener("change", function () {
+      used[school.value] = boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+      store.set("used", used); draw(); cards();
+    });
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); });
+    boxes.forEach(function (x) { x.checked = false; }); draw(); cards();
+  })();
+
   // აქტივობების დამგეგმავი
   if (byId("planForm")) (function () {
     var STAT = { planned: "Planned", progress: "In progress", done: "Done" }, school = byId("pSchool"), saved = store.get("plan");
