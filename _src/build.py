@@ -415,7 +415,7 @@ BICON = {
  "video": "M3 6h12v12H3zM15 10.500l6-3.500v10l-6-3.500z"}
 BPIC = {"lit-ear": "find", "lit-form": "check", "lit-manage": "school", "lit-hgios": "cycle", "lit0": "people", "lit1": "voice", "lit2": "school", "lit3": "glasses", "lit4": "ladder", "lit5": "shield", "lit6": "chart", "lit7": "grow", "lit8": "star", "lit9": "grid", "lit10": "net", "lit11": "people", "lit12": "video"}
 def cover(x):
-    return f'''<svg class="cover" viewBox="0 0 96 132" aria-hidden="true"><path class="pg" d="M8 8h82v118H8z"/><path class="bk" d="M6 4h80a4 4 0 0 1 4 4v112H12a6 6 0 0 0-6 6z"/><path class="sp" d="M6 4h9v117a7 7 0 0 0-9 5z"/><path class="ln" d="M26 20h40M26 28h24"/><circle class="ci" cx="52" cy="70" r="25"/><svg x="36" y="54" width="32" height="32" viewBox="0 0 24 24"><path class="ic" d="{BICON[BPIC.get(x["key"], "find")]}"/></svg><text x="52" y="112" text-anchor="middle">{x["year"]}</text></svg>'''
+    return f'''<svg class="cover" viewBox="0 0 96 132" aria-hidden="true"><path class="pg" d="M8 8h82v118H8z"/><path class="bk" d="M6 4h80a4 4 0 0 1 4 4v112H12a6 6 0 0 0-6 6z"/><path class="sp" d="M6 4h9v117a7 7 0 0 0-9 5z"/><path class="ln" d="M26 20h40M26 28h24"/><circle class="ci" cx="52" cy="76" r="29"/><svg x="33" y="57" width="38" height="38" viewBox="0 0 24 24"><path class="ic" d="{BICON[BPIC.get(x["key"], "find")]}"/></svg></svg>'''
 def lit(x):
     lang = "" if re.search("[ა-ჰ]", x["title"]) else ' lang="en"'
     name = f'<a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["title"])}</a>' if x.get("url") else esc(x["title"])
